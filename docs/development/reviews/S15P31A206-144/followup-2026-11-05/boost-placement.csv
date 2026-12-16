@@ -1,0 +1,8 @@
+area,lanes,pattern,route_m,lateral_m,river_width_m,min_water_clearance_m,max_water_clearance_m,min_bank_clearance_m
+BoostArea_01_4_RYYR,4,RYYR,139.916,-0.029,25.199,0.0600,0.0600,2.6045
+BoostArea_02_1_Y,1,Y,162.995,7.218,26.000,0.0600,0.0600,3.7815
+BoostArea_03_1_Y,1,Y,171.991,-0.671,26.000,0.0600,0.0600,10.2768
+BoostArea_04_1_Y,1,Y,194.718,4.694,26.000,0.0600,0.0600,6.3063
+BoostArea_05_3_RYY,3,RYY,277.100,-0.220,17.000,0.0600,0.0600,1.0800
+BoostArea_06_3_YYR,3,YYR,349.014,0.397,21.967,0.0600,0.0600,2.9222
+BoostArea_07_3_YYR,3,YYR,455.000,0.000,21.046,0.0600,0.0600,3.3184

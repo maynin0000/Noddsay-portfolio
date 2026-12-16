@@ -1,0 +1,13 @@
+Tagline | Jua-Regular SDF | 44 | 노는 둘, 모험은 하나.
+Label | Jua-Regular SDF | 42 | 모험 시작  ▶
+Label | Jua-Regular SDF | 28 | 랭킹 보기
+Label | Jua-Regular SDF | 28 | 플레이 방법
+Cooperative Adventure | Jua-Regular SDF | 25 | 둘이서 함께하는 협동 모험
+Label | Jua-Regular SDF | 22 | 설정
+Label | Jua-Regular SDF | 21 | 소리 켜짐
+Label | Jua-Regular SDF | 24 | ‹  시작 화면으로
+Dialog Title | Jua-Regular SDF | 36 | 둘이 함께 떠나는 모험
+Dialog Body | MalgunGothic SDF | 25 | 
+Label | Jua-Regular SDF | 24 | 닫기
+Volume Value | Jua-Regular SDF | 25 | 소리 크기  100%
+Label | Jua-Regular SDF | 24 | 전체 화면으로 전환

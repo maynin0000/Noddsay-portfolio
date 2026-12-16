@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a68556bbd74474478fb60e91cad2a90, type: 3}
+  m_Name: 10-peek
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.MotionGuideAnimationClip
+  viewLabel: "\uB208 \uAC00\uB9AC\uAE30"
+  pages:
+  - {fileID: 2800000, guid: dfa0bd47b552b584aa739bc31ec4d4f1, type: 3}
+  - {fileID: 2800000, guid: 43d3145ff76f5ad45bc106da7c6661f5, type: 3}
+  - {fileID: 2800000, guid: bf1209b887b9fce479304479a9f5e022, type: 3}
+  - {fileID: 2800000, guid: 1cf741ce96003e34da6886ab7fb234f6, type: 3}
+  - {fileID: 2800000, guid: 3eeb106e08729184c82ce9f07624fd75, type: 3}
+  frameCount: 72
+  framesPerSecond: 12
+  startFrame: 18
+  columns: 4
+  rows: 4
+  frameSize: 192
+  contentWidth: 108
+  contentHeight: 192
+  padding: 2

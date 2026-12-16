@@ -1,0 +1,22 @@
+S15P31A206-150 integration validation
+Date: 2026-11-06 (Asia/Seoul)
+Base: origin/develop f414975b
+
+PASS runtime C# compile: 0 errors (11 existing API/unused-field warnings)
+PASS editor C# compile: 0 errors (133 existing API/unused-field warnings)
+PASS character selection: 67 checks (one-click assignment, deselection, replacement, random, tokens, typography, map roundtrip)
+PASS transition: 22 checks (same world/camera/target, image continuity, input guard, cancellation, return)
+PASS Bootstrap map integration after editor restart: 195 checks, including map interaction, tutorial preparation and resource ownership
+PASS font merge: retained local Jalnan2 339 characters and MalgunGothic 320 characters on the develop atlases
+PASS character-to-map handoff image difference: mean 0.092 / 255 per RGB channel
+PASS local Unity Cloud settings preserved and excluded from commits
+
+Manual/standalone limitations:
+- No standalone Player build or real-webcam recognition test for this UI change.
+- Long-name result layout compiles; a separate result-only Play check was not completed.
+
+Evidence:
+- character-selection.png and map-selection.png: final UI design captures
+- character-selection-checks.txt
+- transition-checks.txt
+- map-integration-checks.txt

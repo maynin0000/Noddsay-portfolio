@@ -1,0 +1,14 @@
+Assets/_Project/Art/Obstacles/Crocodile/Crocodile.controller
+Assets/_Project/Art/Obstacles/Crocodile/Crocodile.mat
+Assets/_Project/Art/Obstacles/Crocodile/Crocodile_jaw.fbx
+Assets/_Project/Art/Obstacles/Crocodile/JawClosed.anim
+Assets/_Project/Art/Obstacles/Crocodile/JawLoop.anim
+Assets/_Project/Art/Obstacles/Crocodile/Textures/Color.jpg
+Assets/_Project/Art/Obstacles/Crocodile/Textures/Normal.png
+Assets/_Project/Prefabs/Obstacles/CrocodileObstacle.prefab
+Assets/_Project/Scripts/Environment/Sandbox/CrocFloat.cs
+Assets/_Project/Scripts/Environment/Sandbox/CrocodileEmergenceFx.cs
+Assets/_Project/Scripts/Environment/Sandbox/CrocodileEncounter.cs
+Assets/_Project/Scripts/Gameplay/KeyboardRowingBoat.cs
+Assets/_Project/Scripts/Gameplay/OarObstacleContact.cs
+Assets/_Project/Scripts/UI/RowingPrototypeHud.cs

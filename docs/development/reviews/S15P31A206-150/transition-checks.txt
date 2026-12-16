@@ -1,0 +1,22 @@
+PASS empty selection cannot enter map
+PASS shipping character page uses the actual authored map world
+PASS map button starts one transition and duplicate clicks do not navigate early
+PASS character controls locked during exit
+PASS selection and random cannot mutate picks during exit
+PASS UI fades before the background clears
+PASS character foreground is fully gone before handoff
+PASS map begins with an animated entry
+PASS world camera and original render texture transfer without replacement
+PASS outgoing character page relinquishes ownership
+PASS handoff preserves camera pose
+PASS handoff never disables or clears the live background
+PASS map world and controls stay locked during entry
+PASS destination cannot be selected before entry finishes
+PASS last character background and first map frame are visually continuous
+PASS finished entry restores input
+PASS map retains all four selected characters
+PASS map back reuses the scene world with a working camera
+PASS return restores blur UI visibility and input
+PASS leaving mid-exit cancels and releases character ownership
+PASS leaving mid-entry restores the character page
+PASS disabling flow cancels transition and restores visual and input state

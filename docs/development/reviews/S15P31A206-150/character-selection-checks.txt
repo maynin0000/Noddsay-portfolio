@@ -1,0 +1,67 @@
+PASS no redundant confirmation button
+PASS map locked while empty
+PASS card enabled 0
+PASS one click commits character and id
+PASS one click updates token and grayscale
+PASS selection starts a reveal spin
+PASS spin passes the back of the model
+PASS full turn settles at the original facing
+PASS card enabled 0
+PASS second click clears character id and returns silhouette
+PASS deselect restores colour and removes token
+PASS card enabled 3
+PASS next choice fills the cleared seat
+PASS card enabled 1
+PASS card enabled 2
+PASS explicit empty seat focus is respected
+PASS card enabled 4
+PASS four clicks unlock map with unique picks
+PASS free card waits for a seat when all four are full
+PASS card enabled 1
+PASS deselecting a confirmed token locks map immediately
+PASS card enabled 5
+PASS replacement fills the same deselected player
+PASS card enabled 0
+PASS focused player swaps character in one click
+PASS swap frees old character and token
+PASS invalid selection leaves match unchanged
+PASS glyph-centred token 2
+PASS glyph-centred token 3
+PASS glyph-centred token 0
+PASS glyph-centred token 1
+PASS rounded team editor still saves names
+PASS edit icon aligned to visible glyphs 0
+PASS edit icon aligned to visible glyphs 1
+PASS map roundtrip keeps picks and team names
+PASS thumbnail click target remains unobstructed 0
+PASS thumbnail click target remains unobstructed 1
+PASS thumbnail click target remains unobstructed 2
+PASS thumbnail click target remains unobstructed 3
+PASS thumbnail click target remains unobstructed 4
+PASS thumbnail click target remains unobstructed 5
+PASS thumbnail click target remains unobstructed 6
+PASS thumbnail click target remains unobstructed 7
+PASS random immediately assigns four unique spinning characters
+PASS wide preview input stays in its seat
+PASS wide preview input stays in its seat
+PASS wide preview input stays in its seat
+PASS wide preview input stays in its seat
+PASS readable text Heading
+PASS readable text Name
+PASS readable text Player
+PASS readable text Character name
+PASS readable text Player
+PASS readable text Character name
+PASS readable text Name
+PASS readable text Player
+PASS readable text Character name
+PASS readable text Player
+PASS readable text Character name
+PASS readable text Label
+PASS readable text Label
+PASS readable text Label
+PASS readable text Overline
+PASS readable text Label
+PASS readable text Label
+PASS readable text Label
+PASS readable text Label

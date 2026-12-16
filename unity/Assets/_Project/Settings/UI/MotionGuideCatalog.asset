@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8fccfa6ca9c41f8b9e608b379bcae6c, type: 3}
+  m_Name: MotionGuideCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.MotionGuideCatalog
+  entries:
+  - motion: 0
+    title: "\uD0C8\uCD9C X"
+    instruction: "\uB450 \uD314\uC744 \uAC00\uC2B4 \uC55E\uC5D0\uC11C X\uB85C \uAD50\uCC28\uD574 \uC8FC\uC138\uC694"
+    isPaired: 0
+    priority: 100
+    animations:
+    - {fileID: 11400000, guid: 38c256120b1a6134db5da045a0a0a547, type: 2}
+  - motion: 1
+    title: "\uC545\uC5B4 \uBC15\uC218"
+    instruction: "\uD314\uC744 \uC704\uC544\uB798\uB85C \uBC8C\uB838\uB2E4\uAC00 \uC9DD! \uBAA8\uC544 \uC8FC\uC138\uC694"
+    isPaired: 0
+    priority: 90
+    animations:
+    - {fileID: 11400000, guid: a683dd2f49d7f2b4a8c4391aa07b18f7, type: 2}
+    - {fileID: 11400000, guid: ab663daf31c1c754f989ac1f1c6992c6, type: 2}
+  - motion: 2
+    title: "\uC67C\uCABD\uC73C\uB85C \uD53C\uD558\uAE30"
+    instruction: "\uBAB8\uC744 \uC67C\uCABD\uC73C\uB85C \uAE30\uC6B8\uC5EC \uC8FC\uC138\uC694"
+    isPaired: 0
+    priority: 80
+    animations:
+    - {fileID: 11400000, guid: 46e7f6b4977f73e4d832b94c20b82480, type: 2}
+  - motion: 3
+    title: "\uC624\uB978\uCABD\uC73C\uB85C \uD53C\uD558\uAE30"
+    instruction: "\uBAB8\uC744 \uC624\uB978\uCABD\uC73C\uB85C \uAE30\uC6B8\uC5EC \uC8FC\uC138\uC694"
+    isPaired: 0
+    priority: 80
+    animations:
+    - {fileID: 11400000, guid: af64664a71cc55c478a69cb1f1b14d40, type: 2}
+  - motion: 4
+    title: "\uC219\uC774\uAE30"
+    instruction: "\uC0C1\uCCB4\uB97C \uC219\uC5EC \uC8FC\uC138\uC694 \xB7 \uC815\uBA74/\uC606\uBAA8\uC2B5"
+    isPaired: 0
+    priority: 80
+    animations:
+    - {fileID: 11400000, guid: 4f59e800da59b054c9e427a9713f4d9a, type: 2}
+    - {fileID: 11400000, guid: c06a6f3933bc61c4d9bc653a6dbc5f07, type: 2}
+  - motion: 5
+    title: "O \uB9CC\uB4E4\uAE30"
+    instruction: "\uB450 \uD314\uB85C \uBA38\uB9AC \uC704\uC5D0 \uB3D9\uADF8\uB77C\uBBF8\uB97C \uB9CC\uB4E4\uC5B4 \uC8FC\uC138\uC694"
+    isPaired: 0
+    priority: 50
+    animations:
+    - {fileID: 11400000, guid: 8b0f79f93d08ae54d82499e4abeac27f, type: 2}
+  - motion: 6
+    title: "\uB3C5\uC218\uB9AC"
+    instruction: "\uD314\uAFC8\uCE58\uB97C \uBC8C\uB9AC\uACE0 \uC190\uB05D\uC744 \uBC14\uAE65\uC73C\uB85C \uAEBE\uC5B4 \uB4E4\uC5B4 \uC8FC\uC138\uC694"
+    isPaired: 0
+    priority: 50
+    animations:
+    - {fileID: 11400000, guid: 6fb861a1cabf24e43b47586a322ec0f8, type: 2}
+  - motion: 7
+    title: "\uB208 \uAC00\uB9AC\uAE30"
+    instruction: "\uB450 \uC190\uC73C\uB85C \uB208\uC744 \uAC00\uB824 \uC8FC\uC138\uC694"
+    isPaired: 0
+    priority: 50
+    animations:
+    - {fileID: 11400000, guid: c1912b2259f43a845bc7dad0f6272dd6, type: 2}
+  - motion: 8
+    title: "\uC6B8\uB77C\uC6B8\uB77C"
+    instruction: "\uB458\uC774 \uD568\uAED8 \uD314\uC744 \uC55E\uC73C\uB85C \uB4E4\uACE0 \uD754\uB4E4\uC5B4 \uC8FC\uC138\uC694"
+    isPaired: 1
+    priority: 60
+    animations:
+    - {fileID: 11400000, guid: 54c8e8645e84f37499cdcbbbc6d3ba74, type: 2}
+  - motion: 9
+    title: "\uC0C1\uC0C1\uB3C4 \uBABB\uD55C \uC815\uCCB4"
+    instruction: "\uD55C \uD314\uC740 \uC704\uB85C, \uB2E4\uB978 \uD314\uC740 \uC544\uB798\uB85C \uAEBE\uC5B4 \uC8FC\uC138\uC694"
+    isPaired: 1
+    priority: 60
+    animations:
+    - {fileID: 11400000, guid: 3ac7a02e767206a468635368701d34f6, type: 2}
+  - motion: 10
+    title: "\uD328\uD2B8\uC640 \uB9E4\uD2B8"
+    instruction: "\uB458 \uB2E4 \uD314\uC744 \uACE7\uAC8C \uBED7\uC5B4 \uC8FC\uBA39\uC744 \uB9DE\uB300 \uC8FC\uC138\uC694"
+    isPaired: 1
+    priority: 60
+    animations:
+    - {fileID: 11400000, guid: 42788142614347c48905b14c9910eaf5, type: 2}
+  - motion: 11
+    title: "\uD4E8\uC804"
+    instruction: "\uAE30\uC6B8\uC774\uBA70 \uC704\uC544\uB798 \uC190\uC744 \uBAA8\uB450 \uB9DE\uB300 \uC8FC\uC138\uC694"
+    isPaired: 1
+    priority: 60
+    animations:
+    - {fileID: 11400000, guid: 34e4c40d280c53245a6feaf2bfe666bd, type: 2}
+  - motion: 12
+    title: "\uC9DC\uB780"
+    instruction: "\uADF8\uB9BC\uCC98\uB7FC \uB450 \uC0AC\uB78C\uC758 \uC11C\uB85C \uB2E4\uB978 \uC790\uC138\uB97C \uB530\uB77C \uD574\uC694"
+    isPaired: 1
+    priority: 60
+    animations:
+    - {fileID: 11400000, guid: 2b81c755a2f6584478f9285275179803, type: 2}

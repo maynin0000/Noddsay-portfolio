@@ -1,0 +1,150 @@
+PASS frontend preparation smoke · rounds=0 passed=149 failed=0
+PASS Bootstrap configured the app session
+PASS 8 screen references valid
+PASS stage catalog maps the river to Stage01_River
+PASS 8 character definitions with riding and preview models
+PASS one EventSystem
+PASS starts on the title
+PASS Title/Start enabled
+PASS game start goes directly to character selection without login
+PASS legacy login page stays hidden
+PASS settings has no logout action
+PASS legacy login navigation redirects to character selection
+PASS account-free match uses local content
+PASS map locked before picks
+PASS Character/Card1 enabled
+PASS Character/Confirm enabled
+PASS Character/Card0 enabled
+PASS Character/Confirm enabled
+PASS Character/Card3 enabled
+PASS Character/Confirm enabled
+PASS Character/Card5 enabled
+PASS Character/Confirm enabled
+PASS four unique players confirmed in MatchSession
+PASS character ids come from the explicit definitions
+PASS Character/Map enabled
+PASS map page
+PASS Map/River enabled
+PASS Map/Begin enabled
+PASS Tutorial/Next enabled
+PASS Tutorial/Previous enabled
+PASS tutorial navigation while the stage streams keeps preparation alive
+PASS stage root with boats, cameras and input rig connected
+PASS additive stage keeps its authored daylight after camera rendering
+PASS keyboard source selected; camera module stays off (one webcam owner)
+PASS rafts held during preparation
+PASS one active AudioListener with the stage up
+PASS player 1 selection seated on the raft
+PASS player 1 hands bound to the oar
+PASS player 2 selection seated on the raft
+PASS player 2 hands bound to the oar
+PASS player 3 selection seated on the raft
+PASS player 3 hands bound to the oar
+PASS player 4 selection seated on the raft
+PASS player 4 hands bound to the oar
+PASS tutorial step 0
+PASS Tutorial/Mark0 enabled
+PASS Tutorial/Mark1 enabled
+PASS Tutorial/Mark2 enabled
+PASS Tutorial/Mark3 enabled
+PASS tutorial step 0 confirmed all four through the router
+PASS Tutorial/Next enabled
+PASS stage root with boats, cameras and input rig connected
+PASS additive stage keeps its authored daylight after camera rendering
+PASS keyboard source selected; camera module stays off (one webcam owner)
+PASS rafts held during preparation
+PASS one active AudioListener with the stage up
+PASS player 1 selection seated on the raft
+PASS player 1 hands bound to the oar
+PASS player 2 selection seated on the raft
+PASS player 2 hands bound to the oar
+PASS player 3 selection seated on the raft
+PASS player 3 hands bound to the oar
+PASS player 4 selection seated on the raft
+PASS player 4 hands bound to the oar
+PASS tutorial step 1
+PASS Tutorial/Mark0 enabled
+PASS Tutorial/Mark1 enabled
+PASS Tutorial/Mark2 enabled
+PASS Tutorial/Mark3 enabled
+PASS tutorial step 1 confirmed all four through the router
+PASS Tutorial/Next enabled
+PASS stage root with boats, cameras and input rig connected
+PASS additive stage keeps its authored daylight after camera rendering
+PASS keyboard source selected; camera module stays off (one webcam owner)
+PASS rafts held during preparation
+PASS one active AudioListener with the stage up
+PASS player 1 selection seated on the raft
+PASS player 1 hands bound to the oar
+PASS player 2 selection seated on the raft
+PASS player 2 hands bound to the oar
+PASS player 3 selection seated on the raft
+PASS player 3 hands bound to the oar
+PASS player 4 selection seated on the raft
+PASS player 4 hands bound to the oar
+PASS tutorial step 2
+PASS Tutorial/Mark0 enabled
+PASS Tutorial/Mark1 enabled
+PASS Tutorial/Mark2 enabled
+PASS Tutorial/Mark3 enabled
+PASS tutorial step 2 confirmed all four through the router
+PASS Tutorial/Next enabled
+PASS stage root with boats, cameras and input rig connected
+PASS additive stage keeps its authored daylight after camera rendering
+PASS keyboard source selected; camera module stays off (one webcam owner)
+PASS rafts held during preparation
+PASS one active AudioListener with the stage up
+PASS player 1 selection seated on the raft
+PASS player 1 hands bound to the oar
+PASS player 2 selection seated on the raft
+PASS player 2 hands bound to the oar
+PASS player 3 selection seated on the raft
+PASS player 3 hands bound to the oar
+PASS player 4 selection seated on the raft
+PASS player 4 hands bound to the oar
+PASS tutorial step 3
+PASS Tutorial/Mark0 enabled
+PASS Tutorial/Mark1 enabled
+PASS Tutorial/Mark2 enabled
+PASS Tutorial/Mark3 enabled
+PASS tutorial step 3 confirmed all four through the router
+PASS Tutorial/Next enabled
+PASS camera check opens in the large four-player view
+PASS race waits for the ready poses
+PASS Camera/CheckPractice enabled
+PASS camera panels dock before the race can start
+PASS orbit and split finish before the automatic countdown
+PASS losing a player during the countdown cancels it
+PASS camera check opens in the large four-player view
+PASS race waits for the ready poses
+PASS Camera/CheckPractice enabled
+PASS camera panels dock before the race can start
+PASS orbit and split finish before the automatic countdown
+PASS countdown starts the shared race clock
+PASS 50:50 split cameras
+PASS exactly two screen cameras during the race
+PASS race physics released on both rafts
+PASS driver gate open for the race
+PASS new race has no accepted stroke, including after retry
+PASS rank visibility follows the configured pre-stroke policy
+PASS item slot follows the pre-stroke policy: 0/0
+PASS item slot follows the pre-stroke policy: 0/1
+PASS item slot follows the pre-stroke policy: 0/2
+PASS item slot follows the pre-stroke policy: 1/0
+PASS item slot follows the pre-stroke policy: 1/1
+PASS item slot follows the pre-stroke policy: 1/2
+PASS accepted rowing reveals both team ranks
+PASS accepted rowing reveals item slot: 0/0
+PASS accepted rowing reveals item slot: 0/1
+PASS accepted rowing reveals item slot: 0/2
+PASS accepted rowing reveals item slot: 1/0
+PASS accepted rowing reveals item slot: 1/1
+PASS accepted rowing reveals item slot: 1/2
+PASS rank number scaling keeps suffix size: team Rank0
+PASS outer sparkles belong only to first place: team Rank0
+PASS rank number scaling keeps suffix size: team Rank1
+PASS outer sparkles belong only to first place: team Rank1
+PASS tracking loss releases that player's input without pausing the race
+PASS both boats move after the intro releases input
+PASS crocodile challenges remain idle during preparation and initial rowing
+PASS develop combo HUD retained after automatic start

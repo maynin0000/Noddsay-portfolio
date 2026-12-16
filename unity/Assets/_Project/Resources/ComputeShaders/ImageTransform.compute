@@ -1,0 +1,45 @@
+// Unity-Technologies/inference-engine-samples BlazeDetectionSample/Pose 의 ImageTransform.compute 그대로(Apache-2.0). BlazeUtils.cs가 Resources에서 이 이름으로 읽는다.
+#pragma kernel ImageSample
+
+Texture2D X_tex2D;
+SamplerState LinearClampSampler;
+RWStructuredBuffer<float> Optr;
+
+uint O_width;
+uint O_height;
+uint O_channels;
+uint X_width;
+uint X_height;
+float4x4 affineMatrix;
+// 가릴 사각형(원본 그림 픽셀, 아래가 0): x0, y0, x1, y1. x0 > x1이면 가리지 않는다(S15P31A206-268: 거절한 뒷사람을 가리고 관절을 다시 찾음)
+float4 maskRect;
+// 출력(모델 입력) 그림의 위 cutRows줄을 0으로(S15P31A206-268: 주인이 숙이는 동안 영역 위쪽으로 들어오는 뒷사람 머리 · 어깨를 지움). 0이면 안 지움
+int cutRows;
+// 출력 그림의 가로 keepX0~keepX1 열만 남기고 밖은 0으로(S15P31A206: 손 드는 동작 중 바로 뒤 사람의 내린 팔을 지움). keepX0 >= keepX1이면 안 지움
+int keepX0;
+int keepX1;
+
+[numthreads(8, 8, 1)]
+void ImageSample(uint3 dispatchThreadID : SV_DispatchThreadID)
+{
+    uint2 O_pos = dispatchThreadID.yx;
+
+    if (O_pos.x >= O_width || O_pos.y >= O_height)
+        return;
+
+    float4 uv = mul(affineMatrix, float4(O_pos.x, O_pos.y, 1, 1)) / float4(X_width, X_height, 1, 1);
+
+    bool mask = uv.x >= 0 && uv.x <= 1 && uv.y >= 0 && uv.y <= 1;
+    float2 px = uv.xy * float2(X_width, X_height);
+    mask = mask && !(px.x >= maskRect.x && px.x <= maskRect.z && px.y >= maskRect.y && px.y <= maskRect.w);
+    float4 c = mask * X_tex2D.SampleLevel(LinearClampSampler, uv.xy, 0);
+    // SRGB conversion
+    bool3 maskRGB = c.rgb > 0.0031308f;
+    c.rgb = lerp(12.92f * c.rgb, 1.055f * (pow(abs(c.rgb), 0.41666666666f) - 0.055f), maskRGB);
+    if (O_pos.y < (uint)cutRows) c = 0;
+    if (keepX0 < keepX1 && (O_pos.x < (uint)keepX0 || O_pos.x >= (uint)keepX1)) c = 0;
+
+    Optr[(O_pos.y * O_width + O_pos.x) * O_channels + 0] = c.x;
+    Optr[(O_pos.y * O_width + O_pos.x) * O_channels + 1] = c.y;
+    Optr[(O_pos.y * O_width + O_pos.x) * O_channels + 2] = c.z;
+}

@@ -1,0 +1,27 @@
+#!/bin/sh
+# Add the task key from the branch to a new commit's subject.
+set -eu
+
+message_file=$1
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) || exit 0
+issue_key=$(printf '%s\n' "$branch" | sed -nE 's#^[a-z]+/(S15P31A206-[0-9]+)(-.+)?$#\1#p')
+[ -n "$issue_key" ] || exit 0
+
+# Preserve merge/cherry-pick messages and autosquash subjects.
+for operation in MERGE_HEAD CHERRY_PICK_HEAD; do
+    [ ! -f "$(git rev-parse --git-path "$operation")" ] || exit 0
+done
+subject=$(head -n 1 "$message_file" | tr -d '\r')
+case "$subject" in
+    ''|'Merge '*|'fixup! '*|'squash! '*|'amend! '*) exit 0 ;;
+esac
+
+# An explicitly supplied key takes precedence; do not add a second key.
+if printf '%s\n' "$subject" | grep -Eq '(^|[^A-Z0-9_])[A-Z][A-Z0-9_]*-[0-9]+([^A-Z0-9_]|$)'; then
+    exit 0
+fi
+
+temp_file=$(mktemp "${message_file}.jira.XXXXXX")
+trap 'rm -f "$temp_file"' EXIT HUP INT TERM
+awk -v key="$issue_key" 'NR == 1 { sub(/\r$/, ""); print $0 " (" key ")"; next } { print }' "$message_file" > "$temp_file"
+cat "$temp_file" > "$message_file"

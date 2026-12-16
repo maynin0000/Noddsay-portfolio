@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d670250ccbaf4a2e97b867efb631e45c, type: 3}
+  m_Name: RaceCameraUi
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.RaceCameraUiSettings
+  overviewPosition: {x: 55, y: -475}
+  overviewSize: {x: 1170, y: 190}
+  recognitionOrigin: {x: 75, y: -490}
+  recognitionStride: {x: 570, y: 0}
+  recognitionScale: {x: 1.1666667, y: 0.62, z: 1}
+  dockedPositions:
+  - {x: 20, y: -500}
+  - {x: 1030, y: -500}
+  dockedScale: {x: 0.47916666, y: 0.8, z: 1}
+  dockedBounds: {x: 195, y: 237}
+  badgeOrigin: {x: 90, y: -440}
+  badgeStride: {x: 280, y: 0}
+  badgeScale: {x: 1.0638298, y: 0.72, z: 1}
+  dockedBadgeOffset: {x: 0, y: 40}
+  dockedBadgeStride: {x: 115, y: 0}
+  dockedBadgeScale: {x: 0.5531915, y: 0.64, z: 1}
+  practicePosition: {x: 365, y: -660}
+  retryPosition: {x: 655, y: -555}
+  backPosition: {x: 25, y: -665}
+  dockedBackPosition: {x: 545, y: -640}
+  countdownPosition: {x: 510, y: -200}
+  countdownSize: {x: 260, y: 180}
+  countdownFontSize: 140
+  countdownColor: {r: 1, g: 0.78, b: 0.12, a: 1}
+  countdownOutlineColor: {r: 0.06, g: 0.17, b: 0.28, a: 1}
+  countdownOutlineWidth: 0.22

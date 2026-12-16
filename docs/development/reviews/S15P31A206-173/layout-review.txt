@@ -1,0 +1,599 @@
+RUNNING: isolated shared HUD prefab; no physical webcam required.
+PASS both teams have explicit layout bindings
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS camera frame size and crop area are preserved
+PASS repeated layout does not drift
+PASS resizing leaves combo and SOS cooldown state intact
+PASS MAX reserves its aura without moving the controls
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS player separator remains connected
+PASS live feed remains connected
+PASS resizing leaves combo and SOS cooldown state intact
+PASS MAX reserves its aura without moving the controls
+PASS camera clears combo, MAX aura and SOS
+PASS SOS and booster do not overlap each other
+PASS actions stay on screen
+PASS actions stay within their own team viewport
+PASS actions clear the header and bottom edge
+PASS actions remain readable at supported camera sizes
+PASS player separator remains connected
+PASS live feed remains connected
+SUCCESS 597 checks

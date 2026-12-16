@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53d823b817ba10a41a99b092a324e9c2, type: 3}
+  m_Name: RaceStartSignal
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.RaceStartSignalStyle
+  position: {x: 0, y: 65}
+  housingSize: {x: 420, y: 150}
+  enterSeconds: 0.22
+  exitSeconds: 0.18
+  startPopSeconds: 0.18
+  startHoldSeconds: 0.65
+  startFadeSeconds: 0.3
+  exitRise: 50
+  startText: START!
+  startFontSize: 108
+  startColor: {r: 1, g: 0.95, b: 0.77, a: 1}
+  startBottomColor: {r: 1, g: 0.68, b: 0.08, a: 1}
+  outlineColor: {r: 0.025, g: 0.1, b: 0.18, a: 1}
+  outlineWidth: 0.18
+  shadow: {r: 0.015, g: 0.035, b: 0.07, a: 0.65}
+  woodDark: {r: 0.3, g: 0.12, b: 0.045, a: 1}
+  wood: {r: 0.66, g: 0.29, b: 0.075, a: 1}
+  gold: {r: 1, g: 0.67, b: 0.16, a: 1}
+  goldHighlight: {r: 1, g: 0.91, b: 0.57, a: 1}
+  faceTop: {r: 0.075, g: 0.17, b: 0.25, a: 1}
+  faceBottom: {r: 0.025, g: 0.065, b: 0.12, a: 1}
+  rim: {r: 0.36, g: 0.23, b: 0.12, a: 1}
+  unlit: {r: 0.2, g: 0.055, b: 0.055, a: 1}
+  lit: {r: 1, g: 0.11, b: 0.055, a: 1}
+  lampCore: {r: 1, g: 0.59, b: 0.22, a: 1}
+  lampRing: {r: 1, g: 0.84, b: 0.4, a: 1}
+  glowOpacity: 0.36
+  glowSpread: 17
+  pulseCyclesPerSecond: 0.8

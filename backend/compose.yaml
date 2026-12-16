@@ -1,0 +1,69 @@
+# Local development. PostgreSQL and the API are bound to host loopback only.
+name: noddsay-backend
+services:
+  db:
+    image: postgres:18.6-bookworm
+    environment:
+      POSTGRES_DB: ${DB_NAME:-noddsay}
+      POSTGRES_USER: ${DB_USERNAME:-noddsay}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  api:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-noddsay}
+      DB_USERNAME: ${DB_USERNAME:-noddsay}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      CAMERA_LOG_DIRECTORY: /var/lib/noddsay/camera-logs
+      CAMERA_LOG_QUOTA_BYTES: ${CAMERA_LOG_QUOTA_BYTES:-10737418240}
+      CAMERA_LOG_MIN_FREE_BYTES: ${CAMERA_LOG_MIN_FREE_BYTES:-5368709120}
+      CAMERA_LOG_REQUESTS_PER_MINUTE: ${CAMERA_LOG_REQUESTS_PER_MINUTE:-10}
+      CAMERA_LOG_CONCURRENT_UPLOADS: ${CAMERA_LOG_CONCURRENT_UPLOADS:-4}
+      CAMERA_LOG_QUEUED_UPLOADS: ${CAMERA_LOG_QUEUED_UPLOADS:-128}
+      CAMERA_LOG_ADMISSION_WAIT_MS: ${CAMERA_LOG_ADMISSION_WAIT_MS:-10000}
+      AUTH_ACCESS_TTL: ${AUTH_ACCESS_TTL:-PT15M}
+      AUTH_REFRESH_TTL: ${AUTH_REFRESH_TTL:-P7D}
+      AUTH_REQUESTS_PER_MINUTE: ${AUTH_REQUESTS_PER_MINUTE:-600}
+      AUTH_SUBJECT_REQUESTS_PER_MINUTE: ${AUTH_SUBJECT_REQUESTS_PER_MINUTE:-60}
+      AUTH_LOGIN_FAILURES_PER_MINUTE: ${AUTH_LOGIN_FAILURES_PER_MINUTE:-10}
+      WEB_READ_REQUESTS_PER_MINUTE: ${WEB_READ_REQUESTS_PER_MINUTE:-120}
+      WEB_READ_IP_REQUESTS_PER_MINUTE: ${WEB_READ_IP_REQUESTS_PER_MINUTE:-3000}
+      WEB_UNVERIFIED_REQUESTS_PER_MINUTE: ${WEB_UNVERIFIED_REQUESTS_PER_MINUTE:-120}
+      RANKING_REQUESTS_PER_MINUTE: ${RANKING_REQUESTS_PER_MINUTE:-600}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      WEB_ORIGIN: ${WEB_ORIGIN:-https://k15a206.p.ssafy.io}
+      WEB_SECURE_COOKIE: ${WEB_SECURE_COOKIE:-true}
+      GOOGLE_WEB_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
+      GOOGLE_WEB_CLIENT_SECRET: ${GOOGLE_WEB_CLIENT_SECRET:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_AUTH: ${SMTP_AUTH:-true}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      SIGNUP_CODE_KEY: ${SIGNUP_CODE_KEY:-}
+      PASSWORD_RESET_CODE_KEY: ${PASSWORD_RESET_CODE_KEY:-${SIGNUP_CODE_KEY:-}}
+      EMAIL_DAILY_LIMIT: ${EMAIL_DAILY_LIMIT:-300}
+      EMAIL_QUOTA_TIME_ZONE: ${EMAIL_QUOTA_TIME_ZONE:-Asia/Seoul}
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    volumes:
+      - camera-log-data:/var/lib/noddsay/camera-logs
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  camera-log-data:
+    name: ${CAMERA_LOG_VOLUME_NAME:-noddsay-backend-camera-log-data}
+  postgres-data:
+    name: ${DB_VOLUME_NAME:-noddsay-postgres-data}

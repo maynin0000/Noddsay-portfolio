@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "eventId": "67df4934-f509-4e01-a6de-784bfc5aa310",
+  "clientVersion": "0.9.3",
+  "mapId": "tropical-river",
+  "mapVersion": "1.0.0",
+  "rulesVersion": "1.0.0",
+  "startedAt": "2026-11-05T15:47:07+09:00",
+  "durationMs": 420000,
+  "endReason": "completed",
+  "camera": {"name": "HD Pro Webcam C920", "width": 800, "height": 448, "fps": 29.6, "frameCount": 12000, "cameraDownMs": 1500},
+  "perf": {"inferMsAvg": 21.4, "gameFpsAvg": 47.0},
+  "seats": [
+    {"slot": 1, "presentFrames": 11760, "presentRatio": 0.98, "lostCount": 3, "rowSeconds": {"forward": 155, "backward": 3, "none": 250}, "rowEntries": {"forward": 12, "backward": 3, "none": 14}, "forwardToBackwardFlips": 2, "sustainedBackwardCount": 1},
+    {"slot": 2, "presentFrames": 12000, "presentRatio": 1, "lostCount": 0, "rowSeconds": {"forward": 160, "backward": 0, "none": 258.5}, "rowEntries": {"forward": 10, "backward": 0, "none": 11}, "forwardToBackwardFlips": 0, "sustainedBackwardCount": 0},
+    {"slot": 3, "presentFrames": 11400, "presentRatio": 0.95, "lostCount": 4, "rowSeconds": {"forward": 150, "backward": 5, "none": 240}, "rowEntries": {"forward": 13, "backward": 2, "none": 14}, "forwardToBackwardFlips": 1, "sustainedBackwardCount": 1},
+    {"slot": 4, "presentFrames": 11880, "presentRatio": 0.99, "lostCount": 1, "rowSeconds": {"forward": 170, "backward": 0, "none": 245}, "rowEntries": {"forward": 14, "backward": 0, "none": 15}, "forwardToBackwardFlips": 0, "sustainedBackwardCount": 0}
+  ],
+  "requests": [
+    {"motion": "BOW", "target": "slot", "targetId": 1, "asked": 12, "recognized": 10, "timedOut": 1, "cancelled": 1, "trackingLostTimeouts": 1, "medianMs": 1900, "p90Ms": 2600},
+    {"motion": "EAGLE", "target": "team", "targetId": 1, "asked": 4, "recognized": 0, "timedOut": 3, "cancelled": 1, "trackingLostTimeouts": 1, "medianMs": null, "p90Ms": null}
+  ],
+  "highlight": {"teams": [
+    {"team": 1, "clipSeconds": 9.8, "smileMoments": 4, "smileSeconds": 12.6, "peakSmileScore": 1.7},
+    {"team": 2, "clipSeconds": 6.9, "smileMoments": 2, "smileSeconds": 7.4, "peakSmileScore": 1.2}
+  ]}
+}

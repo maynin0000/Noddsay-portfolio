@@ -1,0 +1,26 @@
+Scene: Assets/_Project/Scenes/StartScreen_River.unity
+Playing: False; scene dirty: False
+Objects: 4096; mesh renderers: 2976; mesh vertices: 713590
+Missing scripts: 0
+Missing/transient mesh references: 
+Invalid material/shader references: 
+TMP labels: 13; invalid persistent fonts/materials: 
+Scene-local EventSystems: 1
+Motion references complete: True
+Button Adventure Start: StartScreen UI.BeginAdventure
+Button Ranking: StartScreen UI.ShowRanking
+Button How To Play: StartScreen UI.ShowHelp
+Button Settings: StartScreen UI.ShowSettings
+Button Sound: StartScreen UI.ToggleMute
+Button Return To Start: StartScreen UI.ReturnToMenu
+Button Close Dialog: StartScreen UI.CloseModal
+Button Toggle Fullscreen: StartScreen UI.ToggleFullscreen
+Adventure listeners: 1; return listeners: 1
+Adventure: BeginRiverPreview
+Return: ReturnToTitle
+Volume Subtle tropical colour grading: 3 components; all persistent=True
+Normals Palm frond: 0 near-zero / 288
+Normals Banana leaf: 0 near-zero / 288
+Normals Blue cape: 0 near-zero / 24
+Normals Coral cape: 0 near-zero / 24
+First enabled build scene: Assets/_Project/Scenes/StartScreen_River.unity

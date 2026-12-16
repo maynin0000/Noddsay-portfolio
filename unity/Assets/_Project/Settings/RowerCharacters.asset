@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f546c28c46a423c46a158bfdebea556e, type: 3}
+  m_Name: RowerCharacters
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Gameplay.RowerCharacterCatalog
+  characters:
+  - id: char-01
+    prefab: {fileID: 3541199457480191436, guid: a96ceff8bb9d09e4c9430442cb7ca51d, type: 3}
+  - id: char-02
+    prefab: {fileID: 1778155187835031173, guid: 9410f40a85e035640b1f52f2e6aec174, type: 3}
+  - id: char-03
+    prefab: {fileID: 1147577382890591080, guid: eb78afb7dc586584d9fb8b6a85cecd4b, type: 3}
+  - id: char-04
+    prefab: {fileID: 4235752491598476704, guid: 971c6b2db677fca4c92e28aea28e2992, type: 3}
+  - id: char-05
+    prefab: {fileID: 9001470488802848285, guid: e81e29f5bbdeca540906e46aa7a12593, type: 3}
+  - id: char-06
+    prefab: {fileID: 4124243807660219515, guid: f051677ce4380f34b937b2eeac21e5a5, type: 3}
+  - id: char-07
+    prefab: {fileID: 1360052195578452150, guid: f4d9d7d4b46d0d24886b3777013f5175, type: 3}
+  - id: char-08
+    prefab: {fileID: 5352468155434557466, guid: e383fbecf417c0e42882ecd02e7fc832, type: 3}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88bfdaf2af2ecb741a6d6d9efdafc97f, type: 3}
+  m_Name: FrontendSettingsLayout
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.FrontendSettingsLayoutSettings
+  panelWidth: 620
+  paddingLeft: 40
+  paddingRight: 40
+  paddingTop: 24
+  paddingBottom: 28
+  sectionSpacing: 16
+  titleHeight: 52
+  subtitleHeight: 28
+  headingSpacing: 6
+  rowHeight: 58
+  cameraHeadingHeight: 32
+  cameraHintHeight: 28
+  cameraSpacing: 10
+  buttonGap: 12
+  textInset: 8
+  soundButtonWidth: 120
+  volumeLabelWidth: 150
+  volumeValueWidth: 72
+  cameraArrowWidth: 54
+  gameButtonWidth: 176
+  tutorialButtonWidth: 240
+  closeSize: 50
+  closeInset: {x: 20, y: 20}
+  menuInset: {x: 18, y: 20}
+  raceProgressGap: 12

@@ -1,0 +1,1 @@
+PASS: settings and sound icons; no visible toolbar text; preserved ShowSettings/ToggleMute bindings; 72px hit areas; audioOn/audioOff switch with mute, restore volume, zero-volume unmute; original audio volume restored.

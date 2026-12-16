@@ -1,0 +1,6 @@
+Unity 6000.6.7f1 compiler and existing package/API references.
+Base: 989fbb702b74d1f49b4cddfd82ad0b1a9c8cb276
+Story-only source snapshot.
+Runtime Assembly-CSharp: PASS (exit 0)
+Editor Assembly-CSharp-Editor: PASS (exit 0)
+This is compilation validation, not a Windows Player build or a physical-camera test.

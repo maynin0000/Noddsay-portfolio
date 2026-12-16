@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 173388c9ec834134dbd80f62620af09a, type: 3}
+  m_Name: RaceActions
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.RaceActionStyle
+  comboCaptionSprite: {fileID: 21300000, guid: d2e523bc64be10d48b7eb7ef3129808a, type: 3}
+  sosWarningSprite: {fileID: 21300000, guid: 51d440decf35072429082cc3e04bff96, type: 3}
+  comboCaption: "\uBD80\uC2A4\uD130 \uCF64\uBCF4"
+  maxCaption: "\uBD80\uC2A4\uD130 MAX"
+  maxValue: MAX
+  countFormat: '{0}<size=55%>/{1}</size>'
+  ink: {r: 0.035, g: 0.12, b: 0.22, a: 1}
+  cream: {r: 1, g: 0.96, b: 0.84, a: 1}
+  gold: {r: 1, g: 0.69, b: 0.18, a: 1}
+  empty: {r: 0.15, g: 0.27, b: 0.36, a: 1}
+  charged: {r: 0.04, g: 0.85, b: 1, a: 1}
+  maxSpectrum:
+    serializedVersion: 2
+    key0: {r: 0, g: 1, b: 1, a: 1}
+    key1: {r: 0.45, g: 0.25, b: 1, a: 1}
+    key2: {r: 1, g: 0, b: 1, a: 0}
+    key3: {r: 1, g: 0.3, b: 0.1, a: 0}
+    key4: {r: 1, g: 0.92156863, b: 0.015686275, a: 0}
+    key5: {r: 0, g: 1, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 13107
+    ctime2: 26214
+    ctime3: 39321
+    ctime4: 52428
+    ctime5: 65535
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 6
+    m_NumAlphaKeys: 2
+  ringWidth: 0.24
+  segmentGapDegrees: 3
+  maxShimmerSpeed: 0.18
+  maxGlowEnabled: 1
+  maxGlowOpacity: 0.48
+  maxGlowSpread: 32
+  maxGlowCyclesPerSecond: 0.65
+  maxGlowFadeSeconds: 0.35
+  sosLabel: SOS
+  sosCooldownCaption: "\uC7AC\uC0AC\uC6A9"
+  sosRecoveryNoticeFormat: "\uBCF5\uADC0 \uC911 \xB7 {0}\uCD08 \uD6C4 \uB178 \uC813\uAE30 \uC7AC\uAC1C"
+  sosRed: {r: 0.9, g: 0.055, b: 0.08, a: 1}
+  sosPressed: {r: 0.7, g: 0.03, b: 0.05, a: 1}
+  sosHighlight: {r: 1, g: 0.16, b: 0.12, a: 1}
+  sosDisabled: {r: 0.56, g: 0.32, b: 0.32, a: 1}
+  sosSecondsFormat: "{0}<size=55%>\uCD08</size>"
+  sosCooldownFace: {r: 0.21, g: 0.12, b: 0.14, a: 1}
+  sosCooldownShade: {r: 0.02, g: 0.04, b: 0.08, a: 0.65}
+  sosRecoveryColor: {r: 1, g: 0.48, b: 0.12, a: 1}
+  sosReadyFlashSeconds: 0.7
+  sosBeaconBase: {r: 0.11, g: 0.16, b: 0.21, a: 1}
+  sosBeaconLight: {r: 1, g: 0.86, b: 0.5, a: 1}
+  sosReadyGlowOpacity: 0.65
+  sosBeaconCyclesPerSecond: 0.55
+  sosRimCyclesPerSecond: 0.18
+  dividerColor: {r: 0.9, g: 0.98, b: 1, a: 0.9}
+  dividerShadow: {r: 0.02, g: 0.08, b: 0.14, a: 0.85}
+  dividerWidth: 2
+  dashLength: 7
+  dashGap: 5

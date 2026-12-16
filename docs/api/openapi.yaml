@@ -1,0 +1,5902 @@
+openapi: 3.0.3
+x-backend:
+  implementationStory: S15P31A206-134
+  status: local4-implementation-review
+  implementationStories:
+  - S15P31A206-127
+  - S15P31A206-128
+  - S15P31A206-129
+  - S15P31A206-130
+  - S15P31A206-131
+  - S15P31A206-132
+  - S15P31A206-133
+  - S15P31A206-134
+  - S15P31A206-126
+  - S15P31A206-201
+  - S15P31A206-215
+  - S15P31A206-216
+  - S15P31A206-217
+  - S15P31A206-221
+  - S15P31A206-247
+  auth:
+    tokenStorage: PostgreSQL SHA-256 digests of random opaque tokens; no Redis
+    accessTtlDefault: PT15M
+    absoluteSessionTtlDefault: P7D
+    requestBodyMaxBytes: 16384
+    rateLimits:
+      policy: ../development/request-limits.md
+      authIpPerMinute: 600
+      webAuthSubjectPerMinute: 60
+      webReadSubjectPerMinute: 120
+      webReadIpPerMinute: 3000
+      webUnverifiedIpPerMinute: 120
+      loginFailuresPerEmailPerMinute: 10
+      subject: validated account UUID or DB-validated anonymous web session
+      window: single-process fixed minute; resets on restart
+    requestsPerIpPerMinuteDefault: 600
+  framework: Spring Boot 4.1.2 (Spring MVC)
+  java: 21
+  database: PostgreSQL 18.6
+  ports:
+    internalApi: 8080
+    internalDatabase: 5432
+    externalHttps: 443
+info:
+  title: noddsay 로컬 4인 API
+  version: 0.11.0
+  description: 한 계정·한 노트북의 4인 로컬 게임. 계정, 콘텐츠, 업적, 개발용 경기·아이템·충돌 로그, 경기 로그 기반 맵별 완주 랭킹 및 선택적 카메라 진단을 서버와 통신한다. 이전 온라인 방·경기·랭킹(/leaderboards)·사진 API는 종료되었다. 배포 여부는 MR/릴리스에서 별도로 확인한다.
+servers:
+- url: https://api.example.invalid/api/v1
+  description: 문서용 자리표시자. 실제 배포 주소 아님.
+security:
+- BearerAuth: []
+tags:
+- name: Release
+- name: Auth
+- name: Maps
+- name: Characters
+- name: Items
+- name: Motions
+- name: Achievements
+- name: WebAuth
+- name: DesktopLaunch
+- name: CameraDiagnostics
+- name: GameplayLogs
+- name: DeveloperGameplay
+- name: Rankings
+paths:
+  /users/me/gameplay-logs/{eventId}:
+    put:
+      operationId: submitGameplayLog
+      tags: [GameplayLogs]
+      summary: 개발용 로컬 경기 결과·아이템·충돌 로그 저장
+      description: 'JSON 최대 2MiB. 계정/경기 UUID별 불변 기록. 동일 내용 재전송은 200 duplicate, 변경 재전송은 409. 새 기록은 계정당 분당 60건. CSV는 개발자 DB 도구로 내보낸다. 자세한 계약은 gameplay-logs.md 참조.'
+      security:
+      - BearerAuth: []
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GameplayLog'
+      responses:
+        '200':
+          description: 최초 저장 또는 동일 내용 재전송
+          headers:
+            X-Request-Id:
+              schema: {type: string}
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [eventId, stored, duplicate]
+                properties:
+                  eventId: {type: string, format: uuid}
+                  stored: {type: boolean}
+                  duplicate: {type: boolean}
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /users/me/camera-logs/{eventId}:
+    put:
+      operationId: submitCameraLog
+      tags:
+      - CameraDiagnostics
+      summary: 경기 카메라 진단 요약 및 선택적 gzip 원본 저장
+      description: '로그인한 앱의 카메라 입력 경기마다 늘 수집(2026-11-06 변경, 끄기 설정 없음). 업적과 같은 eventId지만 수신 순서는 독립. 원본은 최초 수신 후 90일 이내 EC2 보관, 서버 반납 후 미보존. 요약만 먼저 보낸 뒤 원본 추가 가능. 재시도는 동일 gzip 바이트를 사용. 실제
+        지표 계산은 Unity, 조회는 SSH. 자세한 계약: camera-logs.md.'
+      security:
+      - BearerAuth: []
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 67df4934-f509-4e01-a6de-784bfc5aa310
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+              - summary
+              properties:
+                summary:
+                  $ref: '#/components/schemas/CameraLogSummary'
+                log:
+                  type: string
+                  format: binary
+                  description: 'gzip 최대 5MiB, 해제 최대 50MiB. #meta JSON(schema/eventId) + 규격 CSV 헤더. filename 무시.'
+              additionalProperties: false
+            encoding:
+              summary:
+                contentType: application/json
+              log:
+                contentType: application/gzip
+      responses:
+        '201':
+          description: 새 진단 저장
+          headers: &camera_id001
+            X-Request-Id: &camera_id002
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CameraLogReceipt'
+              example:
+                stored: true
+                duplicate: false
+                logStored: true
+        '200':
+          description: 동일 재시도 또는 누락 원본 추가
+          headers: *camera_id001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CameraLogReceipt'
+              example:
+                stored: false
+                duplicate: true
+                logStored: true
+        '400':
+          description: 잘못된 multipart/요약/gzip 또는 eventId 불일치
+          headers:
+            X-Request-Id: *camera_id002
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 인증 필요
+          headers:
+            X-Request-Id: *camera_id002
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 사용 불가 계정
+          headers:
+            X-Request-Id: *camera_id002
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'IDEMPOTENCY_CONFLICT: 같은 ID에 다른 요약 또는 gzip'
+          headers:
+            X-Request-Id: *camera_id002
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '410':
+          description: 'CAMERA_LOG_EXPIRED: 만료된 요약에 최초 원본 추가 불가'
+          headers:
+            X-Request-Id: *camera_id002
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: PAYLOAD_TOO_LARGE 또는 CAMERA_LOG_EXPANSION_LIMIT
+          headers:
+            X-Request-Id: *camera_id002
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '415':
+          description: part 또는 요청의 Content-Type 오류
+          headers:
+            X-Request-Id: *camera_id002
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'CAMERA_LOG_RATE_LIMITED: 계정별 60초 창 10회'
+          headers:
+            X-Request-Id: *camera_id002
+            Retry-After:
+              schema:
+                type: integer
+                example: 60
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: CAMERA_STORAGE_BUSY/CAMERA_STORAGE_FULL/CAMERA_STORAGE_UNAVAILABLE/SERVICE_UNAVAILABLE
+          headers:
+            X-Request-Id: *camera_id002
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /users/me/progress-events/{eventId}:
+    put:
+      operationId: submitProgressEvent
+      summary: submitProgressEvent
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgressReceipt'
+              example:
+                eventId: 44444444-4444-4444-8444-444444444444
+                acceptedAt: '2026-10-30T00:00:00Z'
+                achievements:
+                - achievementId: example-clear
+                  name: 예시 완주
+                  description: 예시 조건
+                  metricCode: COMPLETED_PLAY
+                  targetValue: 1
+                  condition: &id001 {}
+                  progressValue: 1
+                  achievedAt: '2026-10-30T00:00:00Z'
+                  updatedAt: '2026-10-30T00:00:00Z'
+                unlockedCharacterIds: []
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 44444444-4444-4444-8444-444444444444
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressEvent'
+            example:
+              mapId: aegean-delivery
+              mapVersion: 1.0.0
+              rulesVersion: 1.0.0
+              completed: true
+              itemUses:
+              - itemId: example-item
+                count: 1
+              itemCounters: []
+  /users/me/achievements:
+    get:
+      operationId: getMyAchievements
+      summary: getMyAchievements
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AchievementList'
+              example:
+                achievements:
+                - achievementId: example-clear
+                  name: 예시 완주
+                  description: 예시 조건
+                  metricCode: COMPLETED_PLAY
+                  targetValue: 1
+                  condition: *id001
+                  progressValue: 0
+                  achievedAt: null
+                  updatedAt: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /motions:
+    get:
+      operationId: listMotions
+      summary: listMotions
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotionList'
+              example:
+                motions:
+                - motionId: raise-hands
+                  motionCode: RAISE_HANDS
+                  name: 양손 들기
+                  description: 예시 동작
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /items:
+    get:
+      operationId: listItems
+      summary: listItems
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemList'
+              example:
+                items:
+                - itemId: example-item
+                  name: 예시 아이템
+                  effectType: STUN
+                  targetType: OPPONENT_TEAM
+                  durationMs: 1000
+                  active: true
+                  motionRules:
+                  - motionId: raise-hands
+                    motionCode: RAISE_HANDS
+                    purpose: USE
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /characters:
+    get:
+      operationId: listCharacters
+      summary: listCharacters
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CharacterList'
+              example:
+                characters:
+                - characterId: wing_band
+                  name: 날개 머리띠
+                  assetKey: wing_band
+                  isDefault: true
+                  active: true
+                  unlocked: true
+                  unlockedAt: null
+                  unlockAchievementId: null
+                  unlockCondition: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /maps/{mapId}:
+    get:
+      operationId: getCurrentMap
+      summary: getCurrentMap
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocalMap'
+              example: &id002
+                mapId: aegean-delivery
+                mapVersion: 1.0.0
+                rulesVersion: 1.0.0
+                name: 예시 맵
+                sceneKey: ExampleScene
+                active: true
+                updatedAt: '2026-10-30T00:00:00Z'
+                checkpoints:
+                - checkpointId: 22222222-2222-4222-8222-222222222222
+                  checkpointCode: START
+                  sequence: 0
+                  type: START
+                  nextCheckpointCodes:
+                  - FINISH
+                - checkpointId: 33333333-3333-4333-8333-333333333333
+                  checkpointCode: FINISH
+                  sequence: 1
+                  type: FINISH
+                  nextCheckpointCodes: []
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: mapId
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+  /auth/google/start:
+    post:
+      x-implementation-status: implemented
+      operationId: startGoogleLogin
+      tags:
+      - Auth
+      summary: Google 브라우저 로그인 시작
+      description: 5분짜리 일회용 시도. 기본 브라우저·S256 PKCE·state·nonce를 사용한다. Google 미설정이면 GOOGLE_NOT_CONFIGURED(503).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoogleStartRequest'
+            example:
+              redirectUri: http://127.0.0.1:51024/oauth2/callback/
+              codeChallenge: E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
+      responses:
+        '200':
+          description: 성공.
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+              description: 요청 추적 ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoogleStartResponse'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security: []
+  /auth/google/exchange:
+    post:
+      x-implementation-status: implemented
+      operationId: exchangeGoogleCode
+      tags:
+      - Auth
+      summary: Google 인가 코드 교환
+      description: 시도를 먼저 소비한 후 Google 코드 교환 및 ID 토큰 검증. 기존 사용자는 AUTHENTICATED, 신규는 10분짜리 REGISTRATION_REQUIRED. 응답 유실·Google 통신 실패는 브라우저부터 재시작한다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoogleExchangeRequest'
+            example:
+              attemptToken: g_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG
+              state: s_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG
+              code: synthetic-google-authorization-code
+              codeVerifier: dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
+      responses:
+        '200':
+          description: 성공.
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+              description: 요청 추적 ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoogleExchangeResponse'
+              example:
+                status: REGISTRATION_REQUIRED
+                session: null
+                registrationToken: gr_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG
+                email: new-user@example.com
+                expiresAt: '2026-10-28T01:10:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security: []
+  /auth/google/register:
+    post:
+      x-implementation-status: implemented
+      operationId: registerGoogleUser
+      tags:
+      - Auth
+      summary: Google 최초 팀 등록
+      description: 계정·팀·Google 고유 ID 연결·noddsay 세션을 원자적으로 생성. 팀 충돌은 같은 티켓으로 수정 가능. 기존 이메일 충돌은 GOOGLE_ACCOUNT_LINK_REQUIRED(409), 자동 병합 없음.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoogleRegisterRequest'
+            example:
+              registrationToken: gr_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG
+              displayName: 노젓는팀
+      responses:
+        '201':
+          description: 성공.
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+              description: 요청 추적 ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security: []
+  /auth/google/link:
+    post:
+      x-implementation-status: implemented
+      operationId: linkGoogleIdentity
+      tags:
+      - Auth
+      summary: 기존 이메일 계정에 Google 연결
+      description: 현재 Bearer 세션과 기존 비밀번호 재확인이 필요하다. 두 계정의 이메일이 같다는 이유로 연결하지 않는다. GOOGLE_IDENTITY_ALREADY_LINKED(409), PASSWORD_CONFIRMATION_FAILED(403).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoogleLinkRequest'
+            example:
+              registrationToken: gr_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG
+              password: synthetic-password-126
+      responses:
+        '200':
+          description: 성공.
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+              description: 요청 추적 ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /client-releases/latest:
+    get:
+      x-implementation-status: implemented
+      operationId: getLatestClientRelease
+      tags:
+      - Release
+      summary: 설치 파일 정보
+      description: 지원 OS·CPU와 배포 방식은 검토 필요. 실제 게시된 빌드만 반환. OS·CPU 예시는 지원 완료 선언이 아니다.
+      security: []
+      parameters:
+      - name: platform
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - WINDOWS
+          - MACOS
+      - name: architecture
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - X64
+          - ARM64
+      responses:
+        '200':
+          description: 성공.
+          headers:
+            X-Request-Id:
+              description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientRelease'
+              example:
+                platform: WINDOWS
+                architecture: X64
+                version: 0.1.0
+                downloadUrl: https://downloads.example.invalid/noddsay/0.1.0/windows-x64.zip
+                sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+                sizeBytes: 104857600
+                publishedAt: '2026-10-26T04:00:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /rankings:
+    get:
+      x-implementation-status: implemented
+      operationId: getMapRanking
+      tags:
+      - Rankings
+      summary: 맵별 완주 기록 랭킹
+      description: >-
+        Story 267/279. 요청한 맵의 현재 활성 mapVersion·rulesVersion과 같은 CAMERA 경기 로그에서 완주한 팀 기록을
+        finishTimeMs 오름차순으로 반환한다. 확인된 user_id+event_id+teamId 및 맵·완주 시간이 일치하는 지정 기록만
+        별도 테이블의 BLG·황덕 표시명으로 보정하며 원본 로그는 보존한다. 보정 후 팀명이 정확히 개발자인 팀은 항상 제외한다.
+        received_at이 2026-11-13T00:59:57Z 이하이고 tropical-river의 138050ms 미만 또는 desert-oasis의 135362ms 미만인
+        팀 기록만 제외한다. 기준과 같은 기록과 기준 시각 이후 신기록은 유지한다. 보정·제외 후 같은 계정·같은 팀명은
+        최고 기록 하나만 선택한다. 키보드·자동 테스트·미완주·보정 후에도 팀명 없는 로그와
+        비활성 계정은 제외한다. 동점은 서버 수신 시각이 빠른 기록이 앞선다. 로그인 없이 조회하며 Authorization 헤더는 읽지 않는다.
+        클라이언트 보고값이므로 부정행위 검증 기록이 아니다. IP당 분당 RANKING_REQUESTS_PER_MINUTE(기본 600)를 넘으면 429.
+      security: []
+      parameters:
+      - name: mapId
+        in: query
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-z0-9][a-z0-9-]{0,63}$
+        example: tropical-river
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 10
+      responses:
+        '200':
+          description: 성공. 기록이 없으면 entries는 빈 배열.
+          headers:
+            X-Request-Id:
+              description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MapRanking'
+              example:
+                mapId: tropical-river
+                mapName: 포세이돈의 물장난
+                mapVersion: 1.0.0
+                rulesVersion: 1.0.0
+                asOf: '2026-11-11T02:00:00Z'
+                entries:
+                - rank: 1
+                  teamName: 번개팀
+                  finishTimeMs: 28000
+                  recordedAt: '2026-11-11T01:58:12.345Z'
+                  eventId: 5f0c2a1e-8b7d-4c3a-9e21-6d4f0b8a1c22
+                - rank: 2
+                  teamName: 모래바람
+                  finishTimeMs: 45000
+                  recordedAt: '2026-11-11T01:40:03.120Z'
+                  eventId: 0b9e6c55-2f1a-4d8e-b3c7-91a2e4f6d0aa
+        '400':
+          $ref: '#/components/responses/Error400'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/register:
+    post:
+      x-implementation-status: implemented
+      operationId: registerUser
+      tags:
+      - Auth
+      summary: 회원가입
+      description: 이메일 확인 후 받은 signupToken이 필요하다. 누락·만료·재사용·이메일 불일치는 422 SIGNUP_VERIFICATION_REQUIRED. 중복 이메일은 유효한 증표 확인 후 409 EMAIL_ALREADY_EXISTS. 로그인은 별도.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example:
+              signupToken: su_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              email: rower@example.com
+              password: EXAMPLE_ONLY_password_123!
+              displayName: 노젓는팀
+      responses:
+        '201':
+          description: 성공.
+          headers:
+            X-Request-Id:
+              description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              example:
+                userId: 11111111-1111-4111-8111-111111111111
+                email: rower@example.com
+                createdAt: '2026-10-26T04:00:00Z'
+                displayName: 노젓는팀
+        '400':
+          $ref: '#/components/responses/Error400'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/login:
+    post:
+      x-implementation-status: implemented
+      operationId: login
+      tags:
+      - Auth
+      summary: 로그인
+      description: 이메일·비밀번호 불일치는 동일한 INVALID_CREDENTIALS. 토큰 유효기간은 응답 시각을 따른다.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              email: rower@example.com
+              password: EXAMPLE_ONLY_password_123!
+      responses:
+        '200':
+          description: 성공.
+          headers:
+            X-Request-Id:
+              description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+              example:
+                user:
+                  userId: 11111111-1111-4111-8111-111111111111
+                  email: rower@example.com
+                  createdAt: '2026-10-26T04:00:00Z'
+                  displayName: 노젓는팀
+                tokenType: Bearer
+                accessToken: EXAMPLE_ONLY_ACCESS_TOKEN_NOT_A_CREDENTIAL
+                accessTokenExpiresAt: '2026-10-26T04:15:00Z'
+                refreshToken: EXAMPLE_ONLY_REFRESH_TOKEN_NOT_A_CREDENTIAL
+                refreshTokenExpiresAt: '2026-11-02T04:00:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/refresh:
+    post:
+      x-implementation-status: implemented
+      operationId: refreshSession
+      tags:
+      - Auth
+      summary: 토큰 회전
+      description: 사용한 Refresh 토큰 폐기. 이전 토큰 재사용은 세션 전체 폐기. 갱신 직렬화, 응답 유실은 재로그인. 로그인 시점부터 절대 7일 기본값이며 갱신으로 연장하지 않음.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+            example:
+              refreshToken: EXAMPLE_ONLY_REFRESH_TOKEN_NOT_A_CREDENTIAL
+      responses:
+        '200':
+          description: 성공.
+          headers:
+            X-Request-Id:
+              description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+              example:
+                user:
+                  userId: 11111111-1111-4111-8111-111111111111
+                  email: rower@example.com
+                  createdAt: '2026-10-26T04:00:00Z'
+                  displayName: 노젓는팀
+                tokenType: Bearer
+                accessToken: EXAMPLE_ONLY_ROTATED_ACCESS_NOT_A_CREDENTIAL
+                accessTokenExpiresAt: '2026-10-26T04:15:00Z'
+                refreshToken: EXAMPLE_ONLY_ROTATED_REFRESH_NOT_A_CREDENTIAL
+                refreshTokenExpiresAt: '2026-11-02T04:00:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /auth/logout:
+    post:
+      x-implementation-status: implemented
+      operationId: logout
+      tags:
+      - Auth
+      summary: 해당 로그인 세션 종료
+      description: 해당 로그인 세션의 Access/Refresh 토큰을 즉시 폐기한다. 형식이 유효하면 알 수 없는 토큰이나 이미 폐기한 토큰도 204를 반환한다.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+            example:
+              refreshToken: EXAMPLE_ONLY_REFRESH_TOKEN_NOT_A_CREDENTIAL
+      responses:
+        '204':
+          description: 성공, 본문 없음.
+          headers:
+            X-Request-Id:
+              description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+              schema:
+                type: string
+        '400':
+          $ref: '#/components/responses/Error400'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /users/me:
+    get:
+      x-implementation-status: implemented
+      operationId: getMe
+      tags:
+      - Auth
+      summary: 현재 계정·팀
+      description: ''
+      responses:
+        '200':
+          description: 성공.
+          headers:
+            X-Request-Id:
+              description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              example:
+                userId: 11111111-1111-4111-8111-111111111111
+                email: rower@example.com
+                createdAt: '2026-10-26T04:00:00Z'
+                displayName: 노젓는팀
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /maps:
+    get:
+      operationId: listMaps
+      summary: listMaps
+      security:
+      - BearerAuth: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocalMapList'
+              example:
+                maps:
+                - *id002
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /web/auth/session:
+    get:
+      operationId: getWebSession
+      tags:
+      - WebAuth
+      summary: 웹 세션 확인 및 익명 CSRF 컨텍스트 발급
+      description: 인증 POST 한도와 별도로 검증된 계정·익명 세션당 120회/분, IP 전체 3000회/분 제한을 적용한다. 유효한 세션이 없으면 익명 DB 행 생성 전에 IP당 120회/분으로 제한한다. 같은 계정의 여러 브라우저는 개인 조회 한도를 공유한다.
+      security: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Set-Cookie: &id003
+              schema:
+                type: string
+              description: Opaque HttpOnly cookie; login rotates it. No token fields in JSON.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebSession'
+              example:
+                status: ANONYMOUS
+                user: null
+                csrfToken: c_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                expiresAt: '2026-11-02T05:10:00Z'
+                registrationEmail: null
+                googleVerifiedAt: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /web/auth/email-verifications:
+    post:
+      x-implementation-status: implemented
+      operationId: sendSignupEmail
+      tags: [WebAuth]
+      summary: 가입 이메일 인증번호 발송 또는 재발송
+      description: 이메일당 최소 60초 간격, 1시간 창에 최대 5회. 전체 발송은 기본 한국 시간 하루 300통이며 SMTP 실패도 차감한다. 주소별 제한은 429 EMAIL_RESEND_LIMITED, 하루 전체 소진은 429 EMAIL_DAILY_LIMIT_REACHED와 다음 자정까지의 Retry-After를 반환한다. 거절된 재발송은 기존 번호·증표를 보존한다. 메일 설정·발송 실패는 503 EMAIL_DELIVERY_UNAVAILABLE.
+      security: [{WebSessionCookie: []}]
+      parameters:
+      - {name: Origin, in: header, required: true, schema: {type: string}}
+      - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email]
+              properties:
+                email: {type: string, format: email, maxLength: 254}
+            example: {email: player@example.com}
+      responses:
+        '204':
+          description: SMTP 발송 성공. 응답 본문이 없다.
+          headers:
+            X-Request-Id: {schema: {type: string}}
+            Cache-Control: {schema: {type: string, example: no-store}}
+        '400': {$ref: '#/components/responses/Error400'}
+        '401': {$ref: '#/components/responses/Error401'}
+        '403': {$ref: '#/components/responses/Error403'}
+        '409': {$ref: '#/components/responses/Error409'}
+        '413': {$ref: '#/components/responses/Error413'}
+        '415': {$ref: '#/components/responses/Error415'}
+        '422': {$ref: '#/components/responses/Error422'}
+        '429': {$ref: '#/components/responses/Error429'}
+        '503': {$ref: '#/components/responses/Error503'}
+  /web/auth/email-verifications/verify:
+    post:
+      x-implementation-status: implemented
+      operationId: verifySignupEmail
+      tags: [WebAuth]
+      summary: 가입 이메일 인증번호 확인
+      description: 5분 안에 6자리 번호를 확인한다. 틀린 번호 5회·만료·사용한 번호는 422 EMAIL_VERIFICATION_INVALID. 증표는 발급 후 5분간 유효하다.
+      security: [{WebSessionCookie: []}]
+      parameters:
+      - {name: Origin, in: header, required: true, schema: {type: string}}
+      - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email, code]
+              properties:
+                email: {type: string, format: email, maxLength: 254}
+                code: {type: string, pattern: '^[0-9]{6}$'}
+            example: {email: player@example.com, code: '012345'}
+      responses:
+        '200':
+          description: 인증 성공. 가입 증표를 발급하며 같은 번호는 다시 확인할 수 없다.
+          headers:
+            X-Request-Id: {schema: {type: string}}
+            Cache-Control: {schema: {type: string, example: no-store}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SignupProof'}
+              example: {signupToken: 'su_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', expiresAt: '2026-11-05T00:05:00Z'}
+        '400': {$ref: '#/components/responses/Error400'}
+        '401': {$ref: '#/components/responses/Error401'}
+        '403': {$ref: '#/components/responses/Error403'}
+        '409': {$ref: '#/components/responses/Error409'}
+        '413': {$ref: '#/components/responses/Error413'}
+        '415': {$ref: '#/components/responses/Error415'}
+        '422': {$ref: '#/components/responses/Error422'}
+        '429': {$ref: '#/components/responses/Error429'}
+        '503': {$ref: '#/components/responses/Error503'}
+  /web/auth/password-resets:
+    post:
+      x-implementation-status: implemented
+      operationId: requestPasswordReset
+      tags: [WebAuth]
+      summary: 비밀번호 재설정 인증번호 요청
+      description: 활성 비밀번호 계정의 발송 대기열 등록에 성공하면 빈 202 Accepted를 반환한다. SMTP 발송·수신 완료를 보장하지 않는다. 이메일 검증·메일 설정 확인 후, 일일 한도·주소별 재발송 제한·요청 행 변경 전에 계정을 조회한다. 미가입은 404 PASSWORD_RESET_ACCOUNT_NOT_FOUND, 비활성은 403 ACCOUNT_DISABLED, 활성 Google 전용은 409 PASSWORD_RESET_GOOGLE_ONLY다. 비활성 검사를 먼저 하며 이 오류들은 기존 요청·주소별 횟수·일일 한도를 변경하지 않는다. 인증 IP 전체 600회/분과 검증된 계정·익명 세션별 60회/분 제한은 다른 인증 요청과 합산하며 오류에도 적용된다. 일반 웹 GET은 별도 조회 한도다. DB 작업자가 발송 직전 계정 상태를 재확인한다. 인증번호는 요청부터 5분, 재요청은 60초 간격·주소당 시간당 5회다. 접수는 이전 번호·증표를 무효화하며 제한으로 거절하면 보존한다. 발송 가능한 계정에 소진된 일일 한도는 429 EMAIL_DAILY_LIMIT_REACHED이며 실제 SMTP 시도만 발송량을 차감한다. 접수 뒤 SMTP 실패·대기 중 한도 소진은 운영 로그로 확인하며 자동 재발송하지 않는다.
+      security: [{WebSessionCookie: []}]
+      parameters:
+      - {name: Origin, in: header, required: true, schema: {type: string}}
+      - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email]
+              properties:
+                email: {type: string, format: email, maxLength: 254}
+            example: {email: player@example.com}
+      responses:
+        '202':
+          description: 활성 비밀번호 계정의 발송 대기열 등록 완료. 빈 본문이며 실제 발송·수신 완료를 의미하지 않는다.
+          headers:
+            X-Request-Id: {schema: {type: string}}
+            Cache-Control: {schema: {type: string, example: no-store}}
+        '400': {$ref: '#/components/responses/Error400'}
+        '401': {$ref: '#/components/responses/Error401'}
+        '403':
+          description: ACCOUNT_DISABLED는 비활성 계정(비밀번호 유무와 무관). WEB_REQUEST_FORBIDDEN은 Origin·CSRF 오류. 오류 코드를 구분한다.
+          headers:
+            X-Request-Id: {schema: {type: string}}
+            Cache-Control: {schema: {type: string, example: no-store}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              examples:
+                disabled:
+                  value: {code: ACCOUNT_DISABLED, message: 사용할 수 없는 계정입니다., requestId: req-example-001, details: []}
+                forbidden:
+                  value: {code: WEB_REQUEST_FORBIDDEN, message: 요청 출처 또는 CSRF 토큰을 확인해주세요., requestId: req-example-001, details: []}
+        '404':
+          description: PASSWORD_RESET_ACCOUNT_NOT_FOUND. 가입되지 않은 이메일. 요청 행·발송 한도 불변.
+          headers:
+            X-Request-Id: {schema: {type: string}}
+            Cache-Control: {schema: {type: string, example: no-store}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {code: PASSWORD_RESET_ACCOUNT_NOT_FOUND, message: 가입되지 않은 이메일이에요. 회원가입 후 이용해주세요., requestId: req-example-001, details: []}
+        '409':
+          description: PASSWORD_RESET_GOOGLE_ONLY는 활성 Google 전용 계정. ALREADY_AUTHENTICATED는 로그인된 요청 세션. 오류 코드를 구분한다.
+          headers:
+            X-Request-Id: {schema: {type: string}}
+            Cache-Control: {schema: {type: string, example: no-store}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              examples:
+                googleOnly:
+                  value: {code: PASSWORD_RESET_GOOGLE_ONLY, message: Google로 가입한 계정이에요. Google로 로그인해주세요., requestId: req-example-001, details: []}
+                authenticated:
+                  value: {code: ALREADY_AUTHENTICATED, message: 이미 로그인되어 있습니다., requestId: req-example-001, details: []}
+        '413': {$ref: '#/components/responses/Error413'}
+        '415': {$ref: '#/components/responses/Error415'}
+        '422': {$ref: '#/components/responses/Error422'}
+        '429': {$ref: '#/components/responses/Error429'}
+        '503': {$ref: '#/components/responses/Error503'}
+  /web/auth/password-resets/verify:
+    post:
+      x-implementation-status: implemented
+      operationId: verifyPasswordReset
+      tags: [WebAuth]
+      summary: 비밀번호 재설정 인증번호 확인
+      description: 만료·틀린 번호 5회·재사용·미발송 번호는 422 EMAIL_VERIFICATION_INVALID. 성공하면 5분 유효한 일회용 변경 증표를 발급한다. 회원가입 인증번호·증표와 교환할 수 없다.
+      security: [{WebSessionCookie: []}]
+      parameters:
+      - {name: Origin, in: header, required: true, schema: {type: string}}
+      - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email, code]
+              properties:
+                email: {type: string, format: email, maxLength: 254}
+                code: {type: string, pattern: '^[0-9]{6}$'}
+            example: {email: player@example.com, code: '012345'}
+      responses:
+        '200':
+          description: 인증 성공. 원문 증표를 서버에 저장하지 않는다.
+          headers:
+            X-Request-Id: {schema: {type: string}}
+            Cache-Control: {schema: {type: string, example: no-store}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PasswordResetProof'}
+              example: {verificationToken: 'pr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', expiresAt: '2026-11-05T00:05:00Z'}
+        '400': {$ref: '#/components/responses/Error400'}
+        '401': {$ref: '#/components/responses/Error401'}
+        '403': {$ref: '#/components/responses/Error403'}
+        '409': {$ref: '#/components/responses/Error409'}
+        '413': {$ref: '#/components/responses/Error413'}
+        '415': {$ref: '#/components/responses/Error415'}
+        '422': {$ref: '#/components/responses/Error422'}
+        '429': {$ref: '#/components/responses/Error429'}
+        '503': {$ref: '#/components/responses/Error503'}
+  /web/auth/password-resets/complete:
+    post:
+      x-implementation-status: implemented
+      operationId: completePasswordReset
+      tags: [WebAuth]
+      summary: 새 비밀번호 저장 및 기존 로그인 무효화
+      description: 인증 증표 소비·비밀번호 변경·credential version 증가를 하나의 트랜잭션으로 처리한다. 기존 웹·Access/Refresh·앱 실행 승인은 사용할 수 없다. 자동 로그인하지 않는다. 만료·재사용·다른 목적 증표는 422 PASSWORD_RESET_VERIFICATION_REQUIRED이며 입력 검증 실패는 증표를 소비하지 않는다.
+      security: [{WebSessionCookie: []}]
+      parameters:
+      - {name: Origin, in: header, required: true, schema: {type: string}}
+      - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [verificationToken, newPassword]
+              properties:
+                verificationToken: {type: string, pattern: '^pr_[A-Za-z0-9_-]{43}$'}
+                newPassword: {type: string, minLength: 12, maxLength: 128, writeOnly: true}
+            example: {verificationToken: 'pr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', newPassword: 'Example-new-password_123!'}
+      responses:
+        '204':
+          description: 비밀번호 변경 완료. 새 비밀번호로 다시 로그인한다.
+          headers:
+            X-Request-Id: {schema: {type: string}}
+            Cache-Control: {schema: {type: string, example: no-store}}
+        '400': {$ref: '#/components/responses/Error400'}
+        '401': {$ref: '#/components/responses/Error401'}
+        '403': {$ref: '#/components/responses/Error403'}
+        '409': {$ref: '#/components/responses/Error409'}
+        '413': {$ref: '#/components/responses/Error413'}
+        '415': {$ref: '#/components/responses/Error415'}
+        '422': {$ref: '#/components/responses/Error422'}
+        '429': {$ref: '#/components/responses/Error429'}
+        '503': {$ref: '#/components/responses/Error503'}
+  /web/auth/register:
+    post:
+      operationId: registerWebAccount
+      tags:
+      - WebAuth
+      summary: 이메일 가입과 웹 로그인
+      description: 가입 이메일과 일치하는 일회용 signupToken이 필요하다. 유효하지 않으면 422 SIGNUP_VERIFICATION_REQUIRED.
+      security:
+      - WebSessionCookie: []
+      responses:
+        '201':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Set-Cookie: *id003
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebSession'
+              example: &id004
+                status: AUTHENTICATED
+                user:
+                  userId: 11111111-1111-4111-8111-111111111111
+                  email: rower@example.com
+                  createdAt: '2026-10-26T04:00:00Z'
+                  displayName: 노젓는팀
+                csrfToken: c_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                expiresAt: '2026-11-09T05:00:00Z'
+                registrationEmail: null
+                googleVerifiedAt: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Browser-supplied exact WEB_ORIGIN; website and API share one origin.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Most recent csrfToken from /web/auth/session or login response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example:
+              signupToken: su_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              email: player@example.com
+              password: Example_password_123!
+              displayName: 웹 플레이어
+  /web/auth/login:
+    post:
+      operationId: loginWebAccount
+      tags:
+      - WebAuth
+      summary: 이메일 웹 로그인 및 쿠키 회전
+      description: 인증 IP 전체 600회/분과 검증된 계정·익명 세션별 60회/분 한도를 적용한다. 입력 검증 후 정규화한 대상 이메일의 실패·진행 중 로그인 합계가 10회/분이면 429 RATE_LIMITED를 반환한다. 웹·네이티브·IP·세션을 바꿔도 대상 이메일의 실패 한도는 공유하며 성공은 이전 실패를 초기화하지 않는다. 일반 웹 GET은 인증 한도를 소모하지 않는다.
+      security:
+      - WebSessionCookie: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Set-Cookie: *id003
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebSession'
+              example: *id004
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Browser-supplied exact WEB_ORIGIN; website and API share one origin.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Most recent csrfToken from /web/auth/session or login response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              email: player@example.com
+              password: Example_password_123!
+  /web/auth/logout:
+    post:
+      operationId: logoutWebAccount
+      tags:
+      - WebAuth
+      summary: 웹 세션과 진행 중인 인증 폐기
+      security:
+      - WebSessionCookie: []
+      responses:
+        '204':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Set-Cookie: *id003
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Browser-supplied exact WEB_ORIGIN; website and API share one origin.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Most recent csrfToken from /web/auth/session or login response.
+  /web/auth/google/start:
+    post:
+      operationId: startWebGoogle
+      tags:
+      - WebAuth
+      summary: 브라우저에 연결된 Google Web OAuth 시작
+      security:
+      - WebSessionCookie: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebGoogleAuthorization'
+              example:
+                authorizationUrl: https://accounts.google.com/o/oauth2/v2/auth?client_id=example.apps.googleusercontent.com&state=example
+                expiresAt: '2026-11-02T05:05:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Browser-supplied exact WEB_ORIGIN; website and API share one origin.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Most recent csrfToken from /web/auth/session or login response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebGoogleStart'
+            example:
+              purpose: LOGIN
+  /web/auth/google/callback:
+    get:
+      operationId: completeWebGoogle
+      tags:
+      - WebAuth
+      summary: 'Google callback: 고정 완료 페이지로 303 이동'
+      description: >-
+        성공은 WEB_ORIGIN/auth/google/complete, 처리된 콜백 실패는 같은 경로의 ?error=서버_코드로 303 이동한다.
+        LOGIN의 미연결 Google subject와 같은 이메일 계정이 있으면 가입 대기를 만들지 않고 GOOGLE_ACCOUNT_LINK_REQUIRED로 이동한다.
+        취소는 GOOGLE_LOGIN_CANCELLED, state/시도/브라우저 세션 누락·만료는 GOOGLE_FLOW_EXPIRED,
+        콜백 시 설정 누락은 GOOGLE_WEB_NOT_CONFIGURED다. 그 외 검증·계정 오류도 서버 코드만 전달한다.
+        요청 제한은 RATE_LIMITED, DB/트랜잭션 실패는 SERVICE_UNAVAILABLE다. 알려지지 않은 코드는 완료 페이지의 일반 실패 문구로 처리한다.
+        Google 시작·가입·연결 등 fetch API의 JSON 오류 계약은 유지한다. 프록시/컨테이너 단계의 요청 거부는 별도 HTTP 오류가 될 수 있다.
+      security:
+      - WebSessionCookie: []
+      responses:
+        '303':
+          description: 성공 또는 처리된 콜백 실패. 실패는 Location의 error 쿼리로 구분하며 응답 본문은 없다.
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Location:
+              schema:
+                type: string
+                format: uri
+              description: Fixed WEB_ORIGIN/auth/google/complete, with an encoded server error code on failure. No credentials or provider error text in the redirect.
+              examples:
+                success:
+                  value: https://k15a206.p.ssafy.io/auth/google/complete
+                existingEmail:
+                  value: https://k15a206.p.ssafy.io/auth/google/complete?error=GOOGLE_ACCOUNT_LINK_REQUIRED
+                cancelled:
+                  value: https://k15a206.p.ssafy.io/auth/google/complete?error=GOOGLE_LOGIN_CANCELLED
+                expired:
+                  value: https://k15a206.p.ssafy.io/auth/google/complete?error=GOOGLE_FLOW_EXPIRED
+                unconfigured:
+                  value: https://k15a206.p.ssafy.io/auth/google/complete?error=GOOGLE_WEB_NOT_CONFIGURED
+            Retry-After:
+              description: Present on RATE_LIMITED redirects; seconds until retry.
+              schema:
+                type: string
+            Set-Cookie: *id003
+      parameters:
+      - name: state
+        in: query
+        required: true
+        schema:
+          type: string
+        description: Browser-bound one-use state
+      - name: code
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Authorization code, required on success
+      - name: error
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Provider cancellation/error; response is sanitized
+  /web/auth/google/register:
+    post:
+      operationId: registerWebGoogle
+      tags:
+      - WebAuth
+      summary: 검증된 Google 신원으로 표시 이름 등록 및 웹 로그인
+      security:
+      - WebSessionCookie: []
+      responses:
+        '201':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Set-Cookie: *id003
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebSession'
+              example: *id004
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Browser-supplied exact WEB_ORIGIN; website and API share one origin.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Most recent csrfToken from /web/auth/session or login response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebGoogleRegister'
+            example:
+              displayName: 웹 플레이어
+  /web/auth/google/link:
+    post:
+      operationId: linkWebGoogle
+      tags:
+      - WebAuth
+      summary: 기존 계정 비밀번호 확인 후 Google 명시적 연결
+      security:
+      - WebSessionCookie: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+            Referrer-Policy:
+              schema:
+                type: string
+                example: no-referrer
+            Set-Cookie: *id003
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebSession'
+              example: *id004
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Browser-supplied exact WEB_ORIGIN; website and API share one origin.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Most recent csrfToken from /web/auth/session or login response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebGoogleLink'
+            example:
+              password: Example_password_123!
+  /web/game-launches:
+    post:
+      operationId: createDesktopLaunch
+      tags:
+      - DesktopLaunch
+      summary: 로그인한 브라우저의 앱 실행 요청 생성
+      security:
+      - WebSessionCookie: []
+      responses:
+        '201':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DesktopLaunchCreated'
+              example:
+                launchId: 55555555-5555-4555-8555-555555555555
+                launchUri: noddsay://launch?requestId=55555555-5555-4555-8555-555555555555
+                expiresAt: '2026-11-02T05:03:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Browser-supplied exact WEB_ORIGIN; website and API share one origin.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Most recent csrfToken from /web/auth/session or login response.
+  /web/game-launches/{id}:
+    get:
+      operationId: getDesktopLaunch
+      tags:
+      - DesktopLaunch
+      summary: 자기 브라우저의 실행 상태와 확인 코드 조회
+      description: 인증 POST 한도와 별도로 검증된 계정·익명 세션당 120회/분, IP 전체 3000회/분 제한을 적용한다. 같은 계정의 여러 브라우저는 개인 조회 한도를 공유하지만 실행 요청 소유권은 해당 브라우저로 제한된다. 429에서는 Retry-After만큼 대기하고 완료·취소·만료 시 폴링을 종료한다.
+      security:
+      - WebSessionCookie: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DesktopLaunchStatus'
+              example: &id005
+                launchId: 55555555-5555-4555-8555-555555555555
+                status: AWAITING_APPROVAL
+                confirmationCode: 63E2-C5A0-42E4
+                expiresAt: '2026-11-02T05:03:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 55555555-5555-4555-8555-555555555555
+  /web/game-launches/{id}/approve:
+    post:
+      operationId: approveDesktopLaunch
+      tags:
+      - DesktopLaunch
+      summary: 앱 코드 비교 후 사용자가 승인
+      security:
+      - WebSessionCookie: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DesktopLaunchStatus'
+              example:
+                launchId: 55555555-5555-4555-8555-555555555555
+                status: APPROVED
+                confirmationCode: 63E2-C5A0-42E4
+                expiresAt: '2026-11-02T05:03:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 55555555-5555-4555-8555-555555555555
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Browser-supplied exact WEB_ORIGIN; website and API share one origin.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Most recent csrfToken from /web/auth/session or login response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DesktopApproveRequest'
+            example:
+              confirmationCode: 63E2-C5A0-42E4
+  /web/game-launches/{id}/cancel:
+    post:
+      operationId: cancelDesktopLaunch
+      tags:
+      - DesktopLaunch
+      summary: 자기 브라우저의 실행 요청 취소
+      security:
+      - WebSessionCookie: []
+      responses:
+        '204':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 55555555-5555-4555-8555-555555555555
+      - name: Origin
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Browser-supplied exact WEB_ORIGIN; website and API share one origin.
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Most recent csrfToken from /web/auth/session or login response.
+  /auth/desktop/launches/{id}/bind:
+    post:
+      operationId: bindDesktopLaunch
+      tags:
+      - DesktopLaunch
+      summary: Unity가 생성한 PKCE challenge 연결
+      security: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DesktopLaunchStatus'
+              example: *id005
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 55555555-5555-4555-8555-555555555555
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DesktopBindRequest'
+            example:
+              codeChallenge: ZtNPunH49FD35FWYhT5Tv8I7vRKQJ8uxMaL0_9eHjNA
+  /auth/desktop/launches/{id}/exchange:
+    post:
+      operationId: exchangeDesktopLaunch
+      tags:
+      - DesktopLaunch
+      summary: PKCE 및 웹 승인 후 일회용 앱 세션 발급
+      security: []
+      responses:
+        '200':
+          description: 성공
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+              example:
+                user:
+                  userId: 11111111-1111-4111-8111-111111111111
+                  email: rower@example.com
+                  createdAt: '2026-10-26T04:00:00Z'
+                  displayName: 노젓는팀
+                tokenType: Bearer
+                accessToken: EXAMPLE_ONLY_ACCESS_TOKEN_NOT_A_CREDENTIAL
+                accessTokenExpiresAt: '2026-11-02T05:15:00Z'
+                refreshToken: EXAMPLE_ONLY_REFRESH_TOKEN_NOT_A_CREDENTIAL
+                refreshTokenExpiresAt: '2026-11-09T05:00:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 55555555-5555-4555-8555-555555555555
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DesktopExchangeRequest'
+            example:
+              codeVerifier: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  /users/me/gameplay-live/{eventId}:
+    put:
+      tags:
+      - GameplayLogs
+      operationId: submitLiveGameplay
+      summary: 경기 누적 실시간 스냅샷 저장
+      description: Bearer owner only. Normal 3-second upload. Lower sequence is ignored; equal identical sequence is idempotent, different body
+        is 409. At most 4 updates/second (FINISHED exempt), 30 new recent sessions/minute/account. Unknown content version 409. Maximum 64 KiB.
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LiveGameplaySnapshot'
+      responses:
+        '200':
+          description: Success
+          headers: &dashboardPath001
+            X-Request-Id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveGameplayReceipt'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+  /web/developer/games:
+    get:
+      tags:
+      - DeveloperGameplay
+      operationId: listDeveloperGames
+      summary: 개발자 경기 목록·집계
+      security:
+      - WebSessionCookie: []
+      description: Explicit developer or manager grant required (403 otherwise). 3-second polling; stale threshold 15 seconds. Default recent 7 days,
+        all modes at API level (web defaults CAMERA). Max 5000 matches before state filter, else 422 NARROW_DATE_RANGE. Stats cover all filtered
+        games, independent of pagination. Cache-Control no-store.
+      parameters:
+      - &dashboardPath002
+        name: since
+        in: query
+        schema:
+          type: string
+          format: date-time
+        description: Inclusive start; default now minus 7 days.
+      - &dashboardPath003
+        name: until
+        in: query
+        schema:
+          type: string
+          format: date-time
+        description: Exclusive end; default now plus 5 minutes.
+      - &dashboardPath004
+        name: mapId
+        in: query
+        schema:
+          type: string
+        description: Exact match; omit for all.
+      - &dashboardPath005
+        name: version
+        in: query
+        schema:
+          type: string
+        description: Exact clientVersion match.
+      - &dashboardPath006
+        name: mode
+        in: query
+        schema:
+          type: string
+          enum:
+          - CAMERA
+          - KEYBOARD
+          - AUTOMATED_TEST
+        description: Exact match; omit for all.
+      - &dashboardPath007
+        name: state
+        in: query
+        schema:
+          type: string
+          enum:
+          - PLAYING
+          - PAUSED
+          - STALE
+          - FINISHED
+          - INTERRUPTED
+        description: Exact match; omit for all.
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Success
+          headers: *dashboardPath001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeveloperGameListing'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+  /web/developer/games/{userId}/{eventId}:
+    get:
+      tags:
+      - DeveloperGameplay
+      operationId: getDeveloperGame
+      summary: 개발자 경기 상세
+      security:
+      - WebSessionCookie: []
+      description: Explicit developer grant; userId selects the original owner. Cache-Control no-store.
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success
+          headers: *dashboardPath001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeveloperGame'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+  /web/developer/games/{userId}/{eventId}/camera-log:
+    get:
+      tags: [DeveloperGameplay]
+      operationId: downloadDeveloperCameraLog
+      summary: 개발자 경기 카메라 원본 gzip 다운로드
+      security:
+      - WebSessionCookie: []
+      description: >-
+        Uses the same explicit developer authorization as game detail. Any developer may inspect
+        the exact userId/eventId pair. GET requires the existing web session cookie, no CSRF token.
+        Returns the stored gzip bytes without decompression or Content-Encoding; maximum 5 MiB.
+        No summary, Tutorial summary, or missing file returns 404 CAMERA_LOG_NOT_FOUND.
+        raw_expires_at <= server time or null/blank log_key returns 410 CAMERA_LOG_EXPIRED,
+        including summary-only uploads. Busy/unreadable/invalid storage returns 503.
+        Cache-Control no-store applies to responses. Internal storage keys are never returned.
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      - name: eventId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Original gzip CSV bytes (not a JSON envelope)
+          headers:
+            X-Request-Id:
+              schema: {type: string}
+            Cache-Control:
+              schema: {type: string, enum: [no-store]}
+            Content-Disposition:
+              schema: {type: string}
+              description: 'attachment; filename="camera-log-{eventId}.csv.gz"'
+            Content-Length:
+              schema: {type: integer, minimum: 1, maximum: 5242880}
+          content:
+            application/gzip:
+              schema: {type: string, format: binary}
+        '400': {$ref: '#/components/responses/Error400'}
+        '401': {$ref: '#/components/responses/Error401'}
+        '403': {$ref: '#/components/responses/Error403'}
+        '404': {$ref: '#/components/responses/Error404'}
+        '410':
+          description: CAMERA_LOG_EXPIRED — expired or no raw file attached
+          headers: *dashboardPath001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '429': {$ref: '#/components/responses/Error429'}
+        '503': {$ref: '#/components/responses/Error503'}
+  /web/developer/games.csv.zip:
+    get:
+      tags:
+      - DeveloperGameplay
+      operationId: exportDeveloperGames
+      summary: 개발자 CSV ZIP 다운로드
+      security:
+      - WebSessionCookie: []
+      description: Same filters as list; all pages in one consistent DB snapshot. 9 UTF-8 BOM CSVs plus export.json. Empty telemetry stays missing;
+        formula-leading text escaped. Explicit developer grant, no-store.
+      parameters:
+      - *dashboardPath002
+      - *dashboardPath003
+      - *dashboardPath004
+      - *dashboardPath005
+      - *dashboardPath006
+      - *dashboardPath007
+      responses:
+        '200':
+          description: games, seats, motion_requests, team_results, item_events, collision_events, game_rules, camera, camera_requests CSVs and export.json. Team name columns are appended; listening_window marks excluded Eagle/team requests without discarding raw counts.
+          headers: *dashboardPath001
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+  /web/developer/access:
+    get:
+      tags:
+      - DeveloperAccess
+      operationId: getDeveloperAccess
+      summary: 로그인 계정의 개발자 권한 조회
+      security:
+      - WebSessionCookie: []
+      responses:
+        '200':
+          description: 'Success; Cache-Control: no-store'
+          headers:
+            X-Request-Id:
+              schema: &access_id002
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - canViewDashboard
+                - canManageDevelopers
+                properties:
+                  canViewDashboard: &access_id001
+                    type: boolean
+                  canManageDevelopers: *access_id001
+              example:
+                canViewDashboard: true
+                canManageDevelopers: false
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /web/developer/members:
+    get:
+      tags:
+      - DeveloperAccess
+      operationId: listDeveloperMembers
+      summary: 관리자 전용 팀원 검색 및 권한 보유자 목록
+      security:
+      - WebSessionCookie: []
+      responses:
+        '200':
+          description: 'Success; Cache-Control: no-store'
+          headers:
+            X-Request-Id:
+              schema: *access_id002
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - items
+                - total
+                - offset
+                - limit
+                properties:
+                  items:
+                    type: array
+                    items: &access_id003
+                      type: object
+                      additionalProperties: false
+                      required:
+                      - userId
+                      - email
+                      - displayName
+                      - enabled
+                      - developer
+                      - manager
+                      properties:
+                        userId: &access_id005
+                          type: string
+                          format: uuid
+                        email: *access_id002
+                        displayName: *access_id002
+                        enabled: *access_id001
+                        developer: *access_id001
+                        manager: *access_id001
+                  total:
+                    type: integer
+                    minimum: 0
+                  offset:
+                    type: integer
+                    minimum: 0
+                  limit:
+                    type: integer
+                    minimum: 1
+                    maximum: 50
+              example:
+                items:
+                - &access_id004
+                  userId: 10000000-0000-0000-0000-000000000001
+                  email: teammate@example.test
+                  displayName: 팀원
+                  enabled: true
+                  developer: true
+                  manager: false
+                total: 1
+                offset: 0
+                limit: 20
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - &access_id006
+        name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 100000
+          default: 0
+      - &access_id007
+        name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+      - name: email
+        in: query
+        schema:
+          type: string
+          maxLength: 254
+        description: Exact normalized email. Blank or omitted lists only developers/managers.
+  /web/developer/members/{userId}:
+    post:
+      tags:
+      - DeveloperAccess
+      operationId: changeDeveloperAccess
+      summary: 관리자 전용 개발자 권한 부여·회수
+      security:
+      - WebSessionCookie: []
+      responses:
+        '200':
+          description: 'Success; Cache-Control: no-store'
+          headers:
+            X-Request-Id:
+              schema: *access_id002
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - member
+                - changed
+                properties:
+                  member: *access_id003
+                  changed: *access_id001
+              example:
+                member: *access_id004
+                changed: true
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: *access_id005
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema: *access_id002
+      - name: Origin
+        in: header
+        required: true
+        schema: *access_id002
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - developer
+              - expectedDeveloper
+              properties:
+                developer: *access_id001
+                expectedDeveloper: *access_id001
+            example:
+              developer: true
+              expectedDeveloper: false
+      description: Manager cookie session required. Manager accounts protected (409). Disabled accounts cannot be
+        granted. Target is locked; duplicate desired state succeeds with changed=false and no extra audit event. Revocation
+        is checked on every dashboard request.
+  /web/developer/access-events:
+    get:
+      tags:
+      - DeveloperAccess
+      operationId: listDeveloperAccessEvents
+      summary: 관리자 전용 권한 변경 이력
+      security:
+      - WebSessionCookie: []
+      responses:
+        '200':
+          description: 'Success; Cache-Control: no-store'
+          headers:
+            X-Request-Id:
+              schema: *access_id002
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - items
+                - total
+                - offset
+                - limit
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required:
+                      - id
+                      - actorUserId
+                      - actorEmail
+                      - targetUserId
+                      - targetEmail
+                      - action
+                      - createdAt
+                      properties:
+                        id:
+                          type: integer
+                          format: int64
+                        actorUserId:
+                          type: string
+                          format: uuid
+                          nullable: true
+                        actorEmail:
+                          type: string
+                          nullable: true
+                        targetUserId:
+                          type: string
+                          format: uuid
+                          nullable: true
+                        targetEmail:
+                          type: string
+                          nullable: true
+                        action:
+                          type: string
+                          enum:
+                          - DEVELOPER_GRANTED
+                          - DEVELOPER_REVOKED
+                          - MANAGER_BOOTSTRAPPED
+                        createdAt:
+                          type: string
+                          format: date-time
+                  total:
+                    type: integer
+                    minimum: 0
+                  offset:
+                    type: integer
+                    minimum: 0
+                  limit:
+                    type: integer
+                    minimum: 1
+                    maximum: 50
+              example:
+                items: []
+                total: 0
+                offset: 0
+                limit: 20
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - *access_id006
+      - *access_id007
+
+  /motion-improve/pc/candidates/{key}:
+    put:
+      operationId: putMotionCandidate
+      summary: 개선 후보 업로드
+      description: Whole UTF-8 body <=64 KiB, including chunked requests. expectedRevision=0 creates; pending updates require
+        current revision. Identical pending retries return unchanged revision. Approved/rejected/claimed/MR-created payloads
+        are immutable. Missing PC configuration returns 503.
+      tags:
+      - Motion improvement
+      security:
+      - MotionPcToken: []
+      parameters:
+      - in: path
+        name: key
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.=+:-]{0,199}$
+          maxLength: 200
+      responses:
+        '200':
+          description: Saved candidate or paginated list.
+          headers: &motionpaths001
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotionCandidate'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MotionCandidateUpload'
+  /motion-improve/pc/candidates:
+    get:
+      operationId: listPcMotionCandidates
+      summary: PC 후보 목록
+      description: Default approved. mr_pending is available for interrupted worker recovery; paginate all pages before mutating
+        the collection.
+      tags:
+      - Motion improvement
+      security:
+      - MotionPcToken: []
+      parameters:
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+          - mr_pending
+          - mr_created
+          default: approved
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 5000
+          default: 0
+      responses:
+        '200':
+          description: Saved candidate or paginated list.
+          headers: *motionpaths001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotionCandidatePage'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /motion-improve/pc/candidates/{key}/mr-claim:
+    post:
+      operationId: claimMotionCandidateMr
+      summary: MR 생성 시작 예약
+      description: 'Atomically approved -> mr_pending. Persist a client-generated claimId before this call. The same claim retries
+        unchanged; other claims or concurrent rejection return 409. No automatic expiry or re-approval: reconcile existing GitLab
+        MR before recovery.'
+      tags:
+      - Motion improvement
+      security:
+      - MotionPcToken: []
+      parameters:
+      - in: path
+        name: key
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.=+:-]{0,199}$
+          maxLength: 200
+      responses:
+        '200':
+          description: Saved candidate or paginated list.
+          headers: *motionpaths001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotionCandidate'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MotionMrClaim'
+  /motion-improve/pc/candidates/{key}/mr:
+    post:
+      operationId: recordMotionCandidateMr
+      summary: MR 링크 기록
+      description: Requires matching claimId and mr_pending. Identical completed retry returns 200 without modifying record;
+        different MR returns 409. Server never calls GitLab or merges/deploys.
+      tags:
+      - Motion improvement
+      security:
+      - MotionPcToken: []
+      parameters:
+      - in: path
+        name: key
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.=+:-]{0,199}$
+          maxLength: 200
+      responses:
+        '200':
+          description: Saved candidate or paginated list.
+          headers: *motionpaths001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotionCandidate'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MotionMrRecord'
+  /web/developer/motion-improve/candidates:
+    get:
+      operationId: listDeveloperMotionCandidates
+      summary: 개발자 후보 목록
+      description: Developer or manager session required; normal accounts 403. All states by default, pending first, then updatedAt
+        DESC and id. No claimId in web responses.
+      tags:
+      - Motion improvement
+      security:
+      - WebSessionCookie: []
+      parameters:
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+          - mr_pending
+          - mr_created
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 5000
+          default: 0
+      responses:
+        '200':
+          description: Saved candidate or paginated list.
+          headers: &motionweb002
+            X-Request-Id:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotionWebCandidatePage'
+              example:
+                items:
+                - kind: threshold
+                  target: CrocClap
+                  targetLabel: 악어박수
+                  changes: &motionweb003
+                    CrocDx: 0.6
+                  current: &motionweb004
+                    CrocDx: 0.5
+                  run: runs/20261116-090000
+                  judgeVersion: c8452beb2f25
+                  summary: &motionweb005
+                    holdoutGainPp: 7.0
+                  rules: &motionweb006
+                  - key: searchGain
+                    ok: true
+                    text: 탐색 날짜 성공률 개선
+                    value: 50% → 57%, +7%p
+                  - key: othersNoDrop
+                    ok: true
+                    text: 다른 동작 성공 수 유지
+                    value: 하락 없음
+                  - key: offNoIncrease
+                    ok: true
+                    text: 요청 없는 인식 증가 제한
+                    value: 0.10 → 0.10초/분
+                  - key: holdoutGain
+                    ok: true
+                    text: 검증 날짜 성공률 개선
+                    value: 50% → 57%, +7%p
+                  - key: rowing
+                    ok: true
+                    text: 노 젓기 성능 유지
+                    value: 전진 120 → 120초, 뒤집힘 2 → 2
+                  table: &motionweb007
+                  - - 악어박수 성공률
+                    - 50% (25/50)
+                    - 57% (57/100)
+                    - +7%p
+                  - - 요청 없을 때 켜짐(분당 초)
+                    - '0.10'
+                    - '0.10'
+                    - 변화 없음
+                  failures: &motionweb008
+                  - &motionweb001
+                    game: 67fadedd
+                    date: '2026-11-13'
+                    request: 41
+                    slot: 2
+                    cond: CrocDx
+                    value: 0.58
+                    threshold: 0.5
+                  id: 28800000-0000-4000-8000-000000000001
+                  candidateKey: CrocDx=0.6
+                  revision: 1
+                  status: pending
+                  reason: ''
+                  proposedAt: '2026-11-16T01:00:00Z'
+                  updatedAt: '2026-11-16T01:00:00Z'
+                  decidedAt: null
+                  decidedBy: null
+                  decidedByName: null
+                  mr: null
+                  review: &motionweb009
+                    title: 악어박수 · CrocDx=0.6
+                    metrics:
+                    - label: 악어박수 성공률
+                      before: 50
+                      after: 57
+                      unit: '%'
+                      beforeText: 50% (25/50)
+                      afterText: 57% (57/100)
+                      differenceText: +7%p
+                    - label: 요청 없을 때 켜짐(분당 초)
+                      before: 0.1
+                      after: 0.1
+                      unit: 초/분
+                      beforeText: '0.10'
+                      afterText: '0.10'
+                      differenceText: 변화 없음
+                    rules:
+                    - key: searchGain
+                      label: 탐색 날짜 성공률 개선
+                      passed: true
+                      value: 50% → 57%, +7%p
+                    - key: othersNoDrop
+                      label: 다른 동작 성공 수 유지
+                      passed: true
+                      value: 하락 없음
+                    - key: offNoIncrease
+                      label: 요청 없는 인식 증가 제한
+                      passed: true
+                      value: 0.10 → 0.10초/분
+                    - key: holdoutGain
+                      label: 검증 날짜 성공률 개선
+                      passed: true
+                      value: 50% → 57%, +7%p
+                    - key: rowing
+                      label: 노 젓기 성능 유지
+                      passed: true
+                      value: 전진 120 → 120초, 뒤집힘 2 → 2
+                    additionalRules: []
+                    missedRequests:
+                    - id: 28800000-0000-4000-8000-000000000001:failure:0
+                      description: 경기 67fadedd · 날짜 2026-11-13 · 요청 41 · 자리 2 · 조건 CrocDx · 측정값 0.58 · 기준값 0.5
+                      details: *motionweb001
+                total: 1
+                page: 0
+                limit: 20
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /web/developer/motion-improve/candidates/{id}/decision:
+    post:
+      operationId: decideMotionCandidate
+      summary: 개선 후보 승인·거절
+      description: expectedRevision prevents approval of unseen evidence. Pending -> approved/rejected; approved -> rejected
+        until MR is claimed. Reject requires nonblank reason (400). Immutable states or stale revision 409. Existing web write
+        limit is 16 KiB. Same actor + previous revision + identical decision/reason retries return 200 unchanged. Another actor
+        or stale evidence returns 409 CANDIDATE_CHANGED; a new decision on frozen state returns 409 CANDIDATE_IMMUTABLE. Approval
+        may be revoked by rejection before MR claim using the latest revision.
+      tags:
+      - Motion improvement
+      security:
+      - WebSessionCookie: []
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: header
+        name: Origin
+        required: true
+        schema:
+          type: string
+        description: Exact configured WEB_ORIGIN.
+      - in: header
+        name: X-CSRF-Token
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Saved candidate or paginated list.
+          headers: *motionweb002
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MotionWebCandidate'
+              example:
+                kind: threshold
+                target: CrocClap
+                targetLabel: 악어박수
+                changes: *motionweb003
+                current: *motionweb004
+                run: runs/20261116-090000
+                judgeVersion: c8452beb2f25
+                summary: *motionweb005
+                rules: *motionweb006
+                table: *motionweb007
+                failures: *motionweb008
+                id: 28800000-0000-4000-8000-000000000001
+                candidateKey: CrocDx=0.6
+                revision: 2
+                status: approved
+                reason: ''
+                proposedAt: '2026-11-16T01:00:00Z'
+                updatedAt: '2026-11-16T01:01:00Z'
+                decidedAt: '2026-11-16T01:01:00Z'
+                decidedBy: 28800000-0000-4000-8000-000000000002
+                decidedByName: 검토자
+                mr: null
+                review: *motionweb009
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '503':
+          $ref: '#/components/responses/Error503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MotionCandidateDecision'
+            examples:
+              approve:
+                value:
+                  decision: approve
+                  expectedRevision: 1
+              reject:
+                value:
+                  decision: reject
+                  expectedRevision: 1
+                  reason: 검증 날짜의 요청 수 부족
+components:
+  securitySchemes:
+    MotionPcToken:
+      type: apiKey
+      in: header
+      name: X-Motion-Improve-Token
+      description: Machine-only secret from MOTION_IMPROVE_PC_TOKEN; never expose in browser.
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: 서버가 발급한 불투명 Access 토큰. JWT 여부는 구현 선택.
+    WebSessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-noddsay-web
+      description: HttpOnly Secure SameSite=Lax cookie. Local HTTP development uses noddsay-web-dev. Bootstrap with GET /web/auth/session.
+  responses:
+    Error400:
+      description: JSON·쿼리 형식 또는 기간/date 조합 오류.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: MALFORMED_REQUEST
+            message: JSON·쿼리 형식 또는 기간/date 조합 오류.
+            requestId: req-example-001
+            details: []
+    Error401:
+      description: 인증 실패·토큰 만료. 로그인 실패는 이메일 존재 여부를 구별하지 않는다.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: ACCESS_TOKEN_EXPIRED
+            message: 인증 실패·토큰 만료. 로그인 실패는 이메일 존재 여부를 구별하지 않는다.
+            requestId: req-example-001
+            details: []
+    Error403:
+      description: 제출 토큰 불일치 또는 사용 불가 계정.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: RACE_TOKEN_INVALID
+            message: 제출 토큰 불일치 또는 사용 불가 계정.
+            requestId: req-example-001
+            details: []
+    Error404:
+      description: 대상이 없거나 다른 소유자의 리소스. 결과 미제출·빌드 없음 포함.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: RESOURCE_NOT_FOUND
+            message: 대상이 없거나 다른 소유자의 리소스. 결과 미제출·빌드 없음 포함.
+            requestId: req-example-001
+            details: []
+    Error409:
+      description: 상태·버전·멱등 키·로그 충돌 또는 누락. REQUEST_IN_PROGRESS면 Retry-After 사용.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+        Retry-After:
+          description: 다음 요청까지 기다릴 초. 검증 중 2초 예시; 클라이언트는 백오프.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          example: 2
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: INVALID_RACE_STATE
+            message: 상태·버전·멱등 키·로그 충돌 또는 누락. REQUEST_IN_PROGRESS면 Retry-After 사용.
+            requestId: req-example-001
+            details: []
+    Error413:
+      description: 요청 본문 상한 초과. 인증 16 KiB, 로그 배치 256 KiB.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: PAYLOAD_TOO_LARGE
+            message: 요청 본문 상한 초과. 인증 16 KiB, 로그 배치 256 KiB.
+            requestId: req-example-001
+            details: []
+    Error415:
+      description: Content-Type은 application/json이어야 한다.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: UNSUPPORTED_MEDIA_TYPE
+            message: Content-Type은 application/json이어야 합니다.
+            requestId: req-example-001
+            details: []
+    Error422:
+      description: 필수값·길이·허용값·개수 또는 앱 버전 오류. 인증 JSON 타입·미등록 필드는 400.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: VALIDATION_FAILED
+            message: 필수값·길이·허용값·개수 또는 앱 버전 오류. 인증 JSON 타입·미등록 필드는 400.
+            requestId: req-example-001
+            details: []
+    Error429:
+      description: 요청 제한. Retry-After 후 동일 키·본문 재시도.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+        Retry-After:
+          description: 다음 요청까지 기다릴 초. 검증 중 2초 예시; 클라이언트는 백오프.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          example: 2
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: RATE_LIMITED
+            message: 요청 제한. Retry-After 후 동일 키·본문 재시도.
+            requestId: req-example-001
+            details: []
+    Error503:
+      description: 일시 장애. 재시도 가능한 요청은 동일 키·본문으로 재시도.
+      headers:
+        X-Request-Id:
+          description: 요청 추적 ID. 실패 응답의 requestId와 일치.
+          schema:
+            type: string
+        Retry-After:
+          description: 다음 요청까지 기다릴 초. 검증 중 2초 예시; 클라이언트는 백오프.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          example: 2
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: SERVICE_UNAVAILABLE
+            message: 일시 장애. 재시도 가능한 요청은 동일 키·본문으로 재시도.
+            requestId: req-example-001
+            details: []
+  schemas:
+    MotionReviewMetric:
+      type: object
+      required:
+      - label
+      - before
+      - after
+      - unit
+      - beforeText
+      - afterText
+      - differenceText
+      properties:
+        label:
+          type: string
+        before:
+          type: number
+          nullable: true
+        after:
+          type: number
+          nullable: true
+        unit:
+          type: string
+          nullable: true
+        beforeText:
+          type: string
+        afterText:
+          type: string
+        differenceText:
+          type: string
+      description: Conservative parsing of table cells. Unknown, composite or incompatible units give null numeric values; always
+        render beforeText/afterText/differenceText to preserve evidence. unit=null means unspecified, not unitless.
+    MotionReviewRule:
+      type: object
+      required:
+      - key
+      - label
+      - passed
+      - value
+      properties:
+        key:
+          type: string
+        label:
+          type: string
+        passed:
+          type: boolean
+          nullable: true
+        value:
+          type: string
+      description: passed=null means missing or ambiguous legacy evidence. Five keys per kind are documented in motion-improve-api.md;
+        additional unknown rules remain separate.
+    MotionMissedRequest:
+      type: object
+      required:
+      - id
+      - description
+      - details
+      properties:
+        id:
+          type: string
+        description:
+          type: string
+        details:
+          type: object
+          additionalProperties: true
+    MotionCandidateReview:
+      type: object
+      required:
+      - title
+      - metrics
+      - rules
+      - additionalRules
+      - missedRequests
+      properties:
+        title:
+          type: string
+        metrics:
+          type: array
+          items:
+            $ref: '#/components/schemas/MotionReviewMetric'
+          maxItems: 500
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/MotionReviewRule'
+          minItems: 5
+          maxItems: 5
+        additionalRules:
+          type: array
+          items:
+            $ref: '#/components/schemas/MotionReviewRule'
+          maxItems: 500
+        missedRequests:
+          type: array
+          items:
+            $ref: '#/components/schemas/MotionMissedRequest'
+          maxItems: 500
+      description: Web-only derived view; original PC payload and hash are unchanged. Missing or duplicate canonical rules have
+        passed=null, never an inferred pass. Raw texts and failure details remain available.
+    MotionWebCandidate:
+      type: object
+      allOf:
+      - $ref: '#/components/schemas/MotionCandidate'
+      - type: object
+        required:
+        - review
+        properties:
+          review:
+            $ref: '#/components/schemas/MotionCandidateReview'
+    MotionWebCandidatePage:
+      type: object
+      allOf:
+      - $ref: '#/components/schemas/MotionCandidatePage'
+      - type: object
+        required:
+        - items
+        properties:
+          items:
+            type: array
+            items:
+              $ref: '#/components/schemas/MotionWebCandidate'
+    MotionCandidateUpload:
+      type: object
+      additionalProperties: false
+      required:
+      - target
+      - targetLabel
+      - run
+      - judgeVersion
+      - changes
+      - current
+      - summary
+      - rules
+      - table
+      - failures
+      - id
+      - expectedRevision
+      properties:
+        kind: &motionschemas001
+          type: string
+          enum:
+          - threshold
+          - rowingModel
+          default: threshold
+        target: &motionschemas002
+          type: string
+          minLength: 1
+          maxLength: 256
+        targetLabel: &motionschemas003
+          type: string
+          minLength: 1
+          maxLength: 256
+        run: &motionschemas004
+          type: string
+          minLength: 1
+          maxLength: 256
+        judgeVersion: &motionschemas005
+          type: string
+          minLength: 1
+          maxLength: 256
+        changes: &motionschemas006
+          type: object
+          minProperties: 1
+          additionalProperties:
+            oneOf:
+            - type: number
+            - type: string
+          description: threshold values are numeric; rowingModel includes rowingModel relative path and may include model hash.
+        current: &motionschemas007
+          type: object
+          minProperties: 1
+          additionalProperties:
+            oneOf:
+            - type: number
+            - type: string
+          description: threshold values are numeric; rowingModel requires lowercase 64-character rowingModelSha.
+        summary: &motionschemas008
+          type: object
+          additionalProperties: true
+        rules: &motionschemas009
+          type: array
+          maxItems: 500
+          items:
+            type: object
+            required:
+            - key
+            - ok
+            - text
+            - value
+            properties:
+              key:
+                type: string
+                minLength: 1
+                maxLength: 128
+              ok:
+                type: boolean
+              text:
+                type: string
+                minLength: 1
+                maxLength: 1024
+              value:
+                type: string
+                minLength: 1
+                maxLength: 1024
+        table: &motionschemas010
+          type: array
+          maxItems: 500
+          items:
+            type: array
+            minItems: 4
+            maxItems: 4
+            items:
+              type: string
+              maxLength: 2048
+        failures: &motionschemas011
+          type: array
+          maxItems: 500
+          items:
+            type: object
+            additionalProperties: true
+        id: &motionschemas012
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_.=+:-]{0,199}$
+          maxLength: 200
+        expectedRevision:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 9223372036854775807
+        status:
+          type: string
+          description: Ignored. Server always chooses state.
+      example:
+        id: CrocDx=0.6
+        kind: threshold
+        target: CrocClap
+        targetLabel: 악어박수
+        changes:
+          CrocDx: 0.6
+        current:
+          CrocDx: 0.5
+        run: runs/20261116-090000
+        judgeVersion: c8452beb2f25
+        summary:
+          holdoutGainPp: 7.0
+        rules:
+        - key: gain
+          ok: true
+          text: 검증 성공률 증가
+          value: +7%p
+        table:
+        - - 악어박수 성공률
+          - 50%
+          - 57%
+          - +7%p
+        failures: []
+        expectedRevision: 0
+    MotionCandidate:
+      type: object
+      required:
+      - kind
+      - target
+      - targetLabel
+      - run
+      - judgeVersion
+      - changes
+      - current
+      - summary
+      - rules
+      - table
+      - failures
+      - id
+      - candidateKey
+      - revision
+      - status
+      - reason
+      - proposedAt
+      - updatedAt
+      - decidedAt
+      - decidedBy
+      - decidedByName
+      - mr
+      properties:
+        kind: *motionschemas001
+        target: *motionschemas002
+        targetLabel: *motionschemas003
+        run: *motionschemas004
+        judgeVersion: *motionschemas005
+        changes: *motionschemas006
+        current: *motionschemas007
+        summary: *motionschemas008
+        rules: *motionschemas009
+        table: *motionschemas010
+        failures: *motionschemas011
+        id:
+          type: string
+          format: uuid
+        candidateKey: *motionschemas012
+        revision: &motionschemas013
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9223372036854775807
+        status:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+          - mr_pending
+          - mr_created
+        reason:
+          type: string
+          maxLength: 2000
+        proposedAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        decidedAt:
+          type: string
+          format: date-time
+          nullable: true
+        decidedBy:
+          type: string
+          format: uuid
+          nullable: true
+        decidedByName:
+          type: string
+          nullable: true
+        claimId:
+          type: string
+          format: uuid
+          nullable: true
+          description: PC response only. Persist together with source branch; never auto-expire a claim.
+        mr:
+          type: object
+          nullable: true
+          required:
+          - url
+          - iid
+          - branch
+          - createdAt
+          properties:
+            url:
+              type: string
+              format: uri
+            iid:
+              type: integer
+              minimum: 1
+            branch:
+              type: string
+              minLength: 1
+              maxLength: 240
+            createdAt:
+              type: string
+              format: date-time
+    MotionCandidatePage:
+      type: object
+      required:
+      - items
+      - total
+      - page
+      - limit
+      properties:
+        items:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/MotionCandidate'
+        total:
+          type: integer
+          minimum: 0
+        page:
+          type: integer
+          minimum: 0
+        limit:
+          type: integer
+          enum:
+          - 20
+    MotionCandidateDecision:
+      type: object
+      additionalProperties: false
+      required:
+      - decision
+      - expectedRevision
+      properties:
+        decision:
+          type: string
+          enum:
+          - approve
+          - reject
+        expectedRevision: *motionschemas013
+        reason:
+          type: string
+          maxLength: 2000
+          description: Nonblank required for reject; empty on approve.
+      example:
+        decision: reject
+        expectedRevision: 1
+        reason: 검증 데이터 부족
+    MotionMrClaim:
+      type: object
+      additionalProperties: false
+      required:
+      - claimId
+      - expectedRevision
+      properties:
+        claimId:
+          type: string
+          format: uuid
+        expectedRevision: *motionschemas013
+      example:
+        claimId: 28800000-0000-4000-8000-000000000001
+        expectedRevision: 2
+    MotionMrRecord:
+      type: object
+      additionalProperties: false
+      required:
+      - claimId
+      - url
+      - iid
+      - branch
+      properties:
+        claimId:
+          type: string
+          format: uuid
+        url:
+          type: string
+          format: uri
+          maxLength: 1024
+          description: Must exactly equal configured project URL + /-/merge_requests/{iid}.
+        iid:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        branch:
+          type: string
+          minLength: 1
+          maxLength: 240
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_./-]{0,239}$
+      example:
+        claimId: 28800000-0000-4000-8000-000000000001
+        url: https://lab.ssafy.com/s15-final/S15P31A206/-/merge_requests/123
+        iid: 123
+        branch: feature/S15P31A206-288-candidate
+    LiveSeat:
+      type: object
+      additionalProperties: false
+      required:
+      - slot
+      - forward
+      - backward
+      - rejected
+      - present
+      properties:
+        slot:
+          type: integer
+          minimum: 1
+          maximum: 4
+        forward: &dashboardSchema001
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        backward: *dashboardSchema001
+        rejected:
+          type: object
+          additionalProperties: false
+          required:
+          - STUNNED
+          - COOLDOWN
+          - AIRBORNE
+          - COURSE_BLOCKED
+          - ESCAPE_HELD
+          properties:
+            STUNNED: *dashboardSchema001
+            COOLDOWN: *dashboardSchema001
+            AIRBORNE: *dashboardSchema001
+            COURSE_BLOCKED: *dashboardSchema001
+            ESCAPE_HELD: *dashboardSchema001
+        present:
+          type: boolean
+          nullable: true
+    LiveMotionRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - motion
+      - target
+      - targetId
+      - asked
+      - recognized
+      - timedOut
+      - cancelled
+      - pending
+      properties:
+        motion:
+          type: string
+          minLength: 1
+          maxLength: 128
+        target:
+          type: string
+          enum:
+          - slot
+          - team
+        targetId:
+          type: integer
+          minimum: 1
+          maximum: 4
+        asked: *dashboardSchema001
+        recognized: *dashboardSchema001
+        timedOut: *dashboardSchema001
+        cancelled: *dashboardSchema001
+        pending: *dashboardSchema001
+      description: asked = recognized + timedOut + cancelled + pending. team targetId is 1 or 2; slot targetId is 1..4. Groups are unique by motion/target/targetId.
+    LiveTeam:
+      type: object
+      additionalProperties: false
+      required:
+      - teamId
+      - progress
+      - itemsUsed
+      - obstacleCollisions
+      - terrainCollisions
+      properties:
+        teamName:
+          type: string
+          nullable: true
+          minLength: 1
+          maxLength: 12
+          description: 경기 시작 당시 팀명. 생략/null은 과거 클라이언트의 미수집. 앞뒤 공백·제어문자 금지, UTF-16 길이 12 이하. 같은 경기에서 변경 불가.
+        teamId:
+          type: integer
+          minimum: 1
+          maximum: 2
+        progress:
+          type: number
+          minimum: 0
+          maximum: 1
+        itemsUsed: *dashboardSchema001
+        obstacleCollisions: *dashboardSchema001
+        terrainCollisions: *dashboardSchema001
+    LiveGameplaySnapshot:
+      type: object
+      additionalProperties: false
+      required:
+      - schema
+      - sequence
+      - state
+      - startedAt
+      - mapId
+      - mapName
+      - mapVersion
+      - rulesVersion
+      - clientVersion
+      - inputMode
+      - elapsedMs
+      - motionCollected
+      - seats
+      - requests
+      - teams
+      properties:
+        schema:
+          type: integer
+          enum:
+          - 1
+        sequence: *dashboardSchema001
+        state:
+          type: string
+          enum:
+          - PLAYING
+          - PAUSED
+          - FINISHED
+          - INTERRUPTED
+        startedAt:
+          type: string
+          format: date-time
+        mapId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        mapName:
+          type: string
+          minLength: 1
+          maxLength: 128
+        mapVersion:
+          type: string
+          minLength: 1
+          maxLength: 128
+        rulesVersion:
+          type: string
+          minLength: 1
+          maxLength: 128
+        clientVersion:
+          type: string
+          minLength: 1
+          maxLength: 128
+        inputMode:
+          type: string
+          enum:
+          - CAMERA
+          - KEYBOARD
+          - AUTOMATED_TEST
+        elapsedMs:
+          type: integer
+          minimum: 0
+          maximum: 86400000
+        motionCollected:
+          type: boolean
+        seats:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items:
+            $ref: '#/components/schemas/LiveSeat'
+        requests:
+          type: array
+          nullable: true
+          maxItems: 128
+          items:
+            $ref: '#/components/schemas/LiveMotionRequest'
+        teams:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items:
+            $ref: '#/components/schemas/LiveTeam'
+      description: Cumulative snapshot, max 64 KiB. Seats and teams are ordered by ID. When motionCollected=false, requests and every present must
+        be null. Sequence, elapsed time and cumulative counters cannot decrease; terminal states cannot reopen. Metadata is immutable. No raw frames,
+        images, or joint coordinates.
+    LiveGameplayReceipt:
+      type: object
+      additionalProperties: false
+      required:
+      - eventId
+      - sequence
+      - stored
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        sequence: *dashboardSchema001
+        stored:
+          type: boolean
+    DeveloperGame:
+      type: object
+      additionalProperties: true
+      required:
+      - userId
+      - eventId
+      - mapId
+      - mapName
+      - mapVersion
+      - clientVersion
+      - inputMode
+      - startedAt
+      - receivedAt
+      - state
+      - elapsedMs
+      - live
+      - result
+      properties:
+        cameraLogAvailable:
+          type: boolean
+          description: Detail only. Metadata hint; true when a nonblank log_key exists and raw_expires_at is in the future. File loss or later expiry can still cause download 404/410. Omitted from list rows.
+        rawExpiresAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Detail only. Server raw log retention deadline (normally creation plus 90 days), including summary-only or expired records; null without a camera summary. Omitted from list rows.
+        cameraCollected:
+          type: boolean
+          description: Camera summary exists for this exact userId/eventId pair. No time-based matching.
+        camera:
+          type: object
+          nullable: true
+          description: Detail only. Full CameraLogSummary or null; omitted from list rows.
+        teamNames:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items:
+            type: object
+            required: [teamId, teamName]
+            properties:
+              teamId: {type: integer, minimum: 1, maximum: 2}
+              teamName: {type: string, nullable: true, maxLength: 12}
+        userId:
+          type: string
+          format: uuid
+        eventId:
+          type: string
+          format: uuid
+        mapId:
+          type: string
+        mapName:
+          type: string
+        mapVersion:
+          type: string
+        clientVersion:
+          type: string
+        inputMode:
+          type: string
+        startedAt:
+          type: string
+          format: date-time
+        receivedAt:
+          type: string
+          format: date-time
+        state:
+          type: string
+          enum:
+          - PLAYING
+          - PAUSED
+          - STALE
+          - FINISHED
+          - INTERRUPTED
+        elapsedMs:
+          type: integer
+          minimum: 0
+          maximum: 86400000
+        live:
+          type: object
+          nullable: true
+          description: LiveGameplaySnapshot or null for legacy games.
+        result:
+          type: object
+          nullable: true
+          description: Immutable gameplay result or null until received. List omits itemEvents, collisionEvents and rules; detail includes them.
+      description: Detail additionally includes teams from gameplay_team_results. STALE means no snapshot for 15 seconds, not a completed game.
+    DeveloperGameStats:
+      type: object
+      additionalProperties: false
+      required:
+      - games
+      - telemetryGames
+      - motionGames
+      - finishedTeams
+      - totalTeams
+      - finishTimeTotalMs
+      - forward
+      - backward
+      - recognized
+      - timedOut
+      - mapName
+      - mapVersion
+      - clientVersion
+      - averageFinishMs
+      properties:
+        games:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        telemetryGames:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        motionGames:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        finishedTeams:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        totalTeams:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        finishTimeTotalMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        forward:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        backward:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        recognized:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        timedOut:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        mapName:
+          type: string
+        mapVersion:
+          type: string
+        clientVersion:
+          type: string
+        averageFinishMs:
+          type: number
+          nullable: true
+          minimum: 0
+    DeveloperGameListing:
+      type: object
+      additionalProperties: false
+      required:
+      - serverTime
+      - total
+      - activeCount
+      - games
+      - stats
+      - camera
+      properties:
+        camera:
+          type: object
+          required: [games, motions, byVersion, seats, listeningWindows]
+          description: Aggregates all filtered games, independent of pagination. See docs/development/camera-dashboard.md for fields and weighting. Future shadow/near/raw-latency metrics are not included.
+          properties:
+            games: {type: integer, minimum: 0, maximum: 5000}
+            motions:
+              type: array
+              items: {type: object, description: 'motion/target counts, distinct games, successRate, byVersion; medianMs/p90Ms null, latencySamples 0 until raw latency support.'}
+            byVersion:
+              type: array
+              items: {type: object, description: 'clientVersion, games, minutes, duration-weighted cameraFps/inferMs/gameFps, cameraDownSecPerGame.'}
+            seats:
+              type: array
+              items: {type: object, description: 'slot, games, minutes, presentRatio, presentMinutes, lostPerMin, forwardShare/backwardShare/noneShare, flipsPerMin, sustainedBackwardPerMin.'}
+            listeningWindows:
+              type: object
+              description: Eagle/team counts excluded from motion success metrics; retained in raw CSVs.
+        serverTime:
+          type: string
+          format: date-time
+        total:
+          type: integer
+          minimum: 0
+          maximum: 5000
+        activeCount:
+          type: integer
+          minimum: 0
+          maximum: 5000
+        games:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeveloperGame'
+        stats:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeveloperGameStats'
+    CameraStateSeconds:
+      type: object
+      required:
+      - forward
+      - backward
+      - none
+      properties:
+        forward:
+          type: number
+          minimum: 0
+          maximum: 86400.01
+        backward:
+          type: number
+          minimum: 0
+          maximum: 86400.01
+        none:
+          type: number
+          minimum: 0
+          maximum: 86400.01
+      additionalProperties: true
+    CameraStateEntries:
+      type: object
+      required:
+      - forward
+      - backward
+      - none
+      properties:
+        forward:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483647
+        backward:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483647
+        none:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483647
+      additionalProperties: true
+    CameraDeviceMetrics:
+      type: object
+      required:
+      - name
+      - width
+      - height
+      - fps
+      - frameCount
+      - cameraDownMs
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        width:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 16384
+        height:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 16384
+        fps:
+          type: number
+          minimum: 0
+          maximum: 1000
+        frameCount:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483647
+        cameraDownMs:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 86400000
+      additionalProperties: true
+    CameraPerfMetrics:
+      type: object
+      required:
+      - inferMsAvg
+      - gameFpsAvg
+      properties:
+        inferMsAvg:
+          type: number
+          minimum: 0
+          maximum: 86400000
+        gameFpsAvg:
+          type: number
+          minimum: 0
+          maximum: 10000
+      additionalProperties: true
+    CameraSeatMetrics:
+      type: object
+      required:
+      - slot
+      - presentFrames
+      - presentRatio
+      - lostCount
+      - rowSeconds
+      - rowEntries
+      - forwardToBackwardFlips
+      - sustainedBackwardCount
+      properties:
+        slot:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 4
+        presentFrames:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483647
+        presentRatio:
+          type: number
+          minimum: 0
+          maximum: 1
+          nullable: true
+        lostCount:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483647
+        rowSeconds:
+          $ref: '#/components/schemas/CameraStateSeconds'
+        rowEntries:
+          $ref: '#/components/schemas/CameraStateEntries'
+        forwardToBackwardFlips:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483647
+        sustainedBackwardCount:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483647
+      additionalProperties: true
+    CameraRequestMetrics:
+      type: object
+      required:
+      - motion
+      - target
+      - targetId
+      - asked
+      - recognized
+      - timedOut
+      - cancelled
+      - trackingLostTimeouts
+      - medianMs
+      - p90Ms
+      properties:
+        motion:
+          type: string
+          minLength: 1
+          maxLength: 128
+        target:
+          type: string
+          enum:
+          - slot
+          - team
+        targetId:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 4
+        asked:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 1000000
+        recognized:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 1000000
+        timedOut:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 1000000
+        cancelled:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 1000000
+        trackingLostTimeouts:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 1000000
+        medianMs:
+          type: number
+          minimum: 0
+          maximum: 86400000
+          nullable: true
+        p90Ms:
+          type: number
+          minimum: 0
+          maximum: 86400000
+          nullable: true
+      additionalProperties: true
+      description: asked=recognized+timedOut+cancelled. 성공률 분모에서 cancelled 제외. trackingLostTimeouts<=timedOut. 성공 0건이면 medianMs/p90Ms는 null, 이외에는
+        0<=medianMs<=p90Ms<=durationMs. team targetId는 1~2.
+    CameraHighlightTeam:
+      type: object
+      required:
+      - team
+      - clipSeconds
+      - smileMoments
+      - smileSeconds
+      - peakSmileScore
+      properties:
+        team:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 2
+        clipSeconds:
+          type: number
+          minimum: 0
+          maximum: 86400.01
+        smileMoments:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 2147483647
+        smileSeconds:
+          type: number
+          minimum: 0
+          maximum: 86400.01
+        peakSmileScore:
+          type: number
+          minimum: 0
+          maximum: 2
+      additionalProperties: true
+    CameraLogSummary:
+      type: object
+      required:
+      - schema
+      - eventId
+      - clientVersion
+      - mapId
+      - mapVersion
+      - rulesVersion
+      - startedAt
+      - durationMs
+      - endReason
+      - camera
+      - perf
+      - seats
+      - requests
+      - highlight
+      properties:
+        schema:
+          type: integer
+          enum:
+          - 1
+        eventId:
+          type: string
+          format: uuid
+        raceEventId:
+          type: string
+          format: uuid
+          nullable: true
+          description: Optional link from Tutorial to a race; finalize before first upload.
+        clientVersion:
+          type: string
+          minLength: 1
+          maxLength: 128
+        mapId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        mapVersion:
+          type: string
+          minLength: 1
+          maxLength: 128
+        rulesVersion:
+          type: string
+          minLength: 1
+          maxLength: 128
+        startedAt:
+          type: string
+          format: date-time
+        durationMs:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 86400000
+        endReason:
+          type: string
+          enum:
+          - completed
+          - aborted
+        camera:
+          $ref: '#/components/schemas/CameraDeviceMetrics'
+        perf:
+          $ref: '#/components/schemas/CameraPerfMetrics'
+        seats:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items:
+            $ref: '#/components/schemas/CameraSeatMetrics'
+        requests:
+          type: array
+          minItems: 0
+          maxItems: 128
+          items:
+            $ref: '#/components/schemas/CameraRequestMetrics'
+        highlight:
+          type: object
+          required:
+          - teams
+          properties:
+            teams:
+              type: array
+              minItems: 2
+              maxItems: 2
+              items:
+                $ref: '#/components/schemas/CameraHighlightTeam'
+          additionalProperties: true
+      additionalProperties: true
+      description: 경기와 튜토리얼을 별도 eventId로 수집. 튜토리얼은 mapId Tutorial, 버전 local, requests 빈 배열이며 경기 지표에서 제외. unknown 필드는 JSONB 보존. 슬롯/팀/요청 대상 중복 금지. 자세한 측정·교차 필드 검증은 camera-logs.md 참고. UTF-8 JSON 최대
+        16384 bytes.
+      example:
+        schema: 1
+        eventId: 67df4934-f509-4e01-a6de-784bfc5aa310
+        clientVersion: 0.9.3
+        mapId: tropical-river
+        mapVersion: 1.0.0
+        rulesVersion: 1.0.0
+        startedAt: '2026-11-05T15:47:07+09:00'
+        durationMs: 420000
+        endReason: completed
+        camera:
+          name: HD Pro Webcam C920
+          width: 800
+          height: 448
+          fps: 29.6
+          frameCount: 12000
+          cameraDownMs: 1500
+        perf:
+          inferMsAvg: 21.4
+          gameFpsAvg: 47.0
+        seats:
+        - slot: 1
+          presentFrames: 11760
+          presentRatio: 0.98
+          lostCount: 3
+          rowSeconds:
+            forward: 155
+            backward: 3
+            none: 250
+          rowEntries:
+            forward: 12
+            backward: 3
+            none: 14
+          forwardToBackwardFlips: 2
+          sustainedBackwardCount: 1
+        - slot: 2
+          presentFrames: 12000
+          presentRatio: 1
+          lostCount: 0
+          rowSeconds:
+            forward: 160
+            backward: 0
+            none: 258.5
+          rowEntries:
+            forward: 10
+            backward: 0
+            none: 11
+          forwardToBackwardFlips: 0
+          sustainedBackwardCount: 0
+        - slot: 3
+          presentFrames: 11400
+          presentRatio: 0.95
+          lostCount: 4
+          rowSeconds:
+            forward: 150
+            backward: 5
+            none: 240
+          rowEntries:
+            forward: 13
+            backward: 2
+            none: 14
+          forwardToBackwardFlips: 1
+          sustainedBackwardCount: 1
+        - slot: 4
+          presentFrames: 11880
+          presentRatio: 0.99
+          lostCount: 1
+          rowSeconds:
+            forward: 170
+            backward: 0
+            none: 245
+          rowEntries:
+            forward: 14
+            backward: 0
+            none: 15
+          forwardToBackwardFlips: 0
+          sustainedBackwardCount: 0
+        requests:
+        - motion: BOW
+          target: slot
+          targetId: 1
+          asked: 12
+          recognized: 10
+          timedOut: 1
+          cancelled: 1
+          trackingLostTimeouts: 1
+          medianMs: 1900
+          p90Ms: 2600
+        - motion: EAGLE
+          target: team
+          targetId: 1
+          asked: 4
+          recognized: 0
+          timedOut: 3
+          cancelled: 1
+          trackingLostTimeouts: 1
+          medianMs: null
+          p90Ms: null
+        highlight:
+          teams:
+          - team: 1
+            clipSeconds: 9.8
+            smileMoments: 4
+            smileSeconds: 12.6
+            peakSmileScore: 1.7
+          - team: 2
+            clipSeconds: 6.9
+            smileMoments: 2
+            smileSeconds: 7.4
+            peakSmileScore: 1.2
+    CameraLogReceipt:
+      type: object
+      required:
+      - stored
+      - duplicate
+      - logStored
+      properties:
+        stored:
+          type: boolean
+        duplicate:
+          type: boolean
+        logStored:
+          type: boolean
+      additionalProperties: false
+    ProgressReceipt:
+      type: object
+      additionalProperties: false
+      required:
+      - eventId
+      - acceptedAt
+      - achievements
+      - unlockedCharacterIds
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        acceptedAt:
+          type: string
+          format: date-time
+        achievements:
+          type: array
+          items:
+            $ref: '#/components/schemas/AchievementProgress'
+        unlockedCharacterIds:
+          type: array
+          items:
+            type: string
+    GameplayLog:
+      type: object
+      additionalProperties: false
+      required: [schema, clientVersion, mapId, mapName, mapVersion, rulesVersion, startedAt, endedAt, inputMode, playDurationMs, pausedDurationMs, endReason, winnerTeam, rules, teams, itemEvents, collisionEvents]
+      properties:
+        schema: {type: integer, enum: [1]}
+        clientVersion: {type: string, minLength: 1, maxLength: 128}
+        mapId: {type: string, minLength: 1, maxLength: 128}
+        mapName: {type: string, minLength: 1, maxLength: 128}
+        mapVersion: {type: string, minLength: 1, maxLength: 128}
+        rulesVersion: {type: string, minLength: 1, maxLength: 128}
+        startedAt: {type: string, format: date-time}
+        endedAt: {type: string, format: date-time}
+        inputMode: {type: string, enum: [CAMERA, KEYBOARD, AUTOMATED_TEST]}
+        playDurationMs: {type: integer, format: int64, minimum: 0, maximum: 86400000}
+        pausedDurationMs: {type: integer, format: int64, minimum: 0, maximum: 86400000}
+        endReason: {type: string, enum: [COMPLETED, ABORTED, TIME_LIMIT, GRACE_TIMEOUT, INTERRUPTED]}
+        winnerTeam: {type: integer, nullable: true, minimum: 1, maximum: 2}
+        rules:
+          type: object
+          minProperties: 1
+          maxProperties: 64
+          description: 실제 플레이 당시 수치 스냅샷. 키는 영문자로 시작하는 영숫자/밑줄 64자 이내.
+          additionalProperties: {type: number, minimum: 0, maximum: 86400000}
+        teams:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items:
+            type: object
+            additionalProperties: false
+            required: [teamId, characterIds, completed, finishTimeMs, result]
+            properties:
+              teamId: {type: integer, minimum: 1, maximum: 2}
+              teamName:
+                type: string
+                nullable: true
+                minLength: 1
+                maxLength: 12
+                description: 경기 시작 당시 팀명. 생략/null 허용, UTF-16 길이 12 이하. 실시간 스냅샷에 수집된 이름과 일치해야 함.
+              characterIds:
+                type: array
+                minItems: 2
+                maxItems: 2
+                items: {type: string, nullable: true, minLength: 1, maxLength: 64}
+              completed: {type: boolean}
+              finishTimeMs: {type: integer, format: int64, nullable: true, minimum: 0, maximum: 86400000}
+              result: {type: string, enum: [WIN, LOSS, DRAW, DNF]}
+        itemEvents:
+          type: array
+          maxItems: 2000
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, relatedUseId, elapsedMs, actorTeam, targetTeam, itemId, itemName, eventType, effectType, effectDurationMs]
+            properties:
+              id: {type: string, format: uuid}
+              relatedUseId: {type: string, format: uuid, nullable: true}
+              elapsedMs: {type: integer, format: int64, minimum: 0, maximum: 86400000}
+              actorTeam: {type: integer, minimum: 1, maximum: 2}
+              targetTeam: {type: integer, minimum: 1, maximum: 2}
+              itemId: {type: string, minLength: 1, maxLength: 128}
+              itemName: {type: string, minLength: 1, maxLength: 128}
+              eventType: {type: string, enum: [USE, COUNTER_SUCCESS, COUNTER_FAILED]}
+              effectType: {type: string, minLength: 1, maxLength: 128}
+              effectDurationMs: {type: integer, format: int64, minimum: 0, maximum: 86400000}
+        collisionEvents:
+          type: array
+          maxItems: 10000
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, elapsedMs, teamId, category, targetCode, targetName]
+            properties:
+              id: {type: string, format: uuid}
+              elapsedMs: {type: integer, format: int64, minimum: 0, maximum: 86400000}
+              teamId: {type: integer, minimum: 1, maximum: 2}
+              category: {type: string, enum: [OBSTACLE, TERRAIN]}
+              targetCode: {type: string, minLength: 1, maxLength: 128}
+              targetName: {type: string, minLength: 1, maxLength: 128}
+    ProgressEvent:
+      type: object
+      additionalProperties: false
+      required:
+      - mapId
+      - mapVersion
+      - rulesVersion
+      - completed
+      - itemUses
+      - itemCounters
+      properties:
+        mapId:
+          type: string
+          maxLength: 64
+        mapVersion:
+          type: string
+          maxLength: 32
+        rulesVersion:
+          type: string
+          maxLength: 32
+        completed:
+          type: boolean
+        itemUses:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/ItemCount'
+        itemCounters:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/ItemCount'
+    ItemCount:
+      type: object
+      additionalProperties: false
+      required:
+      - itemId
+      - count
+      properties:
+        itemId:
+          type: string
+          maxLength: 64
+        count:
+          type: integer
+          minimum: 1
+          maximum: 1000
+    AchievementList:
+      type: object
+      additionalProperties: false
+      required:
+      - achievements
+      properties:
+        achievements:
+          type: array
+          items:
+            $ref: '#/components/schemas/AchievementProgress'
+    AchievementProgress:
+      type: object
+      additionalProperties: false
+      required:
+      - achievementId
+      - name
+      - description
+      - metricCode
+      - targetValue
+      - condition
+      - progressValue
+      - achievedAt
+      - updatedAt
+      properties:
+        achievementId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        metricCode:
+          type: string
+          enum:
+          - COMPLETED_PLAY
+          - ITEM_USE
+          - ITEM_COUNTER
+        targetValue:
+          type: integer
+          format: int64
+          minimum: 1
+        condition:
+          type: object
+          additionalProperties: true
+        progressValue:
+          type: integer
+          format: int64
+          minimum: 0
+        achievedAt:
+          type: string
+          format: date-time
+          nullable: true
+        updatedAt:
+          type: string
+          format: date-time
+          nullable: true
+    ItemList:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Item'
+    Item:
+      type: object
+      additionalProperties: false
+      required:
+      - itemId
+      - name
+      - effectType
+      - targetType
+      - durationMs
+      - active
+      - motionRules
+      properties:
+        itemId:
+          type: string
+        name:
+          type: string
+        effectType:
+          type: string
+        targetType:
+          type: string
+          enum:
+          - SELF_TEAM
+          - OPPONENT_TEAM
+        durationMs:
+          type: integer
+          minimum: 0
+          nullable: true
+        active:
+          type: boolean
+        motionRules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemMotionRule'
+    ItemMotionRule:
+      type: object
+      additionalProperties: false
+      required:
+      - motionId
+      - motionCode
+      - purpose
+      properties:
+        motionId:
+          type: string
+        motionCode:
+          type: string
+        purpose:
+          type: string
+          enum:
+          - USE
+          - COUNTER
+    MotionList:
+      type: object
+      additionalProperties: false
+      required:
+      - motions
+      properties:
+        motions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Motion'
+    Motion:
+      type: object
+      additionalProperties: false
+      required:
+      - motionId
+      - motionCode
+      - name
+      - description
+      properties:
+        motionId:
+          type: string
+        motionCode:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+    CharacterList:
+      type: object
+      additionalProperties: false
+      required:
+      - characters
+      properties:
+        characters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Character'
+    Character:
+      type: object
+      additionalProperties: false
+      required:
+      - characterId
+      - name
+      - assetKey
+      - isDefault
+      - active
+      - unlocked
+      - unlockedAt
+      - unlockAchievementId
+      - unlockCondition
+      properties:
+        characterId:
+          type: string
+        name:
+          type: string
+        assetKey:
+          type: string
+        isDefault:
+          type: boolean
+        active:
+          type: boolean
+        unlocked:
+          type: boolean
+        unlockedAt:
+          type: string
+          format: date-time
+          nullable: true
+        unlockAchievementId:
+          type: string
+          nullable: true
+        unlockCondition:
+          $ref: '#/components/schemas/UnlockCondition'
+    UnlockCondition:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      - description
+      - metricCode
+      - targetValue
+      - condition
+      - active
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        metricCode:
+          type: string
+        targetValue:
+          type: integer
+          format: int64
+          minimum: 1
+        condition:
+          type: object
+          additionalProperties: true
+        active:
+          type: boolean
+      nullable: true
+    LocalMapList:
+      type: object
+      additionalProperties: false
+      required:
+      - maps
+      properties:
+        maps:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalMap'
+    LocalMap:
+      type: object
+      additionalProperties: false
+      required:
+      - mapId
+      - mapVersion
+      - name
+      - sceneKey
+      - rulesVersion
+      - active
+      - updatedAt
+      - checkpoints
+      properties:
+        mapId:
+          type: string
+          maxLength: 64
+        mapVersion:
+          type: string
+          maxLength: 32
+        name:
+          type: string
+          maxLength: 80
+        sceneKey:
+          type: string
+          maxLength: 128
+        rulesVersion:
+          type: string
+          maxLength: 32
+        active:
+          type: boolean
+        updatedAt:
+          type: string
+          format: date-time
+        checkpoints:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalCheckpoint'
+    LocalCheckpoint:
+      type: object
+      additionalProperties: false
+      required:
+      - checkpointId
+      - checkpointCode
+      - sequence
+      - type
+      - nextCheckpointCodes
+      properties:
+        checkpointId:
+          type: string
+          format: uuid
+        checkpointCode:
+          type: string
+          maxLength: 64
+        sequence:
+          type: integer
+          minimum: 0
+        type:
+          type: string
+          enum:
+          - START
+          - CHECKPOINT
+          - FINISH
+          - BRANCH
+        nextCheckpointCodes:
+          type: array
+          items:
+            type: string
+    GoogleStartRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - redirectUri
+      - codeChallenge
+      properties:
+        redirectUri:
+          type: string
+          pattern: ^http://127\.0\.0\.1:[0-9]{1,5}/oauth2/callback/$
+          description: 1024~65535 임시 포트. IPv4 loopback만 허용.
+        codeChallenge:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{43}$
+    GoogleStartResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - attemptToken
+      - authorizationUrl
+      - state
+      - expiresAt
+      properties:
+        attemptToken:
+          type: string
+          pattern: ^g_[A-Za-z0-9_-]{43}$
+        authorizationUrl:
+          type: string
+          format: uri
+        state:
+          type: string
+          pattern: ^s_[A-Za-z0-9_-]{43}$
+        expiresAt:
+          type: string
+          format: date-time
+    GoogleExchangeRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - attemptToken
+      - state
+      - code
+      - codeVerifier
+      properties:
+        attemptToken:
+          type: string
+          pattern: ^g_[A-Za-z0-9_-]{43}$
+        state:
+          type: string
+          pattern: ^s_[A-Za-z0-9_-]{43}$
+        code:
+          type: string
+          minLength: 1
+          maxLength: 4096
+        codeVerifier:
+          type: string
+          pattern: ^[A-Za-z0-9._~-]{43,128}$
+    GoogleRegisterRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - registrationToken
+      properties:
+        registrationToken:
+          type: string
+          pattern: ^gr_[A-Za-z0-9_-]{43}$
+        teamName:
+          type: string
+          minLength: 2
+          maxLength: 10
+          pattern: ^[가-힣A-Za-z0-9_]+$
+          description: 과도기 입력 별칭. 기존 2~10자 형식만 허용하며 displayName으로 저장한다. 팀을 만들지 않고 중복도 허용한다. 새 앱은 displayName만 사용한다.
+          deprecated: true
+        displayName:
+          type: string
+          minLength: 2
+          maxLength: 40
+          description: NFC·trim 후 2~40 code point. 제어/format 문자 금지, 중복 허용. 새 앱은 이 필드만 사용.
+      anyOf:
+      - required:
+        - displayName
+      - required:
+        - teamName
+    GoogleLinkRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - registrationToken
+      - password
+      properties:
+        registrationToken:
+          type: string
+          pattern: ^gr_[A-Za-z0-9_-]{43}$
+        password:
+          type: string
+          format: password
+          minLength: 12
+          maxLength: 128
+          writeOnly: true
+          description: 변형·trim 금지. 12~128 code point는 v0 제안.
+    GoogleAuthenticated:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      - session
+      - registrationToken
+      - email
+      - expiresAt
+      properties:
+        status:
+          type: string
+          enum:
+          - AUTHENTICATED
+        session:
+          $ref: '#/components/schemas/AuthSession'
+        registrationToken:
+          type: string
+          nullable: true
+        email:
+          type: string
+          nullable: true
+        expiresAt:
+          type: string
+          nullable: true
+    GoogleRegistrationRequired:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      - session
+      - registrationToken
+      - email
+      - expiresAt
+      properties:
+        status:
+          type: string
+          enum:
+          - REGISTRATION_REQUIRED
+        session:
+          type: object
+          nullable: true
+          description: 가입 전에는 null. 게임 접근 토큰이 아니다.
+        registrationToken:
+          type: string
+          pattern: ^gr_[A-Za-z0-9_-]{43}$
+        email:
+          type: string
+          format: email
+        expiresAt:
+          type: string
+          format: date-time
+    GoogleExchangeResponse:
+      oneOf:
+      - $ref: '#/components/schemas/GoogleAuthenticated'
+      - $ref: '#/components/schemas/GoogleRegistrationRequired'
+    Error:
+      type: object
+      required:
+      - code
+      - message
+      - requestId
+      - details
+      properties:
+        code:
+          type: string
+          description: 클라이언트 분기용 코드. Markdown 주요 오류 표 참고.
+        message:
+          type: string
+        requestId:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+            required:
+            - field
+            - reason
+            properties:
+              field:
+                type: string
+              reason:
+                type: string
+        context:
+          type: object
+          properties:
+            retryAfterSeconds:
+              type: integer
+              minimum: 1
+              description: 이메일 재발송 제한(429)의 Retry-After와 같은 초 단위 대기 시간.
+            roomId:
+              type: string
+              format: uuid
+            raceId:
+              type: string
+              format: uuid
+            missingBatchIndices:
+              type: array
+              items:
+                type: integer
+                format: int64
+                minimum: 0
+                maximum: 63
+    MapRanking:
+      type: object
+      additionalProperties: false
+      required:
+      - mapId
+      - mapName
+      - mapVersion
+      - rulesVersion
+      - asOf
+      - entries
+      properties:
+        mapId:
+          type: string
+          pattern: ^[a-z0-9][a-z0-9-]{0,63}$
+        mapName:
+          type: string
+        mapVersion:
+          type: string
+        rulesVersion:
+          type: string
+        asOf:
+          type: string
+          format: date-time
+          description: 서버 조회 시각.
+        entries:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/MapRankingEntry'
+    MapRankingEntry:
+      type: object
+      additionalProperties: false
+      required:
+      - rank
+      - teamName
+      - finishTimeMs
+      - recordedAt
+      - eventId
+      properties:
+        rank:
+          type: integer
+          minimum: 1
+          description: 1부터 빈틈없이 매긴 순서. 동점도 다른 순위.
+        teamName:
+          type: string
+          minLength: 1
+          maxLength: 12
+          description: 경기 시작 때 입력한 팀명. 계정 표시 이름이 아니다.
+        finishTimeMs:
+          type: integer
+          format: int64
+          minimum: 0
+        recordedAt:
+          type: string
+          format: date-time
+          description: 경기 로그를 서버가 받은 시각.
+        eventId:
+          type: string
+          format: uuid
+          description: Unity가 만든 경기 로그 UUID. 결과 화면에서 방금 경기 강조용.
+    ClientRelease:
+      type: object
+      required:
+      - platform
+      - architecture
+      - version
+      - downloadUrl
+      - sha256
+      - sizeBytes
+      - publishedAt
+      properties:
+        platform:
+          type: string
+          enum:
+          - WINDOWS
+          - MACOS
+        architecture:
+          type: string
+          enum:
+          - X64
+          - ARM64
+        version:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[0-9]+\.[0-9]+\.[0-9]+$
+        downloadUrl:
+          type: string
+          format: uri
+          description: HTTPS 배포 URL. example.invalid는 예시 전용.
+        sha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        sizeBytes:
+          type: integer
+          format: int64
+          minimum: 1
+        publishedAt:
+          type: string
+          format: date-time
+    PasswordResetProof:
+      type: object
+      additionalProperties: false
+      required: [verificationToken, expiresAt]
+      properties:
+        verificationToken: {type: string, pattern: '^pr_[A-Za-z0-9_-]{43}$'}
+        expiresAt: {type: string, format: date-time}
+    SignupProof:
+      type: object
+      required: [signupToken, expiresAt]
+      properties:
+        signupToken: {type: string, pattern: '^su_[A-Za-z0-9_-]{43}$'}
+        expiresAt: {type: string, format: date-time}
+    RegisterRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      - signupToken
+      properties:
+        signupToken:
+          type: string
+          writeOnly: true
+          pattern: '^su_[A-Za-z0-9_-]{43}$'
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          format: password
+          minLength: 12
+          maxLength: 128
+          writeOnly: true
+          description: 변형·trim 금지. 12~128 code point는 v0 제안.
+        teamName:
+          type: string
+          minLength: 2
+          maxLength: 10
+          pattern: ^[가-힣A-Za-z0-9_]+$
+          description: 과도기 입력 별칭. 기존 2~10자 형식만 허용하며 displayName으로 저장한다. 팀을 만들지 않고 중복도 허용한다. 새 앱은 displayName만 사용한다.
+          deprecated: true
+        displayName:
+          type: string
+          minLength: 2
+          maxLength: 40
+          description: NFC·trim 후 2~40 code point. 제어/format 문자 금지, 중복 허용. 새 앱은 이 필드만 사용.
+      anyOf:
+      - required:
+        - displayName
+      - required:
+        - teamName
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          format: password
+          minLength: 12
+          maxLength: 128
+          writeOnly: true
+          description: 변형·trim 금지. 12~128 code point는 v0 제안.
+    RefreshRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - refreshToken
+      properties:
+        refreshToken:
+          type: string
+          minLength: 32
+          maxLength: 2048
+          description: 예시 토큰은 인증에 사용할 수 없다. 로그 기록 금지.
+    User:
+      type: object
+      required:
+      - userId
+      - email
+      - displayName
+      - createdAt
+      properties:
+        userId:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        createdAt:
+          type: string
+          format: date-time
+        displayName:
+          type: string
+          minLength: 2
+          maxLength: 40
+      example:
+        userId: 11111111-1111-4111-8111-111111111111
+        email: rower@example.com
+        createdAt: '2026-10-26T04:00:00Z'
+        displayName: 노젓는팀
+      additionalProperties: false
+    AuthSession:
+      type: object
+      required:
+      - user
+      - tokenType
+      - accessToken
+      - accessTokenExpiresAt
+      - refreshToken
+      - refreshTokenExpiresAt
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        tokenType:
+          type: string
+          enum:
+          - Bearer
+        accessToken:
+          type: string
+          minLength: 32
+          maxLength: 2048
+          description: 예시 토큰은 인증에 사용할 수 없다. 로그 기록 금지.
+        accessTokenExpiresAt:
+          type: string
+          format: date-time
+        refreshToken:
+          type: string
+          minLength: 32
+          maxLength: 2048
+          description: 예시 토큰은 인증에 사용할 수 없다. 로그 기록 금지.
+        refreshTokenExpiresAt:
+          type: string
+          format: date-time
+    WebSession:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      - user
+      - csrfToken
+      - expiresAt
+      - registrationEmail
+      - googleVerifiedAt
+      properties:
+        status:
+          type: string
+          enum:
+          - ANONYMOUS
+          - REGISTRATION_REQUIRED
+          - AUTHENTICATED
+        user:
+          type: object
+          required:
+          - userId
+          - email
+          - displayName
+          - createdAt
+          properties:
+            userId:
+              type: string
+              format: uuid
+            email:
+              type: string
+              format: email
+              maxLength: 254
+            createdAt:
+              type: string
+              format: date-time
+            displayName:
+              type: string
+              minLength: 2
+              maxLength: 40
+          example:
+            userId: 11111111-1111-4111-8111-111111111111
+            email: rower@example.com
+            createdAt: '2026-10-26T04:00:00Z'
+            displayName: 노젓는팀
+          additionalProperties: false
+          nullable: true
+        csrfToken:
+          type: string
+          pattern: ^c_[A-Za-z0-9_-]{43}$
+        expiresAt:
+          type: string
+          format: date-time
+        registrationEmail:
+          type: string
+          format: email
+          nullable: true
+        googleVerifiedAt:
+          type: string
+          format: date-time
+          nullable: true
+    WebGoogleStart:
+      type: object
+      additionalProperties: false
+      required:
+      - purpose
+      properties:
+        purpose:
+          type: string
+          enum:
+          - LOGIN
+          - LINK
+          - REAUTHENTICATE
+    WebGoogleAuthorization:
+      type: object
+      additionalProperties: false
+      required:
+      - authorizationUrl
+      - expiresAt
+      properties:
+        authorizationUrl:
+          type: string
+          format: uri
+        expiresAt:
+          type: string
+          format: date-time
+    WebGoogleRegister:
+      type: object
+      additionalProperties: false
+      required:
+      - displayName
+      properties:
+        displayName:
+          type: string
+          minLength: 2
+          maxLength: 40
+    WebGoogleLink:
+      type: object
+      additionalProperties: false
+      required:
+      - password
+      properties:
+        password:
+          type: string
+          minLength: 12
+          maxLength: 128
+          writeOnly: true
+    DesktopLaunchCreated:
+      type: object
+      additionalProperties: false
+      required:
+      - launchId
+      - launchUri
+      - expiresAt
+      properties:
+        launchId:
+          type: string
+          format: uuid
+        launchUri:
+          type: string
+          format: uri
+        expiresAt:
+          type: string
+          format: date-time
+    DesktopLaunchStatus:
+      type: object
+      additionalProperties: false
+      required:
+      - launchId
+      - status
+      - confirmationCode
+      - expiresAt
+      properties:
+        launchId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - AWAITING_APP
+          - AWAITING_APPROVAL
+          - APPROVED
+          - CONSUMED
+          - EXPIRED
+        confirmationCode:
+          type: string
+          nullable: true
+          pattern: ^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$
+        expiresAt:
+          type: string
+          format: date-time
+    DesktopBindRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - codeChallenge
+      properties:
+        codeChallenge:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{43}$
+    DesktopApproveRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - confirmationCode
+      properties:
+        confirmationCode:
+          type: string
+          pattern: ^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$
+    DesktopExchangeRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - codeVerifier
+      properties:
+        codeVerifier:
+          type: string
+          pattern: ^[A-Za-z0-9._~-]{43,128}$
+          writeOnly: true
+x-contract-status: draft
+x-retired-api:
+  status: 410
+  code: FEATURE_RETIRED
+  paths:
+  - /rooms/**
+  - /races/**
+  - /leaderboards
+  - /maps/{mapId}/versions/{mapVersion}
+  dataPolicy: Legacy tables are retained; no active reads, writes, result workers, or photo storage.

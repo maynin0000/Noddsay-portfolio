@@ -1,0 +1,68 @@
+# Unity local caches and build output
+/unity/[Ll]ibrary/
+/unity/[Tt]emp/
+/unity/[Oo]bj/
+/unity/[Ll]ogs/
+/unity/[Uu]ser[Ss]ettings/
+/unity/[Bb]uild/
+/unity/[Bb]uilds/
+/unity/MemoryCaptures/
+/unity/Recordings/
+/unity/Data/Plugins/lib_burst_generated*
+
+# Local caches and builds from earlier root-level Unity checkouts
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/MemoryCaptures/
+/Recordings/
+/Data/Plugins/lib_burst_generated*
+/Tools/.local/
+
+# Local backend files left by a case-sensitive checkout of the old layout
+/Backend/.env
+/Backend/.env.*
+!/Backend/.env.example
+/Backend/target/
+/Backend/var/
+
+# Generated IDE files
+/.vs/
+/.vscode/
+/.idea/
+/unity/.idea/
+/unity/.vs/
+/unity/.vscode/
+*.csproj
+!/unity/tests/UnityApi/UnityApi.Tests.csproj
+!/unity/tests/MotionSignal/MotionSignal.Tests.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+*.suo
+*.userprefs
+
+# Local tooling and OS output
+/.codex/
+/unity/tools/.local/
+/Artifacts/
+/[Ll]ogs/
+/unity/Artifacts/
+/unity/output/
+/backend/var/
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+.DS_Store
+Thumbs.db
+sysinfo.txt
+*.stackdump
+*.dmp
+
+# Assets, Packages, ProjectSettings and asset .meta files must remain versioned.

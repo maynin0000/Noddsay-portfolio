@@ -1,0 +1,359 @@
+RUNNING
+Scope: keyboard recognition substitute and synthetic shared preview; no physical camera recognition claim.
+REQUEST INJECTION: all 13 MotionCode values through VisionInputRouter.Request (no direct HUD toggles).
+ACTUAL GAMEPLAY TRIGGERS: low-log Bow, crocodile CrocClap, stuck-boat EscapeX. Other codes have no obstacle integration claim.
+PASS common gameplay guide references are assigned
+PASS one guide presenter, not one copied HUD per map
+PASS guide graphic passes input: SoftBackdrop
+PASS guide graphic passes input: MotionName
+PASS guide graphic passes input: Instruction
+PASS guide graphic passes input: PlayerFigure0
+PASS guide graphic passes input: PlayerState0
+PASS guide graphic passes input: PlayerFigure1
+PASS guide graphic passes input: PlayerState1
+PASS guide graphic passes input: PairFigure
+PASS guide graphic passes input: SoftBackdrop
+PASS guide graphic passes input: MotionName
+PASS guide graphic passes input: Instruction
+PASS guide graphic passes input: PlayerFigure0
+PASS guide graphic passes input: PlayerState0
+PASS guide graphic passes input: PlayerFigure1
+PASS guide graphic passes input: PlayerState1
+PASS guide graphic passes input: PairFigure
+PASS guide group passes input: TeamMotionGuides
+PASS guide group passes input: Team1
+PASS guide group passes input: Team2
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Bow team=0 slot=1
+PASS request accepted Bow team=0 slot=2
+PASS request accepted Fusion team=1 slot=0
+PASS team 1 displays Bow for mask 3
+PASS team 2 displays Fusion for mask 3
+CAPTURE two-teams-independent.png
+PASS team 1 displays Bow for mask 2
+PASS completed 1P remains acknowledged while 2P is still asked
+PASS team 2 displays Fusion for mask 3
+PASS team 1 guide hidden
+PASS team 2 displays Fusion for mask 3
+PASS request accepted Bow team=0 slot=1
+PASS request accepted Bow team=0 slot=2
+PASS team 1 displays Bow for mask 3
+PASS team 1 displays Bow for mask 2
+PASS prior request group acknowledges 1P
+PASS request accepted Bow team=0 slot=2
+PASS team 1 displays Bow for mask 2
+PASS same-frame cancel and new same-code request clears stale 1P completion
+PASS unrequested 1P has no stale figure after request replacement
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted EscapeX team=0 slot=0
+PASS team 1 displays EscapeX for mask 3
+PASS team 2 guide hidden
+PASS catalog label and instruction: EscapeX
+PASS solo/pair illustration: EscapeX
+CAPTURE motion-EscapeX.png
+PASS one player's input cannot finish a team request: EscapeX
+PASS team 1 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted CrocClap team=1 slot=0
+PASS team 2 displays CrocClap for mask 3
+PASS team 1 guide hidden
+PASS catalog label and instruction: CrocClap
+PASS solo/pair illustration: CrocClap
+CAPTURE motion-CrocClap.png
+PASS one player's input cannot finish a team request: CrocClap
+PASS team 2 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted DodgeLeft team=0 slot=0
+PASS team 1 displays DodgeLeft for mask 3
+PASS team 2 guide hidden
+PASS catalog label and instruction: DodgeLeft
+PASS solo/pair illustration: DodgeLeft
+CAPTURE motion-DodgeLeft.png
+PASS one player's input cannot finish a team request: DodgeLeft
+PASS team 1 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted DodgeRight team=1 slot=0
+PASS team 2 displays DodgeRight for mask 3
+PASS team 1 guide hidden
+PASS catalog label and instruction: DodgeRight
+PASS solo/pair illustration: DodgeRight
+CAPTURE motion-DodgeRight.png
+PASS one player's input cannot finish a team request: DodgeRight
+PASS team 2 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Bow team=0 slot=0
+PASS team 1 displays Bow for mask 3
+PASS team 2 guide hidden
+PASS catalog label and instruction: Bow
+PASS solo/pair illustration: Bow
+CAPTURE motion-Bow.png
+PASS one player's input cannot finish a team request: Bow
+PASS team 1 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted CircleO team=1 slot=0
+PASS team 2 displays CircleO for mask 3
+PASS team 1 guide hidden
+PASS catalog label and instruction: CircleO
+PASS solo/pair illustration: CircleO
+CAPTURE motion-CircleO.png
+PASS one player's input cannot finish a team request: CircleO
+PASS team 2 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Eagle team=0 slot=0
+PASS team 1 displays Eagle for mask 3
+PASS team 2 guide hidden
+PASS catalog label and instruction: Eagle
+PASS solo/pair illustration: Eagle
+CAPTURE motion-Eagle.png
+PASS one player's input cannot finish a team request: Eagle
+PASS team 1 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Peek team=1 slot=0
+PASS team 2 displays Peek for mask 3
+PASS team 1 guide hidden
+PASS catalog label and instruction: Peek
+PASS solo/pair illustration: Peek
+CAPTURE motion-Peek.png
+PASS one player's input cannot finish a team request: Peek
+PASS team 2 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Hula team=0 slot=0
+PASS team 1 displays Hula for mask 3
+PASS team 2 guide hidden
+PASS catalog label and instruction: Hula
+PASS solo/pair illustration: Hula
+CAPTURE motion-Hula.png
+PASS one player's input cannot finish a team request: Hula
+PASS team 1 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Surprise team=1 slot=0
+PASS team 2 displays Surprise for mask 3
+PASS team 1 guide hidden
+PASS catalog label and instruction: Surprise
+PASS solo/pair illustration: Surprise
+CAPTURE motion-Surprise.png
+PASS one player's input cannot finish a team request: Surprise
+PASS team 2 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Patmat team=0 slot=0
+PASS team 1 displays Patmat for mask 3
+PASS team 2 guide hidden
+PASS catalog label and instruction: Patmat
+PASS solo/pair illustration: Patmat
+CAPTURE motion-Patmat.png
+PASS one player's input cannot finish a team request: Patmat
+PASS team 1 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Fusion team=1 slot=0
+PASS team 2 displays Fusion for mask 3
+PASS team 1 guide hidden
+PASS catalog label and instruction: Fusion
+PASS solo/pair illustration: Fusion
+CAPTURE motion-Fusion.png
+PASS one player's input cannot finish a team request: Fusion
+PASS team 2 guide hidden
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Tada team=0 slot=0
+PASS team 1 displays Tada for mask 3
+PASS team 2 guide hidden
+PASS catalog label and instruction: Tada
+PASS solo/pair illustration: Tada
+CAPTURE motion-Tada.png
+PASS one player's input cannot finish a team request: Tada
+PASS team 1 guide hidden
+PASS request accepted Hula team=0 slot=0
+PASS request accepted Peek team=1 slot=0
+PASS wrong motion does not complete request
+PASS team 1 guide hidden
+PASS team 2 displays Peek for mask 3
+PASS request accepted Eagle team=0 slot=0
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted CircleO team=0 slot=0
+PASS team 1 displays CircleO for mask 3
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS request accepted Tada team=0 slot=0
+PASS team 1 displays Tada for mask 3
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS synthetic camera module shares one preview texture
+PASS request accepted CrocClap team=1 slot=0
+PASS team 2 displays CrocClap for mask 3
+PASS live camera card consumes the shared preview
+PASS motion guidance is outside the camera card hierarchy
+CAPTURE shared-camera-preview.png
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS fresh race before physical event review
+PASS team 1 displays EscapeX for mask 3
+PASS team 2 guide hidden
+CAPTURE actual-sos-request.png
+PASS real stuck-boat SOS owns a fresh pending request in Initial
+PASS team 1 displays EscapeX for mask 3
+PASS team 2 guide hidden
+PASS real SOS owner discards its cancelled request after SourceDisconnected
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS SOS source-disconnect regression uses an actual disconnected router
+PASS real stuck-boat SOS owns a fresh pending request in AfterSourceChange
+PASS team 1 displays EscapeX for mask 3
+PASS team 2 guide hidden
+PASS real SOS owner discards its cancelled request after RoundReady
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+PASS SOS round-change regression uses the actual Ready state
+PASS real stuck-boat SOS owns a fresh pending request in AfterRoundRestart
+PASS team 1 displays EscapeX for mask 3
+PASS team 2 guide hidden
+PASS real stuck-boat SOS request completes through two keyboard gestures
+PASS fresh race before real obstacle traversal
+PASS team 1 displays Bow for mask 3
+PASS team 2 guide hidden
+CAPTURE actual-low-log-request.png
+PASS team 1 displays Bow for mask 3
+PASS team 2 guide hidden
+CAPTURE actual-low-log-request.png
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+CAPTURE actual-crocodile-request.png
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS team 1 displays CrocClap for mask 3
+PASS team 2 guide hidden
+PASS real log and crocodile completed with visual guidance and simulated recognition
+PASS team 1 guide hidden
+PASS team 2 guide hidden
+SUCCESS 335 checks

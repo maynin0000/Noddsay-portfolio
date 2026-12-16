@@ -1,0 +1,9 @@
+<linker>
+  <!-- DTO fields are read by Newtonsoft reflection in players with managed stripping enabled. -->
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="Noddsay.Networking.Dtos.*" preserve="all" />
+    <type fullname="Noddsay.Networking.ApiError" preserve="all" />
+    <type fullname="Noddsay.Networking.FieldError" preserve="all" />
+    <type fullname="Noddsay.Networking.ErrorContext" preserve="all" />
+  </assembly>
+</linker>

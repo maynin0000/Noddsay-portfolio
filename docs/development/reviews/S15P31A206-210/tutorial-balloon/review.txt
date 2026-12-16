@@ -1,0 +1,41 @@
+Unity 6000.6.7f1 tutorial balloon follow-up review
+User visually approved the Unity Play preview.
+Saved tutorial duration: five seconds (preview-only clone was extended).
+
+RUNNING
+PASS variant 0 has expected figure count
+PASS variant 0 plays opaque authored frames
+PASS variant 0 hides old mannequins
+PASS variant 0 keeps camera off
+PASS variant 0 advances animation
+PASS variant 1 has expected figure count
+PASS variant 1 plays opaque authored frames
+PASS variant 1 hides old mannequins
+PASS variant 1 keeps camera off
+PASS variant 1 advances animation
+PASS variant 2 has expected figure count
+PASS variant 2 plays opaque authored frames
+PASS variant 2 hides old mannequins
+PASS variant 2 keeps camera off
+PASS variant 2 advances animation
+PASS bow side view reached within five seconds
+PASS variant 3 has expected figure count
+PASS variant 3 plays opaque authored frames
+PASS variant 3 hides old mannequins
+PASS variant 3 keeps camera off
+PASS variant 3 advances animation
+PASS croc clap view reached within five seconds
+PASS variant 4 has expected figure count
+PASS variant 4 plays opaque authored frames
+PASS variant 4 hides old mannequins
+PASS variant 4 keeps camera off
+PASS variant 4 advances animation
+PASS sphinx shows O and X together
+PASS next arrow advances
+PASS previous arrow returns
+PASS timer advances to next demonstration
+SUCCESS
+
+Additional authoring checks: installer applied twice; sphinx step rebuilt; shared UI root inherits exactly six demonstration players; all referenced atlas frames and UVs valid; textures have no CPU-readable copy.
+Five rowing atlases verified as transparent RGBA, 784x784, with transparent borders.
+Windows Player build and physical gesture recognition were not tested; this change affects explanation visuals.

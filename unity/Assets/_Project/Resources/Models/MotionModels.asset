@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b77b074553944ee8f56aa7c8830de982, type: 3}
+  m_Name: MotionModels
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Motion.MotionModelSet
+  poseDetector: {fileID: 5022602860645237092, guid: a03878ad87d6335488894c4da5d163a4, type: 3}
+  poseLandmarker: {fileID: 5022602860645237092, guid: 7caa318111982e3478cf0378777e04fc, type: 3}

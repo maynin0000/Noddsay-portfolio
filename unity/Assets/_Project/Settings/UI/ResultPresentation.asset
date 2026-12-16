@@ -1,0 +1,255 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e914232579b04e4eb08ffe7bd1d9001, type: 3}
+  m_Name: ResultPresentation
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.ResultPresentationSettings
+  finishCelebrationSeconds: 2.2
+  riverbankBackground: {fileID: 21300000, guid: eaaf23140841a3b4fbc8fca5cdf55e13, type: 3}
+  celebrationBackground: {fileID: 21300000, guid: 43bc73b0f05c0a144950d6bd1055a313, type: 3}
+  celebrationBackgroundMaterial: {fileID: 2100000, guid: 63a29171463e37a4ba52c1acaa32ce31, type: 2}
+  backgroundOpacity: 0.82
+  backgroundBase: {r: 0.94, g: 0.97, b: 1, a: 1}
+  glassTop: {r: 0.78, g: 0.73, b: 0.6, a: 0.9}
+  glassBottom: {r: 0.89, g: 0.78, b: 0.57, a: 0.82}
+  glassFrame: {r: 1, g: 0.98, b: 0.82, a: 0.52}
+  glassInk: {r: 1, g: 1, b: 1, a: 1}
+  glassMutedInk: {r: 1, g: 0.96, b: 0.86, a: 1}
+  recordLane: {r: 1, g: 0.84, b: 0.46, a: 0.86}
+  tapeColor: {r: 0.64, g: 0.71, b: 0.48, a: 0.7}
+  paperColor: {r: 0.9882353, g: 0.9882353, b: 0.98039216, a: 1}
+  boardSprite: {fileID: 21300000, guid: 9b41a5ca7110d2248a01c33101e4c7b7, type: 3}
+  cardSprite: {fileID: 21300000, guid: f50f5925718750f4e93552d82e66aa13, type: 3}
+  crownIcon: {fileID: 21300000, guid: a15e35acf6246404d93fcb899b8dde78, type: 3}
+  retryIcon: {fileID: 21300000, guid: 7ccc84724c1a6d7409bd9fd028f6110a, type: 3}
+  homeIcon: {fileID: 21300000, guid: da5e5365ac85ab2488873515865e2f57, type: 3}
+  headingFont: {fileID: 11400000, guid: 40915951755a26d44a04b2701d1b2ee1, type: 2}
+  headingMaterial: {fileID: 2100000, guid: 9f938db871968e848beb903e5de7a1ee, type: 2}
+  disabledControlMaterial: {fileID: 2100000, guid: 360b58fce05860c49bdfa7cd8d7377d7, type: 2}
+  disabledControlForeground: {r: 0.49019608, g: 0.5372549, b: 0.57254905, a: 1}
+  teamColors:
+  - {r: 0.18039216, g: 0.5019608, b: 0.87058824, a: 1}
+  - {r: 0.8862745, g: 0.29803923, b: 0.2901961, a: 1}
+  albumTints:
+  - {r: 0.76862746, g: 0.87058824, b: 1, a: 1}
+  - {r: 1, g: 0.87058824, b: 0.84705883, a: 1}
+  noWinnerColor: {r: 0.0627451, g: 0.17254902, b: 0.28235295, a: 1}
+  podiumSeconds: 5
+  revealFadeSeconds: 0.45
+  revealStagger: 0.08
+  overline:
+    rect:
+      serializedVersion: 2
+      x: 40
+      y: 2
+      width: 270
+      height: 16
+    fontSize: 12
+  overlineColor: {r: 0.89411765, g: 1, b: 0.92941177, a: 1}
+  overlineSpacing: 3
+  overlineShadow: {r: 0.03, g: 0.17, b: 0.22, a: 0.42}
+  overlineShadowOffset: {x: 1, y: -2}
+  headerRect:
+    serializedVersion: 2
+    x: 26
+    y: 14
+    width: 1228
+    height: 80
+  heading:
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 14
+      width: 1154
+      height: 76
+    fontSize: 50
+  winnerRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1228
+    height: 80
+  crownRect:
+    serializedVersion: 2
+    x: 0
+    y: 8
+    width: 62
+    height: 60
+  inkColor: {r: 0.0627451, g: 0.17254902, b: 0.28235295, a: 1}
+  ranksRect:
+    serializedVersion: 2
+    x: 26
+    y: 104
+    width: 696
+    height: 46
+  rankRow:
+    rect:
+      serializedVersion: 2
+      x: 12
+      y: 0
+      width: 318
+      height: 46
+    fontSize: 21
+  rankRowStep: {x: 354, y: 0}
+  rankChipWidth: 342
+  rankChipRadius: 12
+  winnerLaneAlpha: 0.34
+  runnerUpLaneAlpha: 0.22
+  chemistry:
+    rect:
+      serializedVersion: 2
+      x: 30
+      y: 148
+      width: 760
+      height: 44
+    fontSize: 15
+  chemistryColor: {r: 1, g: 1, b: 1, a: 1}
+  albumOrigin: {x: 750, y: 160}
+  albumStride: 258
+  albumSize: {x: 246, y: 392}
+  albumPadding: 12
+  photoWellHeight: 236
+  photoWellTint: {r: 0.9647059, g: 0.972549, b: 0.972549, a: 1}
+  emptyNotice:
+    rect:
+      serializedVersion: 2
+      x: 10
+      y: 68
+      width: 202
+      height: 92
+    fontSize: 18
+  emptyNoticeColor: {r: 0.19215687, g: 0.3019608, b: 0.34901962, a: 1}
+  teamLabel:
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 246
+      width: 144
+      height: 34
+    fontSize: 25
+  pageLabel:
+    rect:
+      serializedVersion: 2
+      x: 148
+      y: 251
+      width: 74
+      height: 26
+    fontSize: 17
+  previousRect:
+    serializedVersion: 2
+    x: 0
+    y: 298
+    width: 44
+    height: 52
+  saveRect:
+    serializedVersion: 2
+    x: 52
+    y: 298
+    width: 118
+    height: 52
+  nextRect:
+    serializedVersion: 2
+    x: 178
+    y: 298
+    width: 44
+    height: 52
+  controlFontSize: 21
+  arrowSize: 18
+  rankingTopLeft: {x: 30, y: 104}
+  rankingWidth: 716
+  rankingPadding: {x: 18, y: 10}
+  rankingTitleFormat: "{0} \uB9F5 \uB7AD\uD0B9"
+  rankingTitleHeight: 44
+  rankingTitleFontSize: 32
+  rankingRows: 5
+  rankingMedalRowHeight: 52
+  rankingMedalFontSize: 36
+  rankingMedalTints:
+  - {r: 1, g: 0.8039216, b: 0.2509804, a: 0.5882353}
+  - {r: 0.69803923, g: 0.76862746, b: 0.84705883, a: 0.6666667}
+  - {r: 0.8862745, g: 0.5882353, b: 0.3764706, a: 0.54901963}
+  rankingRowHeight: 44
+  rankingRowGap: 6
+  rankingRowFontSize: 28
+  rankingRankWidth: 106
+  rankingTimeWidth: 186
+  rankingSkipHeight: 12
+  rankingNoticeHeight: 58
+  rankingNoticeFontSize: 18
+  rankingCalloutHeight: 48
+  rankingCalloutFontSize: 23
+  rankingCalloutColor: {r: 0, g: 0, b: 0, a: 0}
+  rankingCalloutInk: {r: 1, g: 1, b: 1, a: 1}
+  rankingLaneTint: {r: 1, g: 1, b: 1, a: 0.1}
+  rankingOwnLaneTint: {r: 0.22, g: 0.8, b: 0.88, a: 0.36}
+  rematchHint:
+    rect:
+      serializedVersion: 2
+      x: 762
+      y: 530
+      width: 490
+      height: 52
+    fontSize: 21
+  rematchHintColor: {r: 0.07, g: 0.17, b: 0.25, a: 0.68}
+  viewportRect:
+    serializedVersion: 2
+    x: 6
+    y: 150
+    width: 728
+    height: 532
+  retryRect:
+    serializedVersion: 2
+    x: 762
+    y: 596
+    width: 266
+    height: 72
+  homeRect:
+    serializedVersion: 2
+    x: 1040
+    y: 596
+    width: 212
+    height: 72
+  actionIconSize: 28
+  actionSpacing: 8
+  actionFontSize: 24
+  actionInset: {x: 10, y: 4}
+  memoriesHeading:
+    rect:
+      serializedVersion: 2
+      x: 750
+      y: 108
+      width: 504
+      height: 42
+    fontSize: 30
+  countdownRect:
+    serializedVersion: 2
+    x: 800
+    y: 582
+    width: 404
+    height: 84
+  memoriesButtonRect:
+    serializedVersion: 2
+    x: 30
+    y: 630
+    width: 244
+    height: 68
+  rankingButtonRect:
+    serializedVersion: 2
+    x: 830
+    y: 604
+    width: 344
+    height: 62
+  hallOfFameRect:
+    serializedVersion: 2
+    x: 762
+    y: 104
+    width: 490
+    height: 414

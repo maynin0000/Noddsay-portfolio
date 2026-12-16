@@ -1,0 +1,8 @@
+0 / 1 grip max error: 0.000, 0.000
+1 / 2 grip max error: 0.000, 0.000
+2 / 3 grip max error: 0.000, 0.000
+3 / 4 grip max error: 0.000, 0.000
+4 / 5 grip max error: 0.000, 0.000
+5 / 6 grip max error: 0.000, 0.000
+6 / 7 grip max error: 0.000, 0.000
+7 / 0 grip max error: 0.000, 0.000

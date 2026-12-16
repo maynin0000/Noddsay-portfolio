@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2156079169088179378
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2649662980003226124, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5753877651933576458, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      propertyPath: m_Name
+      value: VisionRaft
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5753877651933576458, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3069389064091032837}
+    - targetCorrespondingSourceObject: {fileID: 5753877651933576458, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6873542190022318401}
+    - targetCorrespondingSourceObject: {fileID: 5753877651933576458, guid: 3394bb06722490940890df693746e8fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6873542190022318402}
+  m_SourcePrefab: {fileID: 100100000, guid: 3394bb06722490940890df693746e8fa, type: 3}
+--- !u!114 &6873542190022318401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5922813680643338680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359630ab725d4f2998c6bf1713e3d6ad, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Gameplay.WingsLiftView
+  style: {fileID: 11400000, guid: ac1b0835e6ea4e6bb1398b26a1936fcd, type: 2}
+  liftTargets: []
+--- !u!114 &6873542190022318402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5922813680643338680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 380df85bac074fbd85ce93184e6e94a4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Gameplay.StunDazeView
+  style: {fileID: 11400000, guid: ac1b0835e6ea4e6bb1398b26a1936fcd, type: 2}
+--- !u!114 &503078357477421699 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1950240665585466929, guid: 3394bb06722490940890df693746e8fa, type: 3}
+  m_PrefabInstance: {fileID: 2156079169088179378}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f15ca3802d09bd4429301c53c18441ee, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Gameplay.RaftRider
+--- !u!1 &679669000154971123 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1478664805639927617, guid: 3394bb06722490940890df693746e8fa, type: 3}
+  m_PrefabInstance: {fileID: 2156079169088179378}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &879239304602413490 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1285850164786734336, guid: 3394bb06722490940890df693746e8fa, type: 3}
+  m_PrefabInstance: {fileID: 2156079169088179378}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5922813680643338680 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5753877651933576458, guid: 3394bb06722490940890df693746e8fa, type: 3}
+  m_PrefabInstance: {fileID: 2156079169088179378}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3069389064091032837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5922813680643338680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72edd1d655f04794f84cee9daa1b9cc8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Gameplay.RaftCrew
+  seats:
+  - {fileID: 7521227082244806220}
+  - {fileID: 503078357477421699}
+  characterPrefabs:
+  - {fileID: 3541199457480191436, guid: a96ceff8bb9d09e4c9430442cb7ca51d, type: 3}
+  - {fileID: 1778155187835031173, guid: 9410f40a85e035640b1f52f2e6aec174, type: 3}
+  instances:
+  - {fileID: 679669000154971123}
+  - {fileID: 879239304602413490}
+--- !u!114 &7521227082244806220 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8469910502907124478, guid: 3394bb06722490940890df693746e8fa, type: 3}
+  m_PrefabInstance: {fileID: 2156079169088179378}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f15ca3802d09bd4429301c53c18441ee, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Gameplay.RaftRider

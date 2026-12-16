@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 1,
+  "status": "USER_APPROVED",
+  "questions": [
+    {
+      "id": "SPH001",
+      "category": "GENERAL",
+      "question": "지구의 자연 위성은 달이다",
+      "answer": true,
+      "explanation": "달은 지구 주위를 도는 자연 위성이다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH002",
+      "category": "GENERAL",
+      "question": "태양에 가장 가까운 행성은 금성이다",
+      "answer": false,
+      "explanation": "가장 가까운 행성은 수성이다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH003",
+      "category": "GENERAL",
+      "question": "호주의 수도는 시드니이다",
+      "answer": false,
+      "explanation": "호주의 수도는 캔버라다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH004",
+      "category": "GENERAL",
+      "question": "거미의 다리는 여섯 개다",
+      "answer": false,
+      "explanation": "거미의 다리는 여덟 개다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH005",
+      "category": "GENERAL",
+      "question": "일반적인 성인의 뼈는 206개다",
+      "answer": true,
+      "explanation": "성인 골격의 표준적인 뼈 개수는 206개이며 개인차가 있다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH006",
+      "category": "GENERAL",
+      "question": "펭귄은 북극에 자연적으로 서식한다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH007",
+      "category": "GENERAL",
+      "question": "세계에서 면적이 가장 작은 나라는 바티칸 시국이다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH008",
+      "category": "GENERAL",
+      "question": "세계에서 가장 높은 산은 후지산이다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH009",
+      "category": "GENERAL",
+      "question": "빛의 삼원색은 빨강, 초록, 파랑이다",
+      "answer": true,
+      "explanation": "빛을 더해 색을 만드는 RGB의 세 색이다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH010",
+      "category": "GENERAL",
+      "question": "캐나다의 수도는 토론토이다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH011",
+      "category": "GENERAL",
+      "question": "태평양은 지구에서 가장 넓은 대양이다",
+      "answer": true,
+      "explanation": "태평양은 대양 중 면적이 가장 넓다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH012",
+      "category": "GENERAL",
+      "question": "펭귄은 무릎이 없다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH013",
+      "category": "GENERAL",
+      "question": "문어의 심장은 세 개다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH014",
+      "category": "GENERAL",
+      "question": "수성은 태양계에서 가장 큰 행성이다",
+      "answer": false,
+      "explanation": "수성은 태양계의 여덟 행성 중 가장 작다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH015",
+      "category": "GENERAL",
+      "question": "메시는 국가대표 데뷔전에서 퇴장당했다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH016",
+      "category": "GENERAL",
+      "question": "섭씨 0도와 화씨 0도는 같은 온도다",
+      "answer": false,
+      "explanation": "섭씨 0도는 화씨 32도다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH017",
+      "category": "GENERAL",
+      "question": "박쥐는 포유류이다",
+      "answer": true,
+      "explanation": "박쥐는 날 수 있는 포유류이다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH018",
+      "category": "GENERAL",
+      "question": "남극 대륙은 북극점을 둘러싸고 있다",
+      "answer": false,
+      "explanation": "남극 대륙은 남극점 주위에 있다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH019",
+      "category": "GENERAL",
+      "question": "축구에서 골키퍼도 골을 넣을 수 있다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH020",
+      "category": "GENERAL",
+      "question": "금붕어의 기억력은 딱 3초다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH021",
+      "category": "IT",
+      "question": "현대 컴퓨터에서 일반적으로 1바이트는 8비트다",
+      "answer": true,
+      "explanation": "8개의 비트를 한 바이트로 사용한다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH022",
+      "category": "IT",
+      "question": "PNG는 실행 프로그램을 저장하기 위한 표준 파일 형식이다",
+      "answer": false,
+      "explanation": "PNG는 이미지를 저장하는 형식이다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH023",
+      "category": "IT",
+      "question": "CPU는 중앙처리장치를 뜻한다",
+      "answer": true,
+      "explanation": "Central Processing Unit의 약자다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH024",
+      "category": "IT",
+      "question": "일반적인 RAM은 전원이 꺼져도 내용을 영구 보관한다",
+      "answer": false,
+      "explanation": "일반적인 RAM은 전원이 끊기면 내용이 사라지는 휘발성 메모리다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH025",
+      "category": "IT",
+      "question": "HTTP 404는 요청한 자원을 찾지 못했다는 뜻이다",
+      "answer": true,
+      "explanation": "서버에서 요청한 자원을 찾을 수 없을 때 사용하는 상태 코드다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH026",
+      "category": "IT",
+      "question": "HTTPS는 통신 내용을 암호화하지 않는다",
+      "answer": false,
+      "explanation": "HTTPS는 TLS를 이용해 통신을 암호화한다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH027",
+      "category": "IT",
+      "question": "DNS는 도메인 이름에 대응하는 IP 주소를 찾는 데 쓰인다",
+      "answer": true,
+      "explanation": "사람이 읽는 도메인 이름을 IP 주소와 연결한다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH028",
+      "category": "IT",
+      "question": "Git과 GitHub는 완전히 같은 프로그램의 두 이름이다",
+      "answer": false,
+      "explanation": "Git은 버전 관리 도구이고 GitHub는 Git 기반 협업 플랫폼이다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH029",
+      "category": "IT",
+      "question": "스택은 나중에 넣은 데이터를 먼저 꺼내는 구조다",
+      "answer": true,
+      "explanation": "스택의 기본 원리는 후입선출(LIFO)이다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH030",
+      "category": "IT",
+      "question": "기본적인 큐는 나중에 들어온 데이터를 먼저 꺼낸다",
+      "answer": false,
+      "explanation": "기본 큐는 먼저 들어온 데이터를 먼저 꺼내는 선입선출(FIFO)이다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH031",
+      "category": "IT",
+      "question": "이진수는 숫자 0과 1을 사용한다",
+      "answer": true,
+      "explanation": "이진법은 두 가지 숫자로 수를 표현한다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH032",
+      "category": "IT",
+      "question": "이진수 10의 값은 십진수 10과 같다",
+      "answer": false,
+      "explanation": "이진수 10은 십진수 2다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH033",
+      "category": "IT",
+      "question": "관계형 DB의 기본 키는 각 행을 구분하는 데 쓰인다",
+      "answer": true,
+      "explanation": "기본 키 값 또는 값의 조합은 각 행을 유일하게 식별한다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH034",
+      "category": "IT",
+      "question": "SQL의 SELECT는 행을 삭제하는 명령이다",
+      "answer": false,
+      "explanation": "SELECT는 조회에 사용하고 행 삭제에는 DELETE를 사용한다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH035",
+      "category": "IT",
+      "question": "CSS로 웹페이지의 색과 배치를 꾸밀 수 있다",
+      "answer": true,
+      "explanation": "CSS는 웹페이지의 시각적인 스타일을 정한다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH036",
+      "category": "IT",
+      "question": "Java와 JavaScript는 같은 프로그래밍 언어다",
+      "answer": false,
+      "explanation": "이름은 비슷하지만 서로 다른 언어다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH037",
+      "category": "IT",
+      "question": "HTML은 웹페이지의 구조를 표현하는 마크업 언어다",
+      "answer": true,
+      "explanation": "제목, 문단 같은 콘텐츠의 구조를 나타낸다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH038",
+      "category": "IT",
+      "question": "컴파일에 성공한 프로그램에는 논리 오류가 없다",
+      "answer": false,
+      "explanation": "실행할 수 있어도 의도와 다른 결과를 내는 논리 오류가 있을 수 있다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH039",
+      "category": "IT",
+      "question": "주석은 코드의 의도나 설명을 남기는 데 사용할 수 있다",
+      "answer": true,
+      "explanation": "주석은 개발자가 읽는 설명으로 활용한다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH040",
+      "category": "IT",
+      "question": "Base64로 바꾸기만 하면 비밀번호가 안전하게 암호화된다",
+      "answer": false,
+      "explanation": "Base64는 되돌릴 수 있는 인코딩이며 비밀번호 보호용 암호화가 아니다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH041",
+      "category": "FUN",
+      "question": "왕이 넘어지면 ‘킹콩’이다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH042",
+      "category": "FUN",
+      "question": "줄다리기는 과거 올림픽 정식 종목이었다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH043",
+      "category": "FUN",
+      "question": "기네스북에 등록된 가장 긴 트림은 10분이 넘는다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH044",
+      "category": "FUN",
+      "question": "개가 사람과 함께 줄넘기를 하는 세계기록이 있다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH045",
+      "category": "FUN",
+      "question": "세상에서 가장 뜨거운 개는 핫도그다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH047",
+      "category": "FUN",
+      "question": "세상에서 가장 지루한 중학교는 로딩중이다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH048",
+      "category": "FUN",
+      "question": "티셔츠를 125장 겹쳐 입고 마라톤을 완주한 사람이 있다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH049",
+      "category": "FUN",
+      "question": "세상에서 가장 억울한 도형은 원통이다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH050",
+      "category": "FUN",
+      "question": "시계가 3시를 가리킬 때 시침과 분침 사이의 작은 각은 180도다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH051",
+      "category": "FUN",
+      "question": "고양이가 지옥에 가면 헬로키티다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH052",
+      "category": "FUN",
+      "question": "티셔츠를 30초 만에 20장 입은 사람이 있다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH053",
+      "category": "FUN",
+      "question": "기린은 목이 길어서 재채기할 때마다 기절한다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH054",
+      "category": "FUN",
+      "question": "세상에서 가장 차가운 바다는 북극해다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH055",
+      "category": "FUN",
+      "question": "전화로 세운 건물은 ‘콜로세움’이다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH056",
+      "category": "FUN",
+      "question": "강아지가 서핑으로 100m 넘는 파도를 탄 기록이 있다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH057",
+      "category": "FUN",
+      "question": "‘풋!’ 하고 웃는 사과를 ‘풋사과’라고 한다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH058",
+      "category": "FUN",
+      "question": "고양이는 단맛을 거의 느끼지 못한다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH059",
+      "category": "FUN",
+      "question": "플라밍고는 한쪽 다리로 서서 잠들기도 한다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH060",
+      "category": "FUN",
+      "question": "개미는 잠잘 때도 반드시 줄을 맞춰 누워 있어야 한다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH061",
+      "category": "MIXED",
+      "question": "현재 SSAFY의 공식 한글 명칭에는 ‘AI’가 들어간다",
+      "answer": true,
+      "explanation": "2025년에 ‘삼성청년SW·AI아카데미’로 명칭을 변경했다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH062",
+      "category": "MIXED",
+      "question": "SSAFY의 1기 교육은 2020년에 시작되었다",
+      "answer": false,
+      "explanation": "1기 교육은 2018년 12월에 시작되었다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH063",
+      "category": "MIXED",
+      "question": "SSAFY의 정규 교육기간은 12개월이다",
+      "answer": true,
+      "explanation": "공식 안내의 교육기간은 1년이다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH064",
+      "category": "MIXED",
+      "question": "SSAFY의 캠퍼스는 서울 한 곳뿐이다",
+      "answer": false,
+      "explanation": "서울·대전·광주·구미·부울경의 다섯 캠퍼스가 있다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH065",
+      "category": "MIXED",
+      "question": "SSAFY 부울경 캠퍼스는 부산에 있다",
+      "answer": true,
+      "explanation": "공식 캠퍼스 안내에서 부울경 캠퍼스는 부산 소재다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH066",
+      "category": "MIXED",
+      "question": "SSAFY에는 컴퓨터 관련 전공자만 참여할 수 있다",
+      "answer": false,
+      "explanation": "비전공자를 포함해 다양한 전공 배경의 교육생이 참여한다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH067",
+      "category": "MIXED",
+      "question": "역삼 멀티캠퍼스는 21층까지 있다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH068",
+      "category": "MIXED",
+      "question": "SSAFY 반마다 CA는 2명이다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH069",
+      "category": "MIXED",
+      "question": "자기주도 AI 학습을 돕는 ‘SSAFY AI 포털’이 있다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH070",
+      "category": "MIXED",
+      "question": "SSAFY의 프로젝트 교육은 협업을 배제한 개인 작업만 목표로 한다",
+      "answer": false,
+      "explanation": "실무와 비슷한 프로젝트로 협업과 문제 해결 역량을 기르는 것이 목표다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH071",
+      "category": "MIXED",
+      "question": "SSAFY 공식 로드맵의 기본과정은 5개월이다",
+      "answer": true,
+      "explanation": "기본과정 5개월 뒤 1차 Job Fair가 이어진다.",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH072",
+      "category": "MIXED",
+      "question": "츄파춥스 사탕은 실제로 우주정거장에 간 적이 있다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH073",
+      "category": "MIXED",
+      "question": "택배 포장에 쓰는 뽁뽁이는 원래 벽지로 만들려고 개발했다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH074",
+      "category": "MIXED",
+      "question": "자유의 여신상은 처음부터 초록색으로 제작되었다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH075",
+      "category": "MIXED",
+      "question": "<노디세이>는 4명이 2 대 2로 협동 대결하는 게임이다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH076",
+      "category": "MIXED",
+      "question": "게임 <노디세이>에는 ‘오키’라는 캐릭터가 있다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH077",
+      "category": "MIXED",
+      "question": "영화 <기생충>은 한국 영화 최초로 아카데미 작품상을 수상했다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH078",
+      "category": "MIXED",
+      "question": "드라마 <오징어 게임>에서 우승 상금은 345억 원이다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH079",
+      "category": "MIXED",
+      "question": "게임 <노디세이>에는 ‘아로하’라는 캐릭터가 있다",
+      "answer": false,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    },
+    {
+      "id": "SPH080",
+      "category": "MIXED",
+      "question": "게임 <노디세이>에는 ‘피기’라는 캐릭터가 있다",
+      "answer": true,
+      "explanation": "",
+      "source": "사용자 제공 문항·정답 (2026-11-05)"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+RUNNING
+Scope: Bootstrap flow with simulated motion; no real webcam validation.
+PASS Bootstrap starts on title
+PASS shared start signal is assigned and hidden on title
+PASS start signal presentation references are assigned
+PASS one shared start signal
+PASS full-screen signal overlay passes pointer input to the existing UI
+PASS legacy countdown renderer is hidden to prevent duplicate numbers
+PASS Title/Start available
+PASS account-free character selection
+PASS four valid unique rower definitions
+PASS Character/Card0 available
+PASS Character/Confirm available
+PASS Character/Card1 available
+PASS Character/Confirm available
+PASS Character/Card2 available
+PASS Character/Confirm available
+PASS Character/Card3 available
+PASS Character/Confirm available
+PASS Character/Map available
+PASS Map/River available
+PASS Map/Begin available
+PASS tutorial 1 entered
+PASS existing fake motion source drives preparation
+PASS start signal stays hidden during tutorial 1
+PASS Tutorial/Mark0 available
+PASS Tutorial/Mark1 available
+PASS Tutorial/Mark2 available
+PASS Tutorial/Mark3 available
+PASS Tutorial/Next available
+PASS tutorial 2 entered
+PASS existing fake motion source drives preparation
+PASS start signal stays hidden during tutorial 2
+PASS Tutorial/Mark0 available
+PASS Tutorial/Mark1 available
+PASS Tutorial/Mark2 available
+PASS Tutorial/Mark3 available
+PASS Tutorial/Next available
+PASS tutorial 3 entered
+PASS existing fake motion source drives preparation
+PASS start signal stays hidden during tutorial 3
+PASS Tutorial/Mark0 available
+PASS Tutorial/Mark1 available
+PASS Tutorial/Mark2 available
+PASS Tutorial/Mark3 available
+PASS Tutorial/Next available
+PASS tutorial 4 entered
+PASS existing fake motion source drives preparation
+PASS start signal stays hidden during tutorial 4
+PASS Tutorial/Mark0 available
+PASS Tutorial/Mark1 available
+PASS Tutorial/Mark2 available
+PASS Tutorial/Mark3 available
+PASS Tutorial/Next available
+PASS recognition opens without a stale signal
+PASS recognition: both boats, rowing input and race clock remain held
+PASS Camera/CheckPractice available
+PASS Team1Greeting: both boats, rowing input and race clock remain held
+PASS both seated characters greet in team 1
+PASS team 1 hands animate side to side
+PASS team 1 face 0 stays inside the close-up frame
+PASS team 1 face 1 stays inside the close-up frame
+PASS greeting precedes docking and the traffic lights
+CAPTURE team1-greeting.png
+PASS Team2Greeting: both boats, rowing input and race clock remain held
+PASS both seated characters greet in team 2
+PASS team 2 hands animate side to side
+PASS team 2 face 0 stays inside the close-up frame
+PASS team 2 face 1 stays inside the close-up frame
+PASS greeting precedes docking and the traffic lights
+CAPTURE team2-greeting.png
+PASS both team close-ups visibly wave before the orbit and countdown
+PASS visible traffic-light countdown 3
+PASS countdown 3 follows completed camera split
+PASS countdown 3 lights exactly 1 lamps
+PASS countdown 3 agrees with the authoritative flow
+PASS countdown 3: both boats, rowing input and race clock remain held
+PASS tracking loss cancels countdown without starting the race
+PASS tracking loss returns to front recognition
+PASS tracking loss never displays START
+PASS tracking loss: both boats, rowing input and race clock remain held
+PASS Camera/CheckPractice available
+PASS back navigation clears the signal immediately
+PASS back navigation returns camera ownership
+PASS camera re-entry does not resume the cancelled countdown
+PASS camera re-entry: both boats, rowing input and race clock remain held
+PASS Camera/CheckPractice available
+PASS visible traffic-light countdown 3
+PASS countdown 3 follows completed camera split
+PASS countdown 3 lights exactly 1 lamps
+PASS countdown 3 agrees with the authoritative flow
+PASS countdown 3: both boats, rowing input and race clock remain held
+CAPTURE countdown-3.png
+PASS visible traffic-light countdown 2
+PASS countdown 2 follows completed camera split
+PASS countdown 2 lights exactly 2 lamps
+PASS countdown 2 agrees with the authoritative flow
+PASS countdown 2: both boats, rowing input and race clock remain held
+PASS visible traffic-light countdown 1
+PASS countdown 1 follows completed camera split
+PASS countdown 1 lights exactly 3 lamps
+PASS countdown 1 agrees with the authoritative flow
+PASS countdown 1: both boats, rowing input and race clock remain held
+CAPTURE countdown-1.png
+PASS countdown begins the actual race
+PASS the shared START presentation survives Camera-to-Race navigation
+PASS traffic-light housing disappears before START is displayed
+PASS both boats and rowing input are released on START
+PASS START preserves the two-team split
+CAPTURE start.png
+PASS START dismisses while gameplay continues
+PASS race clock advances during the START presentation
+SUCCESS

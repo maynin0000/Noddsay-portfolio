@@ -1,0 +1,96 @@
+RUNNING 2026-11-05T08:34:59.1487168Z
+Stage: Assets/_Project/Scenes/Stage01_River.unity
+PASS both shared SOS views exist
+PASS both boats use the shared 20-second rule
+PASS both teams start ready
+PASS crocodile hold blocks HUD, direct and session SOS gates
+PASS rejected crocodile escape leaves cooldown untouched
+PASS HUD availability follows boat: Sos0
+PASS HUD shade follows cooldown: Sos0
+PASS HUD recovery follows authoritative progress: Sos0
+PASS HUD remaining seconds: Sos0
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos0
+PASS HUD availability follows boat: Sos1
+PASS HUD shade follows cooldown: Sos1
+PASS HUD recovery follows authoritative progress: Sos1
+PASS HUD remaining seconds: Sos1
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos1
+PASS HUD SOS activates the physical escape and hold once
+PASS physical hold starts at three seconds, not twenty
+PASS SOS places the raft at the river centre immediately
+PASS rowing is blocked only during the recovery hold
+PASS cooldown starts immediately, including the escape hold
+PASS other team remains available
+PASS HUD availability follows boat: Sos0
+PASS HUD shade follows cooldown: Sos0
+PASS HUD recovery follows authoritative progress: Sos0
+PASS HUD remaining seconds: Sos0
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos0
+PASS physical three-second recovery has its own HUD notice
+PASS session and direct attempts are rejected while cooling
+PASS repeated UI and X attempts cannot escape again
+PASS rejected attempts do not restart the cooldown
+PASS physical hold ends at three seconds
+PASS raft visibly blinks during the recovery hold
+PASS raft is visible again after the hold
+PASS SOS releases its movement constraints after three seconds
+PASS both players can row through the input router after three seconds
+PASS rowing resumes while SOS reuse remains on cooldown
+TIMING resumed=3.022s cooldown=16.978s
+PASS HUD availability follows boat: Sos0
+PASS HUD shade follows cooldown: Sos0
+PASS HUD recovery follows authoritative progress: Sos0
+PASS HUD remaining seconds: Sos0
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos0
+PASS accepted rowing physically moves the raft while SOS recharges
+PASS recovery notice clears without waiting for SOS recharge
+PASS real time reaches mid cooldown
+PASS HUD availability follows boat: Sos0
+PASS HUD shade follows cooldown: Sos0
+PASS HUD recovery follows authoritative progress: Sos0
+PASS HUD remaining seconds: Sos0
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos0
+PASS half of the recovery ring is filled
+PASS second team starts its own timer independently
+PASS SOS becomes ready after 20 seconds, not 23
+PASS recovery occurred at the original activation deadline
+PASS HUD availability follows boat: Sos0
+PASS HUD shade follows cooldown: Sos0
+PASS HUD recovery follows authoritative progress: Sos0
+PASS HUD remaining seconds: Sos0
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos0
+PASS HUD availability follows boat: Sos1
+PASS HUD shade follows cooldown: Sos1
+PASS HUD recovery follows authoritative progress: Sos1
+PASS HUD remaining seconds: Sos1
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos1
+PASS first team ready while second team is still cooling
+PASS recharged HUD SOS is usable again
+PASS restart clears both cooldowns
+PASS race restarts through the existing session
+PASS HUD availability follows boat: Sos0
+PASS HUD shade follows cooldown: Sos0
+PASS HUD recovery follows authoritative progress: Sos0
+PASS HUD remaining seconds: Sos0
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos0
+PASS HUD availability follows boat: Sos1
+PASS HUD shade follows cooldown: Sos1
+PASS HUD recovery follows authoritative progress: Sos1
+PASS HUD remaining seconds: Sos1
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos1
+PASS airborne physical state disables SOS
+PASS airborne escape attempts fail
+PASS failed attempts never charge the cooldown
+PASS restart after airborne check
+PASS blocked-raft fixture remains afloat and eligible for SOS
+PASS one rower cannot satisfy a team X request
+PASS both rowers' requested X starts the same cooldown
+PASS gesture cannot retrigger during its cooldown
+PASS repeated X leaves the original deadline unchanged
+PASS HUD availability follows boat: Sos0
+PASS HUD shade follows cooldown: Sos0
+PASS HUD recovery follows authoritative progress: Sos0
+PASS HUD remaining seconds: Sos0
+PASS cooldown caption explicitly labels reuse, not a movement lock: Sos0
+PASS restart also clears a gesture-triggered cooldown
+SUCCESS

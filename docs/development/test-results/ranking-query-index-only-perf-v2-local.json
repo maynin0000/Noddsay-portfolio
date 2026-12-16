@@ -1,0 +1,422 @@
+{
+  "revision": "166eb43856ce2b22f331163a4806d334c2682f24",
+  "postgres_version": "18.6",
+  "before": "no index",
+  "after": "gameplay_logs_camera_map_version_idx",
+  "stages": [
+    {
+      "records": 20000,
+      "index_bytes": 122880,
+      "maps": {
+        "tropical-river": {
+          "before": {
+            "execution_samples_ms": [
+              28.84,
+              29.789,
+              29.393,
+              27.248,
+              28.559
+            ],
+            "execution_median_ms": 28.84,
+            "shared_blocks_median": 7500,
+            "gameplay_scans": [
+              {
+                "node": "Seq Scan",
+                "index": null,
+                "actual_rows": 1000.0,
+                "actual_loops": 1,
+                "rows_removed_by_filter": 19000
+              }
+            ]
+          },
+          "after": {
+            "execution_samples_ms": [
+              12.311,
+              12.413,
+              12.066,
+              11.917,
+              12.56
+            ],
+            "execution_median_ms": 12.311,
+            "shared_blocks_median": 6003,
+            "gameplay_scans": [
+              {
+                "node": "Index Scan",
+                "index": "perf_ranking_camera_map_version_idx",
+                "actual_rows": 1000.0,
+                "actual_loops": 1,
+                "rows_removed_by_filter": 0
+              }
+            ]
+          }
+        },
+        "desert-oasis": {
+          "before": {
+            "execution_samples_ms": [
+              159.043,
+              160.645,
+              165.72,
+              162.427,
+              164.72
+            ],
+            "execution_median_ms": 162.427,
+            "shared_blocks_median": 47300,
+            "gameplay_scans": [
+              {
+                "node": "Seq Scan",
+                "index": null,
+                "actual_rows": 9000.0,
+                "actual_loops": 1,
+                "rows_removed_by_filter": 11000
+              }
+            ]
+          },
+          "after": {
+            "execution_samples_ms": [
+              117.184,
+              147.938,
+              579.272,
+              189.361,
+              314.399
+            ],
+            "execution_median_ms": 189.361,
+            "shared_blocks_median": 46809,
+            "gameplay_scans": [
+              {
+                "node": "Index Scan",
+                "index": "perf_ranking_camera_map_version_idx",
+                "actual_rows": 9000.0,
+                "actual_loops": 1,
+                "rows_removed_by_filter": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "records": 100000,
+      "index_bytes": 516096,
+      "maps": {
+        "tropical-river": {
+          "before": {
+            "execution_samples_ms": [
+              653.216,
+              1427.767,
+              874.346,
+              1819.379,
+              612.994
+            ],
+            "execution_median_ms": 874.346,
+            "shared_blocks_median": 37300,
+            "gameplay_scans": [
+              {
+                "node": "Seq Scan",
+                "index": null,
+                "actual_rows": 1666.67,
+                "actual_loops": 3,
+                "rows_removed_by_filter": 31667
+              }
+            ]
+          },
+          "after": {
+            "execution_samples_ms": [
+              65.218,
+              65.585,
+              66.931,
+              88.432,
+              98.095
+            ],
+            "execution_median_ms": 66.931,
+            "shared_blocks_median": 29806,
+            "gameplay_scans": [
+              {
+                "node": "Index Scan",
+                "index": "perf_ranking_camera_map_version_idx",
+                "actual_rows": 5000.0,
+                "actual_loops": 1,
+                "rows_removed_by_filter": 0
+              }
+            ]
+          }
+        },
+        "desert-oasis": {
+          "before": {
+            "execution_samples_ms": [
+              787.179,
+              764.715,
+              753.966,
+              786.079,
+              730.882
+            ],
+            "execution_median_ms": 764.715,
+            "shared_blocks_median": 236700,
+            "gameplay_scans": [
+              {
+                "node": "Seq Scan",
+                "index": null,
+                "actual_rows": 15000.0,
+                "actual_loops": 3,
+                "rows_removed_by_filter": 18333
+              }
+            ]
+          },
+          "after": {
+            "execution_samples_ms": [
+              839.764,
+              831.705,
+              767.753,
+              775.525,
+              708.426
+            ],
+            "execution_median_ms": 775.525,
+            "shared_blocks_median": 234241,
+            "gameplay_scans": [
+              {
+                "node": "Index Scan",
+                "index": "perf_ranking_camera_map_version_idx",
+                "actual_rows": 45000.0,
+                "actual_loops": 1,
+                "rows_removed_by_filter": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "records": 300000,
+      "index_bytes": 1531904,
+      "maps": {
+        "tropical-river": {
+          "before": {
+            "execution_samples_ms": [
+              359.358,
+              479.217,
+              472.123,
+              409.03,
+              359.891
+            ],
+            "execution_median_ms": 409.03,
+            "shared_blocks_median": 112100,
+            "gameplay_scans": [
+              {
+                "node": "Seq Scan",
+                "index": null,
+                "actual_rows": 5000.0,
+                "actual_loops": 3,
+                "rows_removed_by_filter": 95000
+              }
+            ],
+            "http": {
+              "statuses": {
+                "200": 25
+              },
+              "successful_p95_ms": 377.075,
+              "success_samples_ms": [
+                377.075,
+                365.722,
+                328.361,
+                298.584,
+                292.146,
+                275.163,
+                354.924,
+                265.482,
+                276.511,
+                253.933,
+                295.65,
+                357.491,
+                300.341,
+                282.064,
+                294.627,
+                286.929,
+                363.356,
+                345.789,
+                328.775,
+                330.692,
+                332.951,
+                314.355,
+                428.142,
+                287.284,
+                283.434
+              ],
+              "entry_sha256": [
+                "c4d6ee989f3b1f15a150e217bf2f497a293cb86ceda80bd55b4d1d834c4d9d8a"
+              ]
+            }
+          },
+          "after": {
+            "execution_samples_ms": [
+              200.662,
+              220.088,
+              203.314,
+              219.532,
+              215.135
+            ],
+            "execution_median_ms": 215.135,
+            "shared_blocks_median": 89616,
+            "gameplay_scans": [
+              {
+                "node": "Index Scan",
+                "index": "perf_ranking_camera_map_version_idx",
+                "actual_rows": 15000.0,
+                "actual_loops": 1,
+                "rows_removed_by_filter": 0
+              }
+            ],
+            "http": {
+              "statuses": {
+                "200": 25
+              },
+              "successful_p95_ms": 246.064,
+              "success_samples_ms": [
+                207.674,
+                202.672,
+                236.197,
+                211.428,
+                226.716,
+                221.993,
+                227.643,
+                203.541,
+                204.443,
+                213.01,
+                239.837,
+                201.773,
+                209.303,
+                216.706,
+                242.046,
+                209.692,
+                247.043,
+                206.644,
+                207.427,
+                219.468,
+                233.478,
+                215.863,
+                246.064,
+                238.671,
+                221.712
+              ],
+              "entry_sha256": [
+                "c4d6ee989f3b1f15a150e217bf2f497a293cb86ceda80bd55b4d1d834c4d9d8a"
+              ]
+            }
+          }
+        },
+        "desert-oasis": {
+          "before": {
+            "execution_samples_ms": [
+              2424.926,
+              2268.945,
+              2204.617,
+              2080.815,
+              2145.945
+            ],
+            "execution_median_ms": 2204.617,
+            "shared_blocks_median": 709900,
+            "gameplay_scans": [
+              {
+                "node": "Seq Scan",
+                "index": null,
+                "actual_rows": 45000.0,
+                "actual_loops": 3,
+                "rows_removed_by_filter": 55000
+              }
+            ],
+            "http": {
+              "statuses": {
+                "200": 25
+              },
+              "successful_p95_ms": 2322.479,
+              "success_samples_ms": [
+                1972.672,
+                2156.168,
+                2114.577,
+                2321.318,
+                2416.015,
+                2149.911,
+                2214.486,
+                2255.192,
+                2030.583,
+                2026.667,
+                2042.654,
+                2071.67,
+                2322.479,
+                2132.399,
+                2142.716,
+                1969.672,
+                2036.444,
+                2048.913,
+                2138.246,
+                2028.821,
+                1993.611,
+                2035.5,
+                2035.538,
+                2119.458,
+                2189.898
+              ],
+              "entry_sha256": [
+                "c11976c995f996c89bad0ba73f23573bfe76609d358fb5c1cb2a8b0bc40e7679"
+              ]
+            }
+          },
+          "after": {
+            "execution_samples_ms": [
+              2468.582,
+              2544.918,
+              2751.849,
+              2570.004,
+              2511.524
+            ],
+            "execution_median_ms": 2544.918,
+            "shared_blocks_median": 702520,
+            "gameplay_scans": [
+              {
+                "node": "Index Scan",
+                "index": "perf_ranking_camera_map_version_idx",
+                "actual_rows": 135000.0,
+                "actual_loops": 1,
+                "rows_removed_by_filter": 0
+              }
+            ],
+            "http": {
+              "statuses": {
+                "200": 25
+              },
+              "successful_p95_ms": 3507.486,
+              "success_samples_ms": [
+                2322.124,
+                2371.165,
+                2334.149,
+                2371.444,
+                2479.58,
+                2401.992,
+                2339.767,
+                2474.894,
+                2423.324,
+                2402.853,
+                2868.749,
+                3507.486,
+                2602.894,
+                2352.167,
+                2221.39,
+                2365.337,
+                2276.533,
+                2218.958,
+                2987.23,
+                3301.307,
+                3783.484,
+                2625.194,
+                2423.336,
+                2513.26,
+                2299.49
+              ],
+              "entry_sha256": [
+                "c11976c995f996c89bad0ba73f23573bfe76609d358fb5c1cb2a8b0bc40e7679"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Asset: MenuRiver.png
+Mode: built-in ImageGen image editing.
+Reference: the approved tropical-river splash artwork.
+Final prompt specification for handoff:
+Remove the central game logo, progress bar, loading text and bottom team logo from the reference splash screen. Reconstruct the river, rocks, waterfalls and foliage naturally in their places. Preserve the bright, cheerful, stylized 3D toy-like tropical world, turquoise water, warm sunlight, lush palms and colorful flowers. Keep the centre open and visually calm for editable game UI. Full-bleed 16:9 landscape. No text, logos, buttons, interface, people or characters. Do not make it photorealistic.

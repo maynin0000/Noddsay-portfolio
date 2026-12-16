@@ -1,0 +1,102 @@
+RUNNING
+PASS stage root present and complete
+PASS stage root references RaceItemEffects (scene wiring)
+PASS race session carries GameRules
+PASS keyboard fake source selected for the standalone run
+PASS both rafts carry WingsLiftView and StunDazeView (raft prefab wiring)
+PASS ItemEffects style bound with wing mesh, wing material and daze material
+PASS race session began in the standalone stage
+PASS both rafts released for the race
+NOTE quiet stretch for the item checks starts at 286.0 m
+PASS A-1 empty inventory: the use is refused and nothing is spent
+PASS inventory of team 1 accepts a pickup for Wings
+PASS team 1 now holds Wings
+PASS inventory of team 1 accepts a pickup for Siren
+PASS team 1 now holds Siren
+PASS A-1 the oldest held item is the one a use spends
+PASS A-2 lift targets are visual only (raft model, rowers, oars; no enabled collider)
+PASS A-2 the chase camera targets the hull root
+PASS A-1/A-2 wings use: effect applied and exactly one item spent, the siren stays held
+PASS A-1 a repeated use inside the cooldown spends nothing
+PASS A-2 the raft cruises without a stroke (speed 6.50 m/s, cruise 6.50)
+PASS A-2 the visual model hovers (lift 0.65 m)
+PASS A-2 raft model, rowers and oars rise by the same amount
+PASS A-2 the hull collider stays with the Rigidbody (actual 0.223, expected 0.222)
+PASS A-2 the rower-head trigger is not lifted
+PASS A-2 the camera target did not follow the visual lift
+PASS A-2 the wing model is shown on the raft
+PASS A-2 the physical hull stays on the water
+NOTE captured wings.png
+PASS A-2 the flight ended after its duration and the model descended
+PASS A-2 visual children are back at their exact rest poses (max error 0.0E+000)
+PASS A-2 a second flight starts
+PASS A-2 the second flight lifts the model again
+PASS A-2 a stun ends the flight at once
+PASS A-2 an interrupted flight restores the rest poses without accumulation (max error 0.0E+000)
+PASS A-3 a one-second stun has ended
+PASS A-3 siren use: the other team is stunned, the own team is not, one item spent
+PASS A-3 the siren stun lasts the configured seconds (actual 3.000, expected 3.000)
+PASS A-3 a stunned team cannot row
+PASS A-4 the daze effect shows once per rower of the stunned raft (2 rigs)
+PASS A-4 each rig has its stars, birds and ring
+PASS A-4 the attacking team shows no daze
+PASS A-4 a repeated hit extends the stun without stacking effects
+PASS A-3 a longer stun of another source extends the stun
+PASS A-3 clearing the arrow leaves the siren stun untouched
+NOTE captured stun.png
+NOTE daze rig 0: orbit (72.77, 14.24, 80.39), head (72.77, 12.44, 80.39), hull (72.00, 11.04, 79.33), camera (72.00, 15.57, 87.83)
+PASS A-4 rig 0 orbits above the figure's head, not inside or far above it
+NOTE daze rig 1: orbit (71.22, 14.42, 80.38), head (71.22, 12.67, 80.38), hull (72.00, 11.04, 79.33), camera (72.00, 15.57, 87.83)
+PASS A-4 rig 1 orbits above the figure's head, not inside or far above it
+NOTE captured stun-front.png
+NOTE captured stun-front-late.png
+NOTE captured stun-late.png
+PASS A-3 the siren stun ended after its seconds
+PASS A-4 the daze effect is hidden once the stun ends
+PASS A-3 rowing resumes after the stun
+PASS A-4 a crocodile hold is not a daze
+PASS A-4 the daze effect stays hidden during a crocodile hold
+PASS A-4 the emergency-escape hold is not a daze
+PASS A-4 the daze effect stays hidden during the escape hold
+PASS inventory of team 1 accepts a pickup for LightningArrow
+PASS team 1 now holds LightningArrow
+PASS A-5 lightning use: the other team is struck and stunned
+PASS A-5 a team defence request with the allowed motions is pending for the struck team
+PASS A-5 the attacking team's motions cannot defend the struck team
+PASS A-5 a motion outside the allowed defences does not free the team
+PASS A-5 one rower alone does not defend; the struck team still cannot row
+PASS A-5 both rowers' defence motion frees the team exactly once and ends the request
+PASS A-5 a repeated defence after the release counts nothing
+PASS inventory of team 1 accepts a pickup for LightningArrow
+PASS team 1 now holds LightningArrow
+PASS A-5 a second arrow strikes again
+PASS A-5 an expired defence request is asked again while the hit lasts
+PASS A-5 the safety release frees an undefended team without counting a defence
+PASS A-5 no defence request remains after the release
+PASS inventory of team 1 accepts a pickup for LightningArrow
+PASS team 1 now holds LightningArrow
+PASS A-5 attacking a crocodile-held team is refused and the arrow is kept
+PASS A-5 the kept arrow strikes once the team is free
+PASS A-2 wings granted before the abort
+PASS A abort/restart clears hits, stuns and flights
+PASS A abort cancels every pending request
+PASS race restarted for the pad checks
+PASS stage has gold and red boost pads with settings
+PASS B pad settings carry a bow follow rate (120 deg/s)
+NOTE gold pad Lane_01_Yellow_Forward @ 194.7 m, red pad Lane_03_Red_Reverse @ 349.0 m
+PASS B the entry heading is off the route (102.0 deg)
+PASS B the gold pad boosted the moving hull
+PASS B alignment already began with the boost (18.5 deg left of 102.0)
+PASS B the bow turns onto the route within half a second (0.3 deg)
+PASS B the boosted movement follows the route tangent
+PASS B no jitter or runaway rotation while aligned (max 0.33 deg per frame)
+PASS B the aligned heading holds (0.3 deg)
+PASS B strokes are accepted during the pad boost
+PASS B paddle steering still turns the hull and the boosted movement (hull 5.23, movement 5.06 deg)
+PASS B the pad boost ended after its duration
+PASS B strokes accepted after the boost
+PASS B normal rowing control returns after the boost (5.79 -> 6.31 m/s)
+PASS B the red pad boosted the hull
+PASS B on a red pad the bow keeps facing downstream, no 180 flip (0.4 deg)
+PASS B the red pad pushes the hull astern along the route
+COMPLETE: 91 checks, 0 failures · ALL ITEM CHECKS PASSED

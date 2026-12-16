@@ -1,0 +1,7 @@
+Scene: Assets/_Project/Scenes/StartScreen_River.unity
+Sprite: Assets/_Project/StartScreen/UI/Art/Logo-Final-Korean.png
+Texture: 1774 x 887
+Preserve aspect: True
+Compression: Uncompressed
+Alpha transparency: True
+Saved: True

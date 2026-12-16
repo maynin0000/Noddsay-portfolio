@@ -1,0 +1,14 @@
+RUNNING
+PASS Opening is the first visible screen.
+PASS Menu input blocked during movie.
+PASS Skip stays clickable while menu input is blocked.
+PASS Original audio track enabled.
+PASS Title loop waits for handoff.
+PASS Only Skip uses the cloud transition, without the default logo animation.
+PASS Skip completes white spread and reveal.
+PASS Handoff completes using unscaled time and removes overlay.
+PASS Menu input restored.
+PASS Existing rowing title loop restored.
+PASS Game Start opens character selection.
+PASS Returning home does not replay the opening.
+COMPLETE

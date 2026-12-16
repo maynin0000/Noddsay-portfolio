@@ -1,0 +1,73 @@
+{
+  "revision": "3e064abc707f46492e67aaf681fe6779ed0f1132",
+  "started_at_utc": "2026-12-08T10:50:20.092588+00:00",
+  "clients_per_round": 50,
+  "request_timeout_seconds": 40,
+  "round_pause_seconds": 60,
+  "login_p95_target_ms": 10000,
+  "rounds": [
+    {
+      "bootstrap": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 32.687
+      },
+      "login": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 2101.656
+      }
+    },
+    {
+      "bootstrap": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 45.199
+      },
+      "login": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 2178.778
+      }
+    },
+    {
+      "bootstrap": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 44.7
+      },
+      "login": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 2099.402
+      }
+    }
+  ],
+  "login": {
+    "requests": 150,
+    "outcomes": {
+      "HTTP_200": 150
+    },
+    "error_rate": 0.0,
+    "successful_p95_ms": 2173.839
+  },
+  "passed": true
+}

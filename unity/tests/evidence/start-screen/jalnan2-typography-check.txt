@@ -1,0 +1,17 @@
+Saved font: Assets/_Project/StartScreen/UI/Fonts/Jalnan2TTF SDF.asset
+Updated display labels: 12
+Dynamic atlas: 2048x2048
+All active labels fit and all glyphs supported.
+Tagline | Jalnan2TTF SDF | 44 | 노는 둘, 모험은 하나
+Label | Jalnan2TTF SDF | 42 | 항해 시작  ▶
+Label | Jalnan2TTF SDF | 28 | 랭킹 보기
+Label | Jalnan2TTF SDF | 28 | 플레이 방법
+Cooperative Adventure | Jalnan2TTF SDF | 25 | 
+Label | Jalnan2TTF SDF | 22 | 설정
+Label | Jalnan2TTF SDF | 21 | 소리 켜짐
+Label | Jalnan2TTF SDF | 24 | ‹  시작 화면으로
+Dialog Title | Jalnan2TTF SDF | 36 | 둘이 함께 떠나는 모험
+Dialog Body | MalgunGothic SDF | 25 | 
+Label | Jalnan2TTF SDF | 24 | 닫기
+Volume Value | Jalnan2TTF SDF | 25 | 소리 크기  100%
+Label | Jalnan2TTF SDF | 24 | 전체 화면으로 전환

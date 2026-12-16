@@ -1,0 +1,115 @@
+{
+  "start_epoch": 1793950795.2064235,
+  "end_epoch": 1793951028.2956955,
+  "clients": 50,
+  "login_batch_size": 50,
+  "rounds_completed": 3,
+  "requests": 4097,
+  "unexpected": 0,
+  "groups": {
+    "background_bootstrap": {
+      "requests": 1,
+      "statuses": {
+        "200": 1
+      },
+      "p50_ms": 2448.401,
+      "p95_ms": 2448.401,
+      "p99_ms": 2448.401,
+      "max_ms": 2448.401
+    },
+    "background_read": {
+      "requests": 196,
+      "statuses": {
+        "200": 196
+      },
+      "p50_ms": 145.16,
+      "p95_ms": 532.94,
+      "p99_ms": 881.554,
+      "max_ms": 935.962
+    },
+    "bootstrap": {
+      "requests": 150,
+      "statuses": {
+        "200": 150
+      },
+      "p50_ms": 2479.627,
+      "p95_ms": 2883.414,
+      "p99_ms": 2886.688,
+      "max_ms": 2887.015
+    },
+    "cancel": {
+      "requests": 150,
+      "statuses": {
+        "204": 150
+      },
+      "p50_ms": 155.905,
+      "p95_ms": 486.435,
+      "p99_ms": 488.306,
+      "max_ms": 488.381
+    },
+    "create": {
+      "requests": 150,
+      "statuses": {
+        "201": 150
+      },
+      "p50_ms": 64.508,
+      "p95_ms": 623.247,
+      "p99_ms": 976.493,
+      "max_ms": 1224.89
+    },
+    "login": {
+      "requests": 150,
+      "statuses": {
+        "200": 150
+      },
+      "p50_ms": 9603.992,
+      "p95_ms": 16675.913,
+      "p99_ms": 17602.999,
+      "max_ms": 17688.394
+    },
+    "logout": {
+      "requests": 150,
+      "statuses": {
+        "204": 150
+      },
+      "p50_ms": 106.918,
+      "p95_ms": 259.628,
+      "p99_ms": 264.226,
+      "max_ms": 266.215
+    },
+    "poll": {
+      "requests": 3000,
+      "statuses": {
+        "200": 3000
+      },
+      "p50_ms": 193.672,
+      "p95_ms": 750.945,
+      "p99_ms": 1222.85,
+      "max_ms": 1272.525
+    },
+    "session": {
+      "requests": 150,
+      "statuses": {
+        "200": 150
+      },
+      "p50_ms": 44.428,
+      "p95_ms": 421.357,
+      "p99_ms": 824.884,
+      "max_ms": 825.253
+    }
+  },
+  "error": null,
+  "topology": "local generator -> SSH tunnel -> isolated EC2 Nginx HTTPS -> isolated API -> isolated PostgreSQL",
+  "client_timeout_seconds": 40,
+  "server_hash_wait_seconds": 30,
+  "jar_sha256": "1944415f35dfa325edaef2d1744a657c2bcbb72714f8b0b82b0a42e16c458d08",
+  "criteria": {
+    "zero_unexpected_responses": true,
+    "login_p95_under_10s": false,
+    "poll_p95_under_1s": true,
+    "three_rounds": true
+  },
+  "story": "S15P31A206-219",
+  "source_base_commit": "89e94f4853a2ab79b7ea76dbe8e5964ba982ffdc",
+  "conclusion": "Functional scenario passed; login p95 < 10 seconds did not pass. Client timeout was raised from 15 to 40 seconds."
+}

@@ -1,0 +1,5 @@
+Live stage and shared HUD. Test rafts are staged at the end of the course.
+PASS team 1 finished with house centred at (0.50, 0.50, 30.89).
+PASS team 2 finished with house centred at (0.50, 0.50, 30.89).
+PASS both chase cameras returned to the rowers.
+PASS normal results screen opened.

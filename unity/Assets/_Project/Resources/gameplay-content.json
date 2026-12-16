@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "maps": [
+    {
+      "mapId": "tropical-river",
+      "name": "포세이돈의 물장난",
+      "sceneKey": "Stage01_River",
+      "mapVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "checkpoints": [
+        "START",
+        "CP_1",
+        "CP_2",
+        "CP_3",
+        "FINISH"
+      ]
+    },
+    {
+      "mapId": "desert-oasis",
+      "name": "사막",
+      "sceneKey": "Stage02_Desert",
+      "mapVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "checkpoints": [
+        "START",
+        "FINISH"
+      ]
+    },
+    {
+      "mapId": "christmas-sled",
+      "name": "산타의 눈 내린 밤",
+      "sceneKey": "Stage03_Christmas",
+      "mapVersion": "1.0.0",
+      "rulesVersion": "1.0.0",
+      "checkpoints": [
+        "START",
+        "FINISH"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "itemId": "wings",
+      "name": "날개",
+      "effectType": "FLIGHT",
+      "targetType": "SELF_TEAM",
+      "durationMs": 4000
+    },
+    {
+      "itemId": "siren",
+      "name": "세이렌",
+      "effectType": "STUN",
+      "targetType": "OPPONENT_TEAM",
+      "durationMs": 3000
+    },
+    {
+      "itemId": "lightning-arrow",
+      "name": "번개 화살",
+      "effectType": "LIGHTNING_CHALLENGE",
+      "targetType": "OPPONENT_TEAM",
+      "durationMs": 5000
+    }
+  ]
+}

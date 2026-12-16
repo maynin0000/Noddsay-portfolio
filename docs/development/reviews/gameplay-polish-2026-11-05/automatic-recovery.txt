@@ -1,0 +1,33 @@
+Same-zone recovery + registered-map countdown integration. Simulated keyboard source.
+PASS 10 seconds inclusive; 9.99 seconds is too soon
+PASS leaving the route zone resets the timer
+PASS bobbing and small oscillations cannot postpone recovery indefinitely
+PASS clear/restart begins a fresh interval
+PASS shared rules asset saves the requested 10-second timeout
+PASS registered-map direct Play renders all three traffic-light steps before START
+PASS actual session does not recover before ten racing seconds
+PASS one automatic blink/hold without consuming SOS
+PASS raft is returned to the river centreline
+PASS manual SOS recharge deadline is unchanged
+PASS automatic recovery cannot skip checkpoints or advance course progress
+PASS re-entrant automatic recovery is rejected during blinking
+PASS real renderers alternate hidden and visible during the recovery hold
+PASS recovery interval does not trigger duplicate teleports
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS renderer visibility restored after recovery
+PASS preparation cannot trigger recovery
+SUCCESS

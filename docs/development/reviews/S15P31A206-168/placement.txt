@@ -1,0 +1,2 @@
+Foundation width=26.8m; front wall=20.8m beyond finish.
+Finish plane=469.738m; checked both river edges and centre.

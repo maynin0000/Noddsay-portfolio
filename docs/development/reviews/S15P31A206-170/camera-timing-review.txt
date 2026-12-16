@@ -1,0 +1,17 @@
+Unity 6000.6.7f1
+PASS frontend preparation smoke · rounds=0 passed=103 failed=0
+PASS normal departure defers stage loading
+PASS tutorial remains disconnected
+PASS tutorial step 0 has no webcam, recognition, debug panels or load
+PASS tutorial step 1 has no webcam, recognition, debug panels or load
+PASS tutorial step 2 has no webcam, recognition, debug panels or load
+PASS tutorial step 3 has no webcam, recognition, debug panels or load
+PASS tutorial Next enters Circle O
+PASS Circle O selects real camera recognition
+PASS real webcam starts only on Circle O
+PASS Circle O has live gesture requests
+PASS tutorial return synchronously stops camera capture and input
+PASS return unloads camera stage
+PASS same-frame Circle O cancellation leaves tutorial camera-free
+Tutorial update frames 227
+SUCCESS

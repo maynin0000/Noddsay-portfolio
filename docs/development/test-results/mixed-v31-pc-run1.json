@@ -1,0 +1,117 @@
+{
+  "revision": "baseline-ed4532b5-run1",
+  "stage_duration_seconds": 25,
+  "stages": [
+    {
+      "players": 1000,
+      "started_at_utc": "2026-12-08T14:43:01.125836+00:00",
+      "initial_gameplay_logs": 300000,
+      "elapsed_seconds": 83.15,
+      "requested_rps": 84.0,
+      "observed_rps": 25.256,
+      "endpoints": {
+        "login": {
+          "requests": 100,
+          "outcomes": {
+            "HTTP_200": 91,
+            "HTTP_503": 9
+          },
+          "error_rate": 0.09,
+          "successful_p95_ms": 4284.698,
+          "dispatch_delay_p95_ms": 54099.822
+        },
+        "upload": {
+          "requests": 1000,
+          "outcomes": {
+            "HTTP_200": 981,
+            "HTTP_503": 19
+          },
+          "error_rate": 0.019,
+          "successful_p95_ms": 3066.994,
+          "dispatch_delay_p95_ms": 54623.017
+        },
+        "ranking": {
+          "requests": 1000,
+          "outcomes": {
+            "HTTP_200": 807,
+            "HTTP_429": 170,
+            "HTTP_503": 23
+          },
+          "error_rate": 0.193,
+          "successful_p95_ms": 2688.649,
+          "dispatch_delay_p95_ms": 54629.572
+        }
+      },
+      "password_verification": {
+        "queue": {
+          "samples": 95,
+          "mean_ms": 0.006
+        },
+        "hash": {
+          "samples": 95,
+          "mean_ms": 697.338
+        },
+        "rejections": {
+          "queue_full": 0,
+          "queue_timeout": 0,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "players": 1000,
+      "started_at_utc": "2026-12-08T14:45:01.205567+00:00",
+      "initial_gameplay_logs": 300981,
+      "elapsed_seconds": 114.499,
+      "requested_rps": 84.0,
+      "observed_rps": 18.341,
+      "endpoints": {
+        "login": {
+          "requests": 100,
+          "outcomes": {
+            "HTTP_200": 97,
+            "HTTP_503": 3
+          },
+          "error_rate": 0.03,
+          "successful_p95_ms": 5919.748,
+          "dispatch_delay_p95_ms": 83283.556
+        },
+        "upload": {
+          "requests": 1000,
+          "outcomes": {
+            "HTTP_200": 941,
+            "HTTP_503": 59
+          },
+          "error_rate": 0.059,
+          "successful_p95_ms": 3688.01,
+          "dispatch_delay_p95_ms": 83893.038
+        },
+        "ranking": {
+          "requests": 1000,
+          "outcomes": {
+            "HTTP_200": 970,
+            "HTTP_503": 30
+          },
+          "error_rate": 0.03,
+          "successful_p95_ms": 2652.43,
+          "dispatch_delay_p95_ms": 84118.448
+        }
+      },
+      "password_verification": {
+        "queue": {
+          "samples": 98,
+          "mean_ms": 0.005
+        },
+        "hash": {
+          "samples": 98,
+          "mean_ms": 1175.92
+        },
+        "rejections": {
+          "queue_full": 0,
+          "queue_timeout": 0,
+          "interrupted": 0
+        }
+      }
+    }
+  ]
+}

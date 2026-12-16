@@ -1,0 +1,895 @@
+RUNNING: isolated shared HUD prefab; no physical webcam required.
+PASS both teams have explicit layout bindings
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS layout preserves the camera dimensions, aspect and position
+PASS repeated layout does not drift
+PASS resizing leaves combo and SOS cooldown state intact
+PASS MAX glow leaves icon alignment and spacing unchanged
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS player separator remains connected
+PASS live feed remains connected
+PASS resizing leaves combo and SOS cooldown state intact
+PASS MAX glow leaves icon alignment and spacing unchanged
+PASS camera clears both icon bodies
+PASS SOS and SYNC bodies do not overlap
+PASS SYNC and SOS share the same bottom baseline
+PASS camera-to-icon gap stays fixed while the camera resizes
+PASS SYNC-to-SOS gap stays fixed at every scale
+PASS SYNC aligns exactly with its camera's outside edge
+PASS both icon bodies stay inside the camera's horizontal span
+PASS icons stay on screen
+PASS icons stay within their own team's viewport
+PASS icon bodies clear the header
+PASS player separator remains connected
+PASS live feed remains connected
+SUCCESS 893 checks

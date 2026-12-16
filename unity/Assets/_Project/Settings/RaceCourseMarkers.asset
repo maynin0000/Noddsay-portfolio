@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c83c70a7c2a63124bbfcebb9dc2dbd98, type: 3}
+  m_Name: RaceCourseMarkers
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.EnvironmentPresentation.RaceCourseMarkerStyle
+  launchForwardOffset: 2.5
+  startBoardWidth: 4.2
+  finishRunInDistance: 3.5
+  waterClearance: 0.16
+  lineDepth: 2.6
+  checkerColumns: 20
+  checkerRows: 2
+  bankInset: 0.9
+  boardHeight: 4.6
+  boardWidth: 10.5
+  boardSize: 1.6
+  cream: {r: 1, g: 0.95, b: 0.82, a: 1}
+  navy: {r: 0.035, g: 0.13, b: 0.22, a: 1}
+  turquoise: {r: 0.025, g: 0.68, b: 0.74, a: 1}
+  gold: {r: 1, g: 0.66, b: 0.08, a: 1}
+  wood: {r: 0.54, g: 0.27, b: 0.1, a: 1}
+  woodLight: {r: 0.78, g: 0.43, b: 0.16, a: 1}
+  rope: {r: 0.95, g: 0.77, b: 0.44, a: 1}

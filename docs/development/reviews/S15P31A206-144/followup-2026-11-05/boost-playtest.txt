@@ -1,0 +1,51 @@
+PASS: four centred prefab patterns, uniform lane names/spacing, scene water fit and shader compilation.
+PASS: Invalid target speeds are rejected before touching the Rigidbody.
+PASS: Zero or negative target speeds are rejected.
+PASS: Invalid durations are rejected before touching the Rigidbody.
+PASS: Moving afloat hull activates a boost.
+PASS: 4 m/s entry is set to the fixed target speed immediately (not entry x multiplier). actual=12.0000, expected=12.0000
+PASS: Initial backward bow does not change downstream boost direction.
+PASS: Activation preserves vertical velocity. actual=0.0000, expected=0.0000
+PASS: Boost holds the fixed target speed against water drag. actual=12.0000, expected=12.0000
+PASS: Boost follows the current route tangent.
+PASS: Boost does not turn the hull by itself. actual=0.0000, expected=0.0000
+PASS: Boost stays active after leaving a tile.
+PASS: Boost still holds the fixed target speed near the end of its duration. actual=12.0000, expected=12.0000
+PASS: After 1.5 seconds normal drag resumes.
+PASS: Red boost activates.
+PASS: Red reverses immediately at configured boost speed, independently of bow direction. actual=-12.0000, expected=-12.0000
+PASS: Reverse boost holds its target speed. actual=12.0000, expected=12.0000
+PASS: Reverse boost follows the upstream route.
+PASS: Reverse boost preserves hull heading. actual=0.0000, expected=0.0000
+PASS: Boost preserves buoyancy. actual=0.0300, expected=0.0300
+PASS: High-speed 7.5 m/s entry is driven to the same fixed target speed. actual=12.0000, expected=12.0000
+PASS: A target above the ordinary cap bypasses the ordinary speed cap.
+PASS: A curved river updates the boost direction continuously.
+PASS: Paddle input remains available during a boost.
+PASS: Paddle steering turns both hull and boosted movement: hull=6.17, movement=6.21 degrees.
+PASS: Steering keeps the fixed target speed. actual=12.0000, expected=12.0000
+PASS: Adjacent colour changes do not compound an active boost. actual=12.0000, expected=12.0000
+PASS: Adjacent red reverses the active guided movement.
+PASS: Restart clears the boost.
+PASS: A stationary hull activates a boost.
+PASS: A stationary entry gets the same fixed target speed. actual=12.0000, expected=12.0000
+PASS: A stationary entry is driven to the fixed target speed. actual=12.0000, expected=12.0000
+PASS: A stationary forward entry moves downstream.
+PASS: Both oars are accepted during a boost.
+PASS: Rowing during a boost does not accelerate past the fixed target speed. actual=12.0000, expected=12.0000
+PASS: A slow hull activates a red boost.
+PASS: A slow 1.5 m/s entry is driven to the same fixed target speed. actual=12.0000, expected=12.0000
+PASS: A slow red entry moves upstream.
+PASS: A stun suspends the pad boost.
+PASS: A stunned hull cannot start a boost.
+PASS: An airborne hull cannot activate a water boost.
+PASS: A real physics trigger activates the moving hull.
+PASS: A real trigger applies the fixed target speed, not the entry speed. actual=12.0000, expected=12.0000
+PASS: Repeated OnTriggerStay does not multiply speed again. actual=12.0000, expected=12.0000
+PASS: Remaining inside the field does not extend the 1.5s timer; another collider exiting cannot rearm it.
+PASS: Multiple hull colliders do not compound the boost. actual=12.0000, expected=12.0000
+PASS: A disabled tile cannot activate a boost.
+PASS: A fresh stationary tile entry activates through the real trigger.
+PASS: A stationary trigger entry gets the fixed target speed. actual=12.0000, expected=12.0000
+PASS: Recovery clears the boost.
+ALL RIVER BOOST CHECKS PASSED

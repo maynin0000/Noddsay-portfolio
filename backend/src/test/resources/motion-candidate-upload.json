@@ -1,0 +1,75 @@
+{
+  "id": "CrocDx=0.6",
+  "kind": "threshold",
+  "target": "CrocClap",
+  "targetLabel": "악어박수",
+  "changes": {
+    "CrocDx": 0.6
+  },
+  "current": {
+    "CrocDx": 0.5
+  },
+  "run": "runs/20261116-090000",
+  "judgeVersion": "c8452beb2f25",
+  "summary": {
+    "holdoutGainPp": 7.0
+  },
+  "rules": [
+    {
+      "key": "searchGain",
+      "ok": true,
+      "text": "탐색 날짜 성공률 개선",
+      "value": "50% → 57%, +7%p"
+    },
+    {
+      "key": "othersNoDrop",
+      "ok": true,
+      "text": "다른 동작 성공 수 유지",
+      "value": "하락 없음"
+    },
+    {
+      "key": "offNoIncrease",
+      "ok": true,
+      "text": "요청 없는 인식 증가 제한",
+      "value": "0.10 → 0.10초/분"
+    },
+    {
+      "key": "holdoutGain",
+      "ok": true,
+      "text": "검증 날짜 성공률 개선",
+      "value": "50% → 57%, +7%p"
+    },
+    {
+      "key": "rowing",
+      "ok": true,
+      "text": "노 젓기 성능 유지",
+      "value": "전진 120 → 120초, 뒤집힘 2 → 2"
+    }
+  ],
+  "table": [
+    [
+      "악어박수 성공률",
+      "50% (25/50)",
+      "57% (57/100)",
+      "+7%p"
+    ],
+    [
+      "요청 없을 때 켜짐(분당 초)",
+      "0.10",
+      "0.10",
+      "변화 없음"
+    ]
+  ],
+  "failures": [
+    {
+      "game": "67fadedd",
+      "date": "2026-11-13",
+      "request": 41,
+      "slot": 2,
+      "cond": "CrocDx",
+      "value": 0.58,
+      "threshold": 0.5
+    }
+  ],
+  "expectedRevision": 0
+}

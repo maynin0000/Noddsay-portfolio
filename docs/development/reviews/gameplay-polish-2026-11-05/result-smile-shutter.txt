@@ -1,0 +1,28 @@
+Synthetic shared-preview and smile-event integration review. No real smile inference is simulated as completed.
+PASS invalid player slot ignored
+PASS low-confidence smile ignored
+PASS same moment cannot create duplicate clips
+PASS AI extension event records one bounded pre/post-roll clip
+PASS player identity and short clip duration retained
+PASS quiet riverbank owns its CanvasRenderer and covers the race cameras
+PASS WINNER has a crown icon
+PASS exactly 2 winning dancers and 2 seated opponents for winner 0
+PASS summary uses actual winning team
+PASS result retains clip after capture stops
+PASS exactly one independently bound album per team
+PASS team album controls and media references are all bound
+PASS player 3 clip belongs only to team 2 album
+PASS only the team owning media can export
+PASS clip playback has a displayed texture
+PASS the other team retains an honest empty state
+PASS team album exports a GIF through its actual save path
+PASS exported team memory is a GIF file
+PASS quiet riverbank owns its CanvasRenderer and covers the race cameras
+PASS WINNER has a crown icon
+PASS exactly 2 winning dancers and 2 seated opponents for winner 1
+PASS summary uses actual winning team
+PASS exactly one independently bound album per team
+PASS team album controls and media references are all bound
+PASS missing webcam/clip leaves both albums empty and export disabled
+PASS leaving result releases temporary media
+SUCCESS: both winning teams, 4 presentation actors, clip export and empty state checked.

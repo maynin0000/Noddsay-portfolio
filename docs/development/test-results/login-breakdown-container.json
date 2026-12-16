@@ -1,0 +1,106 @@
+{
+  "revision": "working-tree on ed4532b5",
+  "started_at_utc": "2026-12-08T12:20:22.019046+00:00",
+  "path": "local-loopback",
+  "base_url_scheme": "http",
+  "environment": "Linux container, Xeon 2.30GHz 4 vCPU",
+  "clients_per_round": 50,
+  "request_timeout_seconds": 40,
+  "round_pause_seconds": 60,
+  "login_p95_target_ms": 10000,
+  "rounds": [
+    {
+      "bootstrap": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 416.609
+      },
+      "login": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 2408.457
+      },
+      "breakdown": {
+        "password_checks": 50.0,
+        "queue_wait_avg_ms": 958.409,
+        "hash_avg_ms": 174.453,
+        "server_login_avg_ms": 1369.011,
+        "client_login_avg_ms": 1414.695,
+        "rejected": {},
+        "server_other_avg_ms": 236.149,
+        "outside_server_avg_ms": 45.684
+      }
+    },
+    {
+      "bootstrap": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 58.818
+      },
+      "login": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 2046.936
+      },
+      "breakdown": {
+        "password_checks": 50.0,
+        "queue_wait_avg_ms": 955.734,
+        "hash_avg_ms": 162.471,
+        "server_login_avg_ms": 1155.296,
+        "client_login_avg_ms": 1192.515,
+        "rejected": {},
+        "server_other_avg_ms": 37.091,
+        "outside_server_avg_ms": 37.219
+      }
+    },
+    {
+      "bootstrap": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 42.566
+      },
+      "login": {
+        "requests": 50,
+        "outcomes": {
+          "HTTP_200": 50
+        },
+        "error_rate": 0.0,
+        "successful_p95_ms": 2259.092
+      },
+      "breakdown": {
+        "password_checks": 50.0,
+        "queue_wait_avg_ms": 1031.291,
+        "hash_avg_ms": 181.602,
+        "server_login_avg_ms": 1238.754,
+        "client_login_avg_ms": 1267.337,
+        "rejected": {},
+        "server_other_avg_ms": 25.861,
+        "outside_server_avg_ms": 28.583
+      }
+    }
+  ],
+  "login": {
+    "requests": 150,
+    "outcomes": {
+      "HTTP_200": 150
+    },
+    "error_rate": 0.0,
+    "successful_p95_ms": 2259.092
+  },
+  "passed": true
+}

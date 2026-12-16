@@ -1,0 +1,1 @@
+PASS: Play mode entered; help; ranking empty state; settings; volume; mute/unmute; three saved Volume components; 13 SDF labels; start-button preview navigation.\nPreview camera initial: (0.10, 6.76, -18.00)\n

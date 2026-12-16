@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d0e14b331e5c9c44bf85dd07086627d, type: 3}
+  m_Name: RaceWrongWay
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Gameplay.RaceWrongWaySettings
+  minimumReverseSpeed: 0.25
+  minimumAlignment: 0.45
+  activationSeconds: 0.65
+  recoverySeconds: 0.25
+  strokeMemorySeconds: 2.5
+  worldHeight: 3
+  signSize: {x: 86, y: 86}
+  bobPixels: 9
+  bobCyclesPerSecond: 0.8
+  fadeSeconds: 0.16
+  red: {r: 0.94, g: 0.13, b: 0.12, a: 1}
+  border: {r: 1, g: 1, b: 1, a: 1}

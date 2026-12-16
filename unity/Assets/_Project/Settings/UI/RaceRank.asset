@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43fa6f6d1d03de4489c26261fb2e7846, type: 3}
+  m_Name: RaceRank
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.RaceRankStyle
+  font: {fileID: 11400000, guid: b57d310ea844cbb479618b667ead2e3d, type: 2}
+  material: {fileID: 2100000, guid: 185c31d91ec6f904bb70b3f65f82726c, type: 2}
+  numberSize: 104
+  secondPlaceNumberScale: 0.9
+  suffixScale: 0.44
+  suffixSpacingEm: -0.04
+  bottomInset: 3
+  bottomColour: {r: 1, g: 0.46, b: 0.025, a: 1}
+  topColour: {r: 1, g: 0.96, b: 0.24, a: 1}
+  iridescence:
+    serializedVersion: 2
+    key0: {r: 1, g: 0.78, b: 0.16, a: 1}
+    key1: {r: 0.6, g: 1, b: 0.48, a: 1}
+    key2: {r: 0.46, g: 0.94, b: 1, a: 0}
+    key3: {r: 1, g: 0.58, b: 0.95, a: 0}
+    key4: {r: 1, g: 0.97, b: 0.72, a: 0}
+    key5: {r: 1, g: 0.78, b: 0.16, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 13107
+    ctime2: 26214
+    ctime3: 39321
+    ctime4: 52428
+    ctime5: 65535
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 6
+    m_NumAlphaKeys: 2
+  iridescenceStrength: 0.7
+  shimmerWidth: 0.46
+  cyclesPerSecond: 0.32
+  diagonal: 0.22
+  sparklesEnabled: 1
+  sparkleCount: 2
+  sparkleSize: 10
+  sparkleIntensity: 0.65
+  sparkleColour: {r: 1, g: 0.98, b: 0.75, a: 1}
+  sparklePeriod: 2.8
+  sparkleDuty: 0.3
+  sparkleEdgeOffset: 2
+  sparkleAngleDegrees: 45
+  sparkleCoreRatio: 0.16

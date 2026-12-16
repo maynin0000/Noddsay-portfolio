@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a68556bbd74474478fb60e91cad2a90, type: 3}
+  m_Name: 06-bow-front
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.MotionGuideAnimationClip
+  viewLabel: "\uC815\uBA74"
+  pages:
+  - {fileID: 2800000, guid: 117923217e7bb1a4ebbcb12b49f5f9eb, type: 3}
+  - {fileID: 2800000, guid: 8944034dc54003e4b9ee5d21b2de6084, type: 3}
+  - {fileID: 2800000, guid: d091700bd7f23314ba824a38082c5a6e, type: 3}
+  - {fileID: 2800000, guid: 0485d53ca463a99488022ac37279f47d, type: 3}
+  - {fileID: 2800000, guid: 44bc2b8023ac714428259ff6273bddf0, type: 3}
+  frameCount: 72
+  framesPerSecond: 12
+  startFrame: 18
+  columns: 4
+  rows: 4
+  frameSize: 192
+  contentWidth: 108
+  contentHeight: 192
+  padding: 2

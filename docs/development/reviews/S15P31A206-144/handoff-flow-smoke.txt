@@ -1,0 +1,298 @@
+PASS frontend flow smoke · rounds=3 passed=297 failed=0
+PASS Bootstrap configured the app session
+PASS 8 screen references valid
+PASS stage catalog maps the river to Stage01_River
+PASS 8 character definitions with riding and preview models
+PASS one EventSystem
+PASS starts on the title
+PASS Title/Start enabled
+PASS game start goes directly to character selection without login
+PASS legacy login page stays hidden
+PASS settings has no logout action
+PASS legacy login navigation redirects to character selection
+PASS account-free match uses local content
+PASS map locked before picks
+PASS Character/Card1 enabled
+PASS Character/Confirm enabled
+PASS Character/Card0 enabled
+PASS Character/Confirm enabled
+PASS Character/Card3 enabled
+PASS Character/Confirm enabled
+PASS Character/Card5 enabled
+PASS Character/Confirm enabled
+PASS four unique players confirmed in MatchSession
+PASS character ids come from the explicit definitions
+PASS Character/Map enabled
+PASS map page
+PASS Map/River enabled
+PASS Map/Begin enabled
+PASS Tutorial/Next enabled
+PASS Tutorial/Previous enabled
+PASS tutorial navigation while the stage streams keeps preparation alive
+PASS stage root with boats, cameras and input rig connected
+PASS additive stage keeps its authored daylight after camera rendering
+PASS keyboard source selected; camera module stays off (one webcam owner)
+PASS rafts held during preparation
+PASS one active AudioListener with the stage up
+PASS player 1 selection seated on the raft
+PASS player 1 hands bound to the oar
+PASS player 2 selection seated on the raft
+PASS player 2 hands bound to the oar
+PASS player 3 selection seated on the raft
+PASS player 3 hands bound to the oar
+PASS player 4 selection seated on the raft
+PASS player 4 hands bound to the oar
+PASS tutorial step 0
+PASS Tutorial/Mark0 enabled
+PASS Tutorial/Mark1 enabled
+PASS Tutorial/Mark2 enabled
+PASS Tutorial/Mark3 enabled
+PASS tutorial step 0 confirmed all four through the router
+PASS Tutorial/Next enabled
+PASS stage root with boats, cameras and input rig connected
+PASS additive stage keeps its authored daylight after camera rendering
+PASS keyboard source selected; camera module stays off (one webcam owner)
+PASS rafts held during preparation
+PASS one active AudioListener with the stage up
+PASS player 1 selection seated on the raft
+PASS player 1 hands bound to the oar
+PASS player 2 selection seated on the raft
+PASS player 2 hands bound to the oar
+PASS player 3 selection seated on the raft
+PASS player 3 hands bound to the oar
+PASS player 4 selection seated on the raft
+PASS player 4 hands bound to the oar
+PASS tutorial step 1
+PASS Tutorial/Mark0 enabled
+PASS Tutorial/Mark1 enabled
+PASS Tutorial/Mark2 enabled
+PASS Tutorial/Mark3 enabled
+PASS tutorial step 1 confirmed all four through the router
+PASS Tutorial/Next enabled
+PASS stage root with boats, cameras and input rig connected
+PASS additive stage keeps its authored daylight after camera rendering
+PASS keyboard source selected; camera module stays off (one webcam owner)
+PASS rafts held during preparation
+PASS one active AudioListener with the stage up
+PASS player 1 selection seated on the raft
+PASS player 1 hands bound to the oar
+PASS player 2 selection seated on the raft
+PASS player 2 hands bound to the oar
+PASS player 3 selection seated on the raft
+PASS player 3 hands bound to the oar
+PASS player 4 selection seated on the raft
+PASS player 4 hands bound to the oar
+PASS tutorial step 2
+PASS Tutorial/Mark0 enabled
+PASS Tutorial/Mark1 enabled
+PASS Tutorial/Mark2 enabled
+PASS Tutorial/Mark3 enabled
+PASS tutorial step 2 confirmed all four through the router
+PASS Tutorial/Next enabled
+PASS stage root with boats, cameras and input rig connected
+PASS additive stage keeps its authored daylight after camera rendering
+PASS keyboard source selected; camera module stays off (one webcam owner)
+PASS rafts held during preparation
+PASS one active AudioListener with the stage up
+PASS player 1 selection seated on the raft
+PASS player 1 hands bound to the oar
+PASS player 2 selection seated on the raft
+PASS player 2 hands bound to the oar
+PASS player 3 selection seated on the raft
+PASS player 3 hands bound to the oar
+PASS player 4 selection seated on the raft
+PASS player 4 hands bound to the oar
+PASS tutorial step 3
+PASS Tutorial/Mark0 enabled
+PASS Tutorial/Mark1 enabled
+PASS Tutorial/Mark2 enabled
+PASS Tutorial/Mark3 enabled
+PASS tutorial step 3 confirmed all four through the router
+PASS Tutorial/Next enabled
+PASS camera check opens in the large four-player view
+PASS race waits for the ready poses
+PASS Camera/CheckPractice enabled
+PASS camera panels dock before the race can start
+PASS orbit and split finish before the automatic countdown
+PASS losing a player during the countdown cancels it
+PASS camera check opens in the large four-player view
+PASS race waits for the ready poses
+PASS Camera/CheckPractice enabled
+PASS camera panels dock before the race can start
+PASS orbit and split finish before the automatic countdown
+PASS countdown starts the shared race clock
+PASS 50:50 split cameras
+PASS exactly two screen cameras during the race
+PASS race physics released on both rafts
+PASS driver gate open for the race
+PASS new race has no accepted stroke, including after retry
+PASS rank visibility follows the configured pre-stroke policy
+PASS item slot follows the pre-stroke policy: 0/0
+PASS item slot follows the pre-stroke policy: 0/1
+PASS item slot follows the pre-stroke policy: 0/2
+PASS item slot follows the pre-stroke policy: 1/0
+PASS item slot follows the pre-stroke policy: 1/1
+PASS item slot follows the pre-stroke policy: 1/2
+PASS stage root references the item effects
+PASS accepted rowing reveals both team ranks
+PASS accepted rowing reveals item slot: 0/0
+PASS accepted rowing reveals item slot: 0/1
+PASS accepted rowing reveals item slot: 0/2
+PASS accepted rowing reveals item slot: 1/0
+PASS accepted rowing reveals item slot: 1/1
+PASS accepted rowing reveals item slot: 1/2
+PASS rank number scaling keeps suffix size: team Rank0
+PASS outer sparkles belong only to first place: team Rank0
+PASS rank number scaling keeps suffix size: team Rank1
+PASS outer sparkles belong only to first place: team Rank1
+PASS tracking loss releases that player's input without pausing the race
+PASS race session finished
+PASS cave camera rendering restores the stage daylight
+PASS result screen reads the race session's winner and times
+PASS a team finished the course (winner 1, 107.5s)
+PASS both rafts moved through the course on fake strokes (progress 1.00 / 1.00)
+PASS low-log bow passages were requested and answered through the router (26)
+PASS mystery boxes were collected into the real inventories (7)
+PASS player photos require a shared webcam preview; no scene-camera fallback (0)
+PASS stage root references the crocodile obstacle
+PASS both teams were caught by the crocodile and clapped free every round (holds 2, escapes 2)
+PASS CrocClap requests were answered per seat through the router (6 accepted)
+PASS held rafts stayed in the jaws while fake strokes kept coming (max drift 0.00m)
+PASS one team's escape left the other team's hold untouched
+PASS the boat hold followed the challenge state exactly
+PASS the shared HUD kept the crocodile notice up for a held team
+PASS one shared crocodile model in the stage
+PASS no raft is held once the race is over
+PASS items were spent through the HUD slots and applied by the stage (7 uses, 2 hits)
+PASS every accepted use removed exactly one item from that team's inventory
+PASS lightning hits were defended through the router (0 of 0)
+PASS no team stays struck once the race is over
+PASS wings and item stuns are cleared at the finish
+PASS victory presentation shows the winning pair
+PASS still one AudioListener at the result
+PASS Result/Retry enabled
+PASS retry keeps the four picks
+PASS retry starts a fresh race session
+PASS inventories are empty after a retry
+PASS item gates are unclaimed after a retry
+PASS crocodile is hidden and idle after a retry
+PASS retry reloads one stage without duplicates
+PASS Camera/CheckPractice enabled
+PASS camera panels dock before the race can start
+PASS orbit and split finish before the automatic countdown
+PASS countdown starts the shared race clock
+PASS 50:50 split cameras
+PASS exactly two screen cameras during the race
+PASS race physics released on both rafts
+PASS driver gate open for the race
+PASS new race has no accepted stroke, including after retry
+PASS rank visibility follows the configured pre-stroke policy
+PASS item slot follows the pre-stroke policy: 0/0
+PASS item slot follows the pre-stroke policy: 0/1
+PASS item slot follows the pre-stroke policy: 0/2
+PASS item slot follows the pre-stroke policy: 1/0
+PASS item slot follows the pre-stroke policy: 1/1
+PASS item slot follows the pre-stroke policy: 1/2
+PASS stage root references the item effects
+PASS accepted rowing reveals both team ranks
+PASS accepted rowing reveals item slot: 0/0
+PASS accepted rowing reveals item slot: 0/1
+PASS accepted rowing reveals item slot: 0/2
+PASS accepted rowing reveals item slot: 1/0
+PASS accepted rowing reveals item slot: 1/1
+PASS accepted rowing reveals item slot: 1/2
+PASS rank number scaling keeps suffix size: team Rank0
+PASS outer sparkles belong only to first place: team Rank0
+PASS rank number scaling keeps suffix size: team Rank1
+PASS outer sparkles belong only to first place: team Rank1
+PASS tracking loss releases that player's input without pausing the race
+PASS race session finished
+PASS cave camera rendering restores the stage daylight
+PASS result screen reads the race session's winner and times
+PASS a team finished the course (winner 1, 106.3s)
+PASS both rafts moved through the course on fake strokes (progress 0.94 / 1.00)
+PASS low-log bow passages were requested and answered through the router (46)
+PASS mystery boxes were collected into the real inventories (15)
+PASS player photos require a shared webcam preview; no scene-camera fallback (0)
+PASS stage root references the crocodile obstacle
+PASS both teams were caught by the crocodile and clapped free every round (holds 4, escapes 4)
+PASS CrocClap requests were answered per seat through the router (12 accepted)
+PASS held rafts stayed in the jaws while fake strokes kept coming (max drift 0.00m)
+PASS one team's escape left the other team's hold untouched
+PASS the boat hold followed the challenge state exactly
+PASS the shared HUD kept the crocodile notice up for a held team
+PASS one shared crocodile model in the stage
+PASS no raft is held once the race is over
+PASS items were spent through the HUD slots and applied by the stage (15 uses, 7 hits)
+PASS every accepted use removed exactly one item from that team's inventory
+PASS lightning hits were defended through the router (2 of 2)
+PASS no team stays struck once the race is over
+PASS wings and item stuns are cleared at the finish
+PASS victory presentation shows the winning pair
+PASS still one AudioListener at the result
+PASS Result/Retry enabled
+PASS retry keeps the four picks
+PASS retry starts a fresh race session
+PASS inventories are empty after a retry
+PASS item gates are unclaimed after a retry
+PASS crocodile is hidden and idle after a retry
+PASS retry reloads one stage without duplicates
+PASS Camera/CheckPractice enabled
+PASS camera panels dock before the race can start
+PASS orbit and split finish before the automatic countdown
+PASS countdown starts the shared race clock
+PASS 50:50 split cameras
+PASS exactly two screen cameras during the race
+PASS race physics released on both rafts
+PASS driver gate open for the race
+PASS new race has no accepted stroke, including after retry
+PASS rank visibility follows the configured pre-stroke policy
+PASS item slot follows the pre-stroke policy: 0/0
+PASS item slot follows the pre-stroke policy: 0/1
+PASS item slot follows the pre-stroke policy: 0/2
+PASS item slot follows the pre-stroke policy: 1/0
+PASS item slot follows the pre-stroke policy: 1/1
+PASS item slot follows the pre-stroke policy: 1/2
+PASS stage root references the item effects
+PASS accepted rowing reveals both team ranks
+PASS accepted rowing reveals item slot: 0/0
+PASS accepted rowing reveals item slot: 0/1
+PASS accepted rowing reveals item slot: 0/2
+PASS accepted rowing reveals item slot: 1/0
+PASS accepted rowing reveals item slot: 1/1
+PASS accepted rowing reveals item slot: 1/2
+PASS rank number scaling keeps suffix size: team Rank0
+PASS outer sparkles belong only to first place: team Rank0
+PASS rank number scaling keeps suffix size: team Rank1
+PASS outer sparkles belong only to first place: team Rank1
+PASS tracking loss releases that player's input without pausing the race
+PASS race session finished
+PASS cave camera rendering restores the stage daylight
+PASS result screen reads the race session's winner and times
+PASS a team finished the course (winner 1, 104.1s)
+PASS both rafts moved through the course on fake strokes (progress 0.94 / 1.00)
+PASS low-log bow passages were requested and answered through the router (66)
+PASS mystery boxes were collected into the real inventories (22)
+PASS player photos require a shared webcam preview; no scene-camera fallback (0)
+PASS stage root references the crocodile obstacle
+PASS both teams were caught by the crocodile and clapped free every round (holds 6, escapes 6)
+PASS CrocClap requests were answered per seat through the router (18 accepted)
+PASS held rafts stayed in the jaws while fake strokes kept coming (max drift 0.00m)
+PASS one team's escape left the other team's hold untouched
+PASS the boat hold followed the challenge state exactly
+PASS the shared HUD kept the crocodile notice up for a held team
+PASS one shared crocodile model in the stage
+PASS no raft is held once the race is over
+PASS items were spent through the HUD slots and applied by the stage (22 uses, 11 hits)
+PASS every accepted use removed exactly one item from that team's inventory
+PASS lightning hits were defended through the router (3 of 3)
+PASS no team stays struck once the race is over
+PASS wings and item stuns are cleared at the finish
+PASS victory presentation shows the winning pair
+PASS still one AudioListener at the result
+PASS Result/Home enabled
+PASS '선택으로' returns to character select with the picks kept
+PASS leaving the result clears the temporary photos
+PASS stage unloaded after leaving the match
+PASS unloading the stage restores menu ambient light
+PASS back on the title

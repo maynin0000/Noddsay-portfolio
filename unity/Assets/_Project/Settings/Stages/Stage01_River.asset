@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 752b9432c61145e4b835a7d07cb4cdcc, type: 3}
+  m_Name: Stage01_River
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Core.StageDefinition
+  displayName: "포세이돈의 물장난"
+  sceneName: Stage01_River
+  scenePath: Assets/_Project/Scenes/Stage01_River.unity
+  serverSceneKey: Stage01_River
+  courseNote: "코스 길이 약 2분"

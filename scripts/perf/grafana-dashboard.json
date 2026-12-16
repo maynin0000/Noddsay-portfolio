@@ -1,0 +1,71 @@
+{
+  "title": "Noddsay backend performance",
+  "uid": "noddsay-backend-performance",
+  "schemaVersion": 39,
+  "time": { "from": "now-15m", "to": "now" },
+  "refresh": "5s",
+  "templating": {
+    "list": [
+      { "name": "prometheus", "label": "Prometheus", "type": "datasource", "query": "prometheus" }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Password verification p95",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"${prometheus}"},
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        { "refId": "A", "legendFormat": "queue", "expr": "histogram_quantile(0.95, sum by (le) (rate(noddsay_login_password_queue_seconds_bucket{job=\"noddsay\"}[$__rate_interval])))" },
+        { "refId": "B", "legendFormat": "hash", "expr": "histogram_quantile(0.95, sum by (le) (rate(noddsay_login_password_hash_seconds_bucket{job=\"noddsay\"}[$__rate_interval])))" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "API successful request p95",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"${prometheus}"},
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        { "refId": "A", "legendFormat": "{{uri}}", "expr": "histogram_quantile(0.95, sum by (uri, le) (rate(http_server_requests_seconds_bucket{job=\"noddsay\",status=\"200\",uri=~\"/api/v1/(web/)?auth/login|/api/v1/rankings|/api/v1/users/me/gameplay-logs/.*\"}[$__rate_interval])))" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Login verification rejections and API errors",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"${prometheus}"},
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "reqps" } },
+      "targets": [
+        { "refId": "A", "legendFormat": "{{reason}}", "expr": "sum by (reason) (rate(noddsay_login_password_rejected_total{job=\"noddsay\"}[$__rate_interval]))" },
+        { "refId": "B", "legendFormat": "HTTP {{status}}", "expr": "sum by (status) (rate(http_server_requests_seconds_count{job=\"noddsay\",status=~\"429|5..\",uri=~\"/api/v1/(web/)?auth/login|/api/v1/rankings|/api/v1/users/me/gameplay-logs/.*\"}[$__rate_interval]))" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Hikari connections",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"${prometheus}"},
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        { "refId": "A", "legendFormat": "{{pool}} active", "expr": "hikaricp_connections_active{job=\"noddsay\"}" },
+        { "refId": "B", "legendFormat": "{{pool}} pending", "expr": "hikaricp_connections_pending{job=\"noddsay\"}" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "JVM process CPU",
+      "type": "timeseries",
+      "datasource": {"type":"prometheus","uid":"${prometheus}"},
+      "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "percentunit" } },
+      "targets": [
+        { "refId": "A", "legendFormat": "{{instance}}", "expr": "process_cpu_usage{job=\"noddsay\"}" }
+      ]
+    }
+  ]
+}

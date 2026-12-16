@@ -1,0 +1,16 @@
+FAIL frontend flow smoke · rounds=3 passed=294 failed=3
+PASS items were spent through the HUD slots and applied by the stage (7 uses, 6 hits)
+PASS lightning hits were defended through the router (3 of 3)
+PASS no team stays struck once the race is over
+PASS wings and item stuns are cleared at the finish
+PASS items were spent through the HUD slots and applied by the stage (14 uses, 12 hits)
+PASS lightning hits were defended through the router (6 of 6)
+PASS no team stays struck once the race is over
+PASS wings and item stuns are cleared at the finish
+PASS items were spent through the HUD slots and applied by the stage (20 uses, 15 hits)
+PASS lightning hits were defended through the router (8 of 8)
+PASS no team stays struck once the race is over
+PASS wings and item stuns are cleared at the finish
+FAIL race photos captured from the stage camera (0)
+FAIL race photos captured from the stage camera (0)
+FAIL race photos captured from the stage camera (0)

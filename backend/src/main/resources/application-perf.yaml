@@ -1,0 +1,15 @@
+# The application port and deployment profiles do not expose the scrape endpoint.
+management:
+  server:
+    port: 19090
+    address: 127.0.0.1
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        noddsay.login.password.queue: true
+        noddsay.login.password.hash: true
+        http.server.requests: true

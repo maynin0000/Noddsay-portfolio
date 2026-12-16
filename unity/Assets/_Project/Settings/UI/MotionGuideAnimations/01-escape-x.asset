@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a68556bbd74474478fb60e91cad2a90, type: 3}
+  m_Name: 01-escape-x
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.MotionGuideAnimationClip
+  viewLabel: "\uD0C8\uCD9C X"
+  pages:
+  - {fileID: 2800000, guid: 744559c4baba42145b95c7e530ed326c, type: 3}
+  - {fileID: 2800000, guid: cd8f3157dc053904394969bb762b1ccd, type: 3}
+  - {fileID: 2800000, guid: d7984acc51832bd4e85f907fbee95ab3, type: 3}
+  - {fileID: 2800000, guid: cca925c150baecc47a54eac2f8a95262, type: 3}
+  - {fileID: 2800000, guid: d3c7d2af1276fc14482d7eae749ad548, type: 3}
+  frameCount: 72
+  framesPerSecond: 12
+  startFrame: 18
+  columns: 4
+  rows: 4
+  frameSize: 192
+  contentWidth: 108
+  contentHeight: 192
+  padding: 2

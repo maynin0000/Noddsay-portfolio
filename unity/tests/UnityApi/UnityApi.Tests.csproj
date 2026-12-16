@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/_Project/Scripts/Networking/**/*.cs" Exclude="../../Assets/_Project/Scripts/Networking/LiveGameplayOutbox.cs;../../Assets/_Project/Scripts/Networking/GameplayLogOutbox.cs;../../Assets/_Project/Scripts/Networking/CameraLogUploader.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="GoogleAuthChecks.cs" />
+    <Compile Include="Local4ApiChecks.cs" />
+    <Compile Include="ProgressQueueChecks.cs" />
+    <Compile Include="DesktopLaunchChecks.cs" />
+    <Compile Include="ClientUpdateChecks.cs" />
+    <Compile Include="RankingChecks.cs" />
+    <Compile Include="LiveLocal4Flow.cs" />
+    <Reference Include="Newtonsoft.Json" Condition="'$(NewtonsoftPath)' != ''"><HintPath>$(NewtonsoftPath)</HintPath></Reference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" Condition="'$(NewtonsoftPath)' == ''" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a68556bbd74474478fb60e91cad2a90, type: 3}
+  m_Name: 09-eagle
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.MotionGuideAnimationClip
+  viewLabel: "\uB3C5\uC218\uB9AC"
+  pages:
+  - {fileID: 2800000, guid: b6879e00777f2ee4abab652eb2137e9f, type: 3}
+  - {fileID: 2800000, guid: bda0622e4c6366a4dba3ad08d620db4d, type: 3}
+  - {fileID: 2800000, guid: 4e4095520fbd08a4584edc7f5cdfd44b, type: 3}
+  - {fileID: 2800000, guid: 0f076a766c6cbd74aa70361affa48631, type: 3}
+  - {fileID: 2800000, guid: 61f1c390d3dfc834b95ac6ce8994d191, type: 3}
+  frameCount: 72
+  framesPerSecond: 12
+  startFrame: 0
+  columns: 4
+  rows: 4
+  frameSize: 192
+  contentWidth: 157
+  contentHeight: 192
+  padding: 2

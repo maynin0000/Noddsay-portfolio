@@ -1,0 +1,116 @@
+PASS Bootstrap opens the normal product title
+PASS game start goes directly to character selection without login
+PASS legacy login page stays hidden
+PASS four offline characters are ready
+PASS shared map page and its diorama are active
+PASS entry shows the overview without a premature start button
+PASS preview adds no AudioListener
+PASS diorama adds no gameplay collision
+PASS all diorama materials have supported shaders
+PASS preview camera owns a supported local skybox material
+PASS map composition contains neither a redundant game logo nor a navigation rail
+PASS only the river and desert are selectable destinations
+PASS destinations use separate authored concept images from the Concepts directory
+PASS destination card 0 displays its own concept image
+PASS destination card 1 displays its own concept image
+PASS one future destination is visibly represented
+PASS Uncharted is a noninteractive future row with no selectable button
+PASS rendered 01-overview has no shader compiler errors: 
+PASS rendered 01-overview contains no widespread magenta error surface
+PASS active map page allocates its live background blur
+PASS blur retains exactly two correctly sized intermediate targets
+PASS background composite combines the live camera source with the blur texture
+PASS blur fades away before the clear right-hand environment
+PASS action hover capture has an active EventSystem
+PASS rendered Button-Back-normal has no shader compiler errors: 
+PASS rendered Button-Back-normal contains no widespread magenta error surface
+PASS Button-Back-normal is visible inside the live capture target
+PASS Back shows its focused outline on pointer hover without selecting a destination
+PASS rendered Button-Back-hover has no shader compiler errors: 
+PASS rendered Button-Back-hover contains no widespread magenta error surface
+PASS Button-Back-hover is visible inside the live capture target
+PASS rendered Button-Overview-normal has no shader compiler errors: 
+PASS rendered Button-Overview-normal contains no widespread magenta error surface
+PASS Button-Overview-normal is visible inside the live capture target
+PASS Overview shows its focused outline on pointer hover without selecting a destination
+PASS rendered Button-Overview-hover has no shader compiler errors: 
+PASS rendered Button-Overview-hover contains no widespread magenta error surface
+PASS Button-Overview-hover is visible inside the live capture target
+PASS map feedback has an active EventSystem
+PASS destination card 0 has complete visual feedback bindings
+PASS destination card 0 has a check glyph with the CanvasRenderer required to draw it
+PASS destination card 0 begins with neutral styling and no selection mark
+PASS destination card 1 has complete visual feedback bindings
+PASS destination card 1 has a check glyph with the CanvasRenderer required to draw it
+PASS destination card 1 begins with neutral styling and no selection mark
+PASS pointer hover lifts the card and changes its face and border
+PASS rendered 04-hover has no shader compiler errors: 
+PASS rendered 04-hover contains no widespread magenta error surface
+PASS pointer press compresses the card and its shadow with the pressed tint
+PASS rendered 05-pressed has no shader compiler errors: 
+PASS rendered 05-pressed contains no widespread magenta error surface
+PASS click produces a brief visible highlight
+PASS pointer release and exit restore the neutral card pose
+PASS keyboard focus has hover-equivalent feedback without committing a destination
+PASS keyboard focus exit restores the card
+PASS desert title is bound to the selected destination
+PASS preview-only desert never starts the river by mistake
+PASS camera reaches desert closeup
+PASS rendered 03-desert has no shader compiler errors: 
+PASS rendered 03-desert contains no widespread magenta error surface
+PASS rapid selection retargets from current pose without snapping
+PASS river preview maps to its explicit stage definition
+PASS river enables departure after camera settles
+PASS requested description is preserved
+PASS title and description fit their allocated area
+PASS committed map keeps its raised selected pose, outline and checkmark
+PASS hovering another map preserves the committed destination and its selection treatment
+PASS Begin binds the imported Hyper Casual UI Pack normal and disabled sprites
+PASS Begin visibly uses its normal pack sprite when available
+PASS Overview binds the imported Hyper Casual UI Pack normal and disabled sprites
+PASS Overview visibly uses its normal pack sprite when available
+PASS Back binds the imported Hyper Casual UI Pack normal and disabled sprites
+PASS Back visibly uses its normal pack sprite when available
+PASS rendered 02-river has no shader compiler errors: 
+PASS rendered 02-river contains no widespread magenta error surface
+PASS Clicking the settled selected river again clears the destination, playable stage, details and departure action
+PASS Clicking the settled selected river again removes both destination checkmarks
+PASS Deselection completes the return to the overview camera pose
+PASS same-card retarget review begins during an actual move toward the river
+PASS camera midpoint bows around the world instead of following a straight zoom
+PASS Clicking the selected river during camera movement clears the destination, playable stage, details and departure action
+PASS Clicking the selected river during camera movement removes both destination checkmarks
+PASS same-card deselection retargets from the current camera pose without a jump
+PASS Moving-camera deselection completes the return to the overview camera pose
+PASS the deselected river can be selected again and departed normally
+PASS pending preparation cannot be restarted or retargeted by UI
+PASS disabled card 0 ignores pointer and focus input and uses its resting disabled treatment
+PASS disabled card 0 preserves the committed selection identity
+PASS disabled card 1 ignores pointer and focus input and uses its resting disabled treatment
+PASS disabled card 1 preserves the committed selection identity
+PASS Begin uses the disabled pack sprite during preparation
+PASS Overview uses the disabled pack sprite during preparation
+PASS Begin restores its normal pack sprite after preparation unlocks
+PASS Overview restores its normal pack sprite after preparation unlocks
+PASS whole-world button clears details and returns camera
+PASS overview clears every destination selection mark
+PASS leaving releases world, camera and render texture
+PASS leaving destroys both blur targets and its composite material
+PASS reentry recreates one clean overview
+PASS active map page allocates its live background blur
+PASS blur retains exactly two correctly sized intermediate targets
+PASS background composite combines the live camera source with the blur texture
+PASS blur fades away before the clear right-hand environment
+PASS departure uses the existing playable river and tutorial flow
+PASS review uses development keyboard input without webcam recognition
+PASS gameplay preparation leaves no menu render target alive
+PASS gameplay preparation leaves no navigation blur targets alive
+PASS one EventSystem after gameplay scene loads
+PASS return from tutorial restores the overview
+PASS return from preparation unlocks destination controls
+PASS repeated visits retain exactly one preview world
+PASS active map page allocates its live background blur
+PASS blur retains exactly two correctly sized intermediate targets
+PASS background composite combines the live camera source with the blur texture
+PASS blur fades away before the clear right-hand environment
+PASS — 115 checks

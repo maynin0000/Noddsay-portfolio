@@ -1,0 +1,38 @@
+PASS: four centred prefab patterns, uniform lane names/spacing, scene water fit and shader compilation.
+PASS: Invalid speed multipliers are rejected before touching the Rigidbody.
+PASS: Invalid durations are rejected before touching the Rigidbody.
+PASS: Moving afloat hull activates a boost.
+PASS: 4 m/s entry becomes the configured boosted speed immediately. actual=9.0000, expected=9.0000
+PASS: Initial backward bow does not change downstream boost direction.
+PASS: Activation preserves vertical velocity. actual=0.0000, expected=0.0000
+PASS: Boost holds the captured speed against water drag. actual=9.0000, expected=9.0000
+PASS: Boost follows the current route tangent.
+PASS: Boost does not turn the hull by itself. actual=0.0000, expected=0.0000
+PASS: Boost stays active after leaving a 3.2m tile.
+PASS: Boost still holds configured boost entry speed near the end of its duration. actual=9.0000, expected=9.0000
+PASS: After 1.5 seconds normal drag resumes.
+PASS: Red boost activates.
+PASS: Red reverses immediately at configured boost speed, independently of bow direction. actual=-9.0000, expected=-9.0000
+PASS: Reverse boost holds its target speed. actual=9.0000, expected=9.0000
+PASS: Reverse boost follows the upstream route.
+PASS: Reverse boost preserves hull heading. actual=0.0000, expected=0.0000
+PASS: Boost preserves buoyancy. actual=0.0300, expected=0.0300
+PASS: Boost bypasses the ordinary speed cap. actual=16.8750, expected=16.8750
+PASS: A curved river updates the boost direction continuously.
+PASS: Paddle input remains available during a boost.
+PASS: Paddle steering turns both hull and boosted movement: hull=6.17, movement=6.17 degrees.
+PASS: Steering keeps the configured boost boost speed. actual=9.0000, expected=9.0000
+PASS: Adjacent colour changes do not compound an active boost. actual=9.0000, expected=9.0000
+PASS: Adjacent red reverses the active guided movement.
+PASS: Restart clears the boost.
+PASS: A stationary hull is not given an invented entry speed.
+PASS: An airborne hull cannot activate a water boost.
+PASS: A real physics trigger activates the moving hull.
+PASS: Trigger samples the current entry speed after ordinary water drag: target=6.809.
+PASS: Repeated OnTriggerStay does not multiply speed again. actual=6.8087, expected=6.8087
+PASS: Remaining inside the field does not extend the 1.5s timer; another collider exiting cannot rearm it.
+PASS: Multiple hull colliders do not compound the boost. actual=6.8087, expected=6.8087
+PASS: A disabled tile cannot activate a boost.
+PASS: A fresh tile entry can activate again.
+PASS: Recovery clears the boost.
+ALL RIVER BOOST CHECKS PASSED

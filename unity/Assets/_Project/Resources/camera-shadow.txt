@@ -1,0 +1,7 @@
+# 그림자 판정 후보(S15P31A206-259). 경기 동안 실제 판정기 옆에서 이 기준으로도 같이 판정해 보고, 결과는 카메라 로그(SHADOW 줄)와
+# 경기 요약("shadow")에만 남긴다. 게임에는 영향이 없다. 결과는 scripts/camera-recognition-report.py 리포트의 '그림자 판정' 표에서 본다.
+# 한 줄에 하나, 최대 2개: 이름: 기준=값; 기준=값   (기준 이름 = MoveThresholds 필드 = MoveRules 상수 이름)
+# 후보가 없으면 그림자는 돌지 않는다. 후보는 재생 벤치(noddsay > Motion > Replay Camera Logs)로 먼저 걸러서 넣는다.
+# 예)
+# 독수리 덜 벌려도: EagleSpread=1.5
+# 악어박수 입 덜 벌려도: CrocGap=0.5

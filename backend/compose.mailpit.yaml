@@ -1,0 +1,21 @@
+# Local Postman testing only: mail is delivered to the SMTP sink, never forwarded.
+services:
+  mailpit:
+    image: axllent/mailpit:v1.33.0
+    ports:
+      - "127.0.0.1:8025:8025"
+  api:
+    depends_on:
+      mailpit:
+        condition: service_started
+    environment:
+      WEB_ORIGIN: http://localhost:5173
+      WEB_SECURE_COOKIE: "false"
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_FROM: no-reply@noddsay.test
+      SMTP_AUTH: "false"
+      SMTP_STARTTLS: "false"
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      SIGNUP_CODE_KEY: ${SIGNUP_CODE_KEY:?Set a random SIGNUP_CODE_KEY locally before starting}

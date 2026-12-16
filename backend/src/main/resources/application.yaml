@@ -1,0 +1,133 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+      file-size-threshold: 0B
+  application:
+    name: noddsay-backend
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      "[mail.smtp.auth]": ${SMTP_AUTH:true}
+      "[mail.smtp.starttls.enable]": ${SMTP_STARTTLS:true}
+      "[mail.smtp.starttls.required]": ${SMTP_STARTTLS:true}
+      "[mail.smtp.ssl.checkserveridentity]": true
+      "[mail.smtp.connectiontimeout]": 3000
+      "[mail.smtp.timeout]": 5000
+      "[mail.smtp.writetimeout]": 5000
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/noddsay}
+    username: ${DB_USERNAME:noddsay}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 1
+      connection-timeout: 3000
+  flyway:
+    enabled: true
+    default-schema: public
+    clean-disabled: true
+    validate-on-migrate: true
+  kafka:
+    # Used only when app.rankings.projection=kafka; inline mode opens no Kafka connection.
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        "[enable.idempotence]": true
+        # Bound how long a broker outage blocks the relay thread on metadata.
+        "[max.block.ms]": 5000
+    consumer:
+      auto-offset-reset: earliest
+  sql:
+    init:
+      mode: never
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    mapper:
+      allow-coercion-of-scalars: false
+
+app:
+  motion-improve:
+    pc-token: ${MOTION_IMPROVE_PC_TOKEN:}
+    gitlab-project-url: ${MOTION_IMPROVE_GITLAB_PROJECT_URL:https://lab.ssafy.com/s15-final/S15P31A206}
+  camera-logs:
+    directory: ${CAMERA_LOG_DIRECTORY:./var/camera-logs}
+    quota-bytes: ${CAMERA_LOG_QUOTA_BYTES:10737418240}
+    min-free-bytes: ${CAMERA_LOG_MIN_FREE_BYTES:5368709120}
+    requests-per-minute: ${CAMERA_LOG_REQUESTS_PER_MINUTE:10}
+    concurrent-uploads: ${CAMERA_LOG_CONCURRENT_UPLOADS:4}
+    queued-uploads: ${CAMERA_LOG_QUEUED_UPLOADS:128}
+    admission-wait-ms: ${CAMERA_LOG_ADMISSION_WAIT_MS:10000}
+    cleanup-enabled: ${CAMERA_LOG_CLEANUP_ENABLED:true}
+  rankings:
+    requests-per-minute: ${RANKING_REQUESTS_PER_MINUTE:600}
+    # inline: refresh ranking_best_records in the upload transaction. kafka: outbox -> Kafka -> consumer.
+    projection: ${RANKING_PROJECTION:inline}
+    kafka:
+      topic: ${RANKING_KAFKA_TOPIC:noddsay.ranking.gameplay-recorded}
+  mail:
+    daily-limit: ${EMAIL_DAILY_LIMIT:300}
+    quota-time-zone: ${EMAIL_QUOTA_TIME_ZONE:Asia/Seoul}
+  auth:
+    password-reset:
+      code-key: ${PASSWORD_RESET_CODE_KEY:${SIGNUP_CODE_KEY:}}
+    signup:
+      from: ${SMTP_FROM:}
+      code-key: ${SIGNUP_CODE_KEY:}
+    web:
+      read-requests-per-minute: ${WEB_READ_REQUESTS_PER_MINUTE:120}
+      read-ip-requests-per-minute: ${WEB_READ_IP_REQUESTS_PER_MINUTE:3000}
+      unverified-requests-per-minute: ${WEB_UNVERIFIED_REQUESTS_PER_MINUTE:120}
+      origin: ${WEB_ORIGIN:https://k15a206.p.ssafy.io}
+      secure-cookie: ${WEB_SECURE_COOKIE:true}
+      google-client-id: ${GOOGLE_WEB_CLIENT_ID:}
+      google-client-secret: ${GOOGLE_WEB_CLIENT_SECRET:}
+    google:
+      client-id: ${GOOGLE_CLIENT_ID:}
+      client-secret: ${GOOGLE_CLIENT_SECRET:}
+    access-ttl: ${AUTH_ACCESS_TTL:PT15M}
+    refresh-ttl: ${AUTH_REFRESH_TTL:P7D}
+    requests-per-minute: ${AUTH_REQUESTS_PER_MINUTE:600}
+    subject-requests-per-minute: ${AUTH_SUBJECT_REQUESTS_PER_MINUTE:60}
+    login-failures-per-minute: ${AUTH_LOGIN_FAILURES_PER_MINUTE:10}
+
+server:
+  forward-headers-strategy: native
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db
+  health:
+    # Email delivery is optional for login and gameplay; /health must not probe SMTP.
+    mail:
+      enabled: false
+    diskspace:
+      enabled: false
+
+logging:
+  pattern:
+    level: '%5p [requestId=%X{requestId:-}]'

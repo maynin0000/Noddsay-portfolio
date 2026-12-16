@@ -1,0 +1,64 @@
+RUNNING
+PASS no early MAX 0
+PASS no early MAX 1
+PASS no early MAX 2
+PASS no early MAX 3
+PASS no early MAX 4
+PASS no early MAX 5
+PASS no early MAX 6
+PASS no early MAX 7
+PASS no early MAX 8
+PASS one-use pairs build nine steps
+PASS missed partner preserves earned charge
+PASS idle time never drains earned charge
+PASS same rower cannot pair with self 0
+PASS same rower cannot pair with self 1
+PASS same rower cannot pair with self 2
+PASS same rower cannot pair with self 3
+PASS same rower cannot pair with self 4
+PASS repeated single-rower strokes and timeout preserve charge
+PASS opposite stroke outside pairing window neither charges nor drains
+PASS reverse stroke preserves charge
+PASS reverse stroke clears stale pending pair
+PASS tracking interruption preserves charge and discards pending pair
+PASS fresh valid pair reaches MAX after missed pairs
+PASS MAX threshold 1
+PASS MAX threshold 2
+PASS MAX threshold 3
+PASS MAX threshold 4
+PASS MAX threshold 5
+PASS MAX threshold 6
+PASS MAX threshold 7
+PASS MAX threshold 8
+PASS MAX threshold 9
+PASS MAX threshold 10
+PASS new race starts empty
+PASS reset clears pending pair as well as charge
+PASS partner pairs with the latest forward stroke from repeated rower
+PASS Bootstrap loads title
+PASS map navigation succeeds
+PASS four tutorials reach camera check
+PASS two camera dividers visible before docking
+PASS camera cards dock before race
+PASS countdown starts race
+PASS ComboRing has a renderer
+PASS ComboRing produced visible geometry
+PASS PlayerDivider has a renderer
+PASS PlayerDivider produced visible geometry
+PASS ComboRing has a renderer
+PASS ComboRing produced visible geometry
+PASS PlayerDivider has a renderer
+PASS PlayerDivider produced visible geometry
+PASS both combo widgets remain visible
+PASS seven charges remain after an accepted solo stroke and partner timeout
+PASS HUD keeps seven charges after solo rowing
+PASS restart after solo-rowing retention check
+PASS ten accepted pairs trigger MAX through router and driver
+PASS charged team consumed; other team untouched
+PASS MAX accelerates physical raft above normal speed
+PASS MAX fades in rainbow aura for the boosted team
+PASS other team's gauge stays unlit
+PASS MAX expires at configured duration
+PASS aura fades out after the physical boost expires
+PASS restart clears combo and boost
+SUCCESS

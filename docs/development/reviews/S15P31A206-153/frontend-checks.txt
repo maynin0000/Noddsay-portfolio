@@ -1,0 +1,92 @@
+RUNNING
+PASS Bootstrap loads shared settings
+PASS old sound button hidden
+PASS settings opens above title
+PASS settings uses the character/map Hyper Casual panel without wooden chrome
+PASS game exit and return-to-title share a labelled game row
+PASS settings sections use standard layout groups and content sizing
+PASS camera section keeps its heading above the device controls after repeated setup
+PASS game actions align side by side
+PASS Dismiss uses the shared UI pack
+PASS SoundOn uses the shared UI pack
+PASS SoundOff uses the shared UI pack
+PASS PreviousCamera uses the shared UI pack
+PASS NextCamera uses the shared UI pack
+PASS QuitGame uses the shared UI pack
+PASS ReturnHome uses the shared UI pack
+PASS Tutorial uses the shared UI pack
+PASS sound OFF works
+PASS selected sound option uses the gold pack state
+PASS sound ON works
+PASS selected sound option uses the gold pack state
+PASS settings survives character navigation
+PASS settings survives map navigation
+PASS settings hidden during tutorial 1
+PASS tutorial needs no player validation
+PASS settings hidden during tutorial 2
+PASS tutorial needs no player validation
+PASS settings hidden during tutorial 3
+PASS tutorial needs no player validation
+PASS settings hidden during tutorial 4
+PASS tutorial needs no player validation
+PASS preparation settings stays at the top-right edge
+PASS recognition dimming covers the whole screen behind the opaque cameras
+PASS team 0 keeps the source half-frame aspect on Camera
+PASS team 1 keeps the source half-frame aspect on Camera
+PASS settings tutorial action follows the existing tutorial route and closes the modal
+PASS check token matches recognized player 1
+PASS check token matches recognized player 2
+PASS check token matches recognized player 3
+PASS check token matches recognized player 4
+PASS completed player keeps the check token after tracking loss while unverified players still block start
+PASS settings available during camera preparation
+PASS tutorial shortcut no longer floats beside the moving cameras
+PASS tutorial is bound inside preparation settings
+PASS camera preparation clips video to the rounded mask without old chrome
+PASS joined preparation preview rounds only the outer corners
+PASS race preview rounds all four corners
+PASS preparation and race camera surfaces are fully opaque
+PASS camera preparation clips video to the rounded mask without old chrome
+PASS joined preparation preview rounds only the outer corners
+PASS race preview rounds all four corners
+PASS preparation and race camera surfaces are fully opaque
+PASS team 0 keeps the source half-frame aspect on Camera
+PASS team 1 keeps the source half-frame aspect on Camera
+PASS completed camera preview is hidden during the intro without sliding
+PASS settings stays fixed during the start presentation
+PASS camera preparation clips video to the rounded mask without old chrome
+PASS joined preparation preview rounds only the outer corners
+PASS race preview rounds all four corners
+PASS preparation and race camera surfaces are fully opaque
+PASS hidden central preview switches directly to opaque race previews
+PASS race preview uses its own aspect-correct geometry
+PASS camera preparation clips video to the rounded mask without old chrome
+PASS joined preparation preview rounds only the outer corners
+PASS race preview rounds all four corners
+PASS preparation and race camera surfaces are fully opaque
+PASS hidden central preview switches directly to opaque race previews
+PASS race preview uses its own aspect-correct geometry
+PASS team 0 keeps the source half-frame aspect on Race
+PASS team 1 keeps the source half-frame aspect on Race
+PASS camera preparation automatically starts race
+PASS race reuses the menu's settings component, launcher and modal
+PASS shared gear is visible during race
+PASS race gear keeps the circular button layout
+PASS gear is bound to the race progress bar
+PASS gear sits immediately to the right of the progress bar
+PASS SYNC replaces the counter without a caption panel
+PASS SYNC replaces the counter without a caption panel
+PASS SOS uses the shared warning sprite
+PASS SOS uses the shared warning sprite
+PASS right rank aligns to the viewport edge, clear of the progress-bar gear
+PASS race gear opens the existing settings modal
+PASS settings modal renders above the race HUD
+PASS opening settings preserves the live race and its running clock
+PASS opening settings does not create a separate camera capture
+PASS closing settings returns to the same running race
+PASS gear remains available after closing settings
+PASS return-to-title is available during a race
+PASS opening settings focuses close, never game exit
+PASS return-to-title uses normal navigation to stop the race, release the stage and close settings
+PASS return-to-title is disabled on the title page
+SUCCESS

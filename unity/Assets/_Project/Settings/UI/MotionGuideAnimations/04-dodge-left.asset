@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a68556bbd74474478fb60e91cad2a90, type: 3}
+  m_Name: 04-dodge-left
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.MotionGuideAnimationClip
+  viewLabel: "\uC67C\uCABD"
+  pages:
+  - {fileID: 2800000, guid: b958d69163ce4f24692d27128ffa29ef, type: 3}
+  - {fileID: 2800000, guid: c69219b4db438a842a38d6296c78d26b, type: 3}
+  - {fileID: 2800000, guid: d6dfa3919daecba41abf46542f48dbec, type: 3}
+  - {fileID: 2800000, guid: 70bec1d55fbbba3489a15c047d9040f8, type: 3}
+  - {fileID: 2800000, guid: adafa8cc04b7b1948a9e700f01337998, type: 3}
+  frameCount: 72
+  framesPerSecond: 12
+  startFrame: 18
+  columns: 4
+  rows: 4
+  frameSize: 192
+  contentWidth: 122
+  contentHeight: 192
+  padding: 2

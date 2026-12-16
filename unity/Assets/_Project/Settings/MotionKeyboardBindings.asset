@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce261bc80d93efc4fb61789c38d3f12f, type: 3}
+  m_Name: MotionKeyboardBindings
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Motion.MotionKeyboardBindings
+  players:
+  - playerSlot: 1
+    forward: 41
+    backward: 31
+    heldRow: 15
+    tracking: 40
+    gesture: 22
+    dodgeLeft: 45
+    dodgeRight: 46
+  - playerSlot: 2
+    forward: 42
+    backward: 37
+    heldRow: 33
+    tracking: 38
+    gesture: 24
+    dodgeLeft: 47
+    dodgeRight: 48
+  - playerSlot: 3
+    forward: 43
+    backward: 19
+    heldRow: 18
+    tracking: 17
+    gesture: 25
+    dodgeLeft: 49
+    dodgeRight: 50
+  - playerSlot: 4
+    forward: 44
+    backward: 32
+    heldRow: 20
+    tracking: 36
+    gesture: 26
+    dodgeLeft: 13
+    dodgeRight: 14

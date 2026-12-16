@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a68556bbd74474478fb60e91cad2a90, type: 3}
+  m_Name: 02-croc-open
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.MotionGuideAnimationClip
+  viewLabel: "\uBC8C\uB9AC\uAE30"
+  pages:
+  - {fileID: 2800000, guid: d786b65f0a0089e40a6e1499ecdb95d6, type: 3}
+  - {fileID: 2800000, guid: 873107d27e9a6ac4d90b31d2d522fdf4, type: 3}
+  - {fileID: 2800000, guid: ba0d307b98e6afb4f903111a88aec09c, type: 3}
+  - {fileID: 2800000, guid: 359a7f0e6ed46654f9d91b42cf8e1f0d, type: 3}
+  - {fileID: 2800000, guid: 76f67cdb6a8bd4045830d361153d59f8, type: 3}
+  frameCount: 72
+  framesPerSecond: 12
+  startFrame: 0
+  columns: 4
+  rows: 4
+  frameSize: 192
+  contentWidth: 113
+  contentHeight: 192
+  padding: 2

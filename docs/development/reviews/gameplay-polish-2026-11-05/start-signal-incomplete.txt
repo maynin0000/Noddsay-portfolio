@@ -1,0 +1,24 @@
+RUNNING
+Scope: Bootstrap flow with simulated motion; no real webcam validation.
+PASS Bootstrap starts on title
+PASS shared start signal is assigned and hidden on title
+PASS start signal presentation references are assigned
+PASS one shared start signal
+PASS full-screen signal overlay passes pointer input to the existing UI
+PASS legacy countdown renderer is hidden to prevent duplicate numbers
+PASS Title/Start available
+PASS account-free character selection
+PASS four valid unique rower definitions
+PASS Character/Card0 available
+PASS Character/Confirm available
+PASS Character/Card1 available
+PASS Character/Confirm available
+PASS Character/Card2 available
+PASS Character/Confirm available
+PASS Character/Card3 available
+PASS Character/Confirm available
+PASS Character/Map available
+FAIL System.InvalidOperationException: Map/Begin available
+  at Noddsay.Nodleihi.Editor.RaceStartSignalReview.Assert (System.Boolean condition, System.String text) [0x00024] in C:\Users\SSAFY\Desktop\S15P31A206\Assets\_Project\Editor\Nodleihi\RaceStartSignalReview.cs:82 
+  at Noddsay.Nodleihi.Editor.RaceStartSignalReview.Click (Noddsay.Nodleihi.NodleihiPage page, System.String name) [0x0000d] in C:\Users\SSAFY\Desktop\S15P31A206\Assets\_Project\Editor\Nodleihi\RaceStartSignalReview.cs:89 
+  at Noddsay.Nodleihi.Editor.RaceStartSignalReview.Tick () [0x0030b] in C:\Users\SSAFY\Desktop\S15P31A206\Assets\_Project\Editor\Nodleihi\RaceStartSignalReview.cs:168

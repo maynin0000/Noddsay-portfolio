@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a68556bbd74474478fb60e91cad2a90, type: 3}
+  m_Name: 17-rowing-front
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.UI.MotionGuideAnimationClip
+  viewLabel: 맨손 노 젓기
+  pages:
+  - {fileID: 2800000, guid: e0401fea6d584b25bd74312db19ecaba, type: 3}
+  - {fileID: 2800000, guid: 7ca2c83a54ee40059a02627b5ddbe776, type: 3}
+  - {fileID: 2800000, guid: 61193e36827c4874b85d487b9517e89d, type: 3}
+  - {fileID: 2800000, guid: 1c480621e5f94127908fe7d299f9a0f6, type: 3}
+  frameCount: 50
+  framesPerSecond: 25
+  startFrame: 0
+  columns: 4
+  rows: 4
+  frameSize: 320
+  contentWidth: 171
+  contentHeight: 316
+  padding: 2

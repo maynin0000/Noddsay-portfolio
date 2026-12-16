@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04d56f2cc4a73a34cbc7e3f8fe1a1fc1, type: 3}
+  m_Name: River
+  region: "강"
+  cardSubtitle: "물길을 따라, 집으로"
+  m_EditorClassIdentifier: Assembly-CSharp::Noddsay.Nodleihi.MapSelection.MapDestination
+  title: "\uD3EC\uC138\uC774\uB3C8\uC758 \uBB3C\uC7A5\uB09C"
+  description: "\uD3EC\uC138\uC774\uB3C8\uC774 \uC0BC\uC9C0\uCC3D\uC740 \uC228\uACA8 \uB193\uACE0 \uB178 \uB450 \uAC1C\uB9CC \uB0B4\uC5B4\uC900 \uBB3C\uAE38. \uC5B4\uB5BB\uAC8C\uB4E0 \uC9D1\uC73C\uB85C \uAC00\uC790!"
+  conceptImage: {fileID: 21300000, guid: 87bc145e43057324bb52c7ed2d6880be, type: 3}
+  accent: {r: 0.09411765, g: 0.7411765, b: 0.654902, a: 1}
+  difficulty: 1
+  stage: {fileID: 11400000, guid: 8a4ace35cfd4449b98f2ce059a2352fe, type: 2}

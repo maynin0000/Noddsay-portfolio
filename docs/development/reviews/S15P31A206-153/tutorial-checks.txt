@@ -1,0 +1,31 @@
+RUNNING
+PASS serialized presentation references are connected
+PASS automatic duration comes from the presentation asset
+PASS first step enables forward only
+PASS progress advances with the real unscaled frame clock
+PASS tutorial contains no user camera feeds
+PASS tutorial contains no player verification controls
+PASS tutorial reuses the character page's live map environment and blur without darkening
+PASS explanation panel uses the large authored layout
+PASS step arrows belong to the explanation panel
+PASS tutorial issues no gesture request for player 1
+PASS tutorial issues no gesture request for player 2
+PASS tutorial issues no gesture request for player 3
+PASS tutorial issues no gesture request for player 4
+PASS right arrow changes step and restarts progress
+PASS left arrow returns to first step and resets progress
+PASS skip leaves all remaining explanations for the dedicated camera check
+PASS skipping does not bypass camera verification
+PASS camera check still requests verification for player 1
+PASS camera check still requests verification for player 2
+PASS camera check still requests verification for player 3
+PASS camera check still requests verification for player 4
+PASS settings reopens tutorial at its first step
+PASS tutorial issues no gesture request for player 1
+PASS tutorial issues no gesture request for player 2
+PASS tutorial issues no gesture request for player 3
+PASS tutorial issues no gesture request for player 4
+PASS automatic playback visits every explanation in order without gestures
+PASS last automatic step reaches camera check
+PASS leaving tutorial stops its timer and waits for fresh verification
+SUCCESS

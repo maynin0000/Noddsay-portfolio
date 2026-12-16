@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Coastal ocean
+  m_Shader: {fileID: 4800000, guid: 34b8468cbcd84c9ebdcafd5f6d184ac4, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CoastMap:
+        m_Texture: {fileID: 2800000, guid: 4a94d2c865bc7864a861db7368ce26b9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SkyCube:
+        m_Texture: {fileID: 8900000, guid: e71fc492f440446b99875b8e1df890ba, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CoastDistance: 14
+    - _FoamAmount: 0.12
+    - _SkyHorizonLift: 0.18
+    - _SkyReflection: 1
+    - _SkyRotation: 35
+    m_Colors:
+    - _CoastBounds: {r: -70, g: -55, b: 0.00625, a: 0.0055555557}
+    - _Deep: {r: 0.055, g: 0.42, b: 0.57, a: 1}
+    - _Horizon: {r: 0.3, g: 0.58, b: 0.71, a: 1}
+    - _LightTint: {r: 1, g: 1, b: 1, a: 1}
+    - _Shallow: {r: 0.1, g: 0.7, b: 0.67, a: 1}
+    - _WetSand: {r: 0.43, g: 0.61, b: 0.49, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure C# v0.1 contract/router tests; no Unity, JSON, ports or external packages. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>Noddsay.Tests.MotionSignal</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/_Project/Scripts/Motion/StrokeEvent.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/MotionMessages.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/IMotionSource.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/ManualMotionSource.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/VisionPlayerState.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/VisionInputCore.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/HeldRowRepeater.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/RaceOutcome.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/CrocodileChallenge.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/TimedStunSources.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/LightningDefense.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/CameraMotionCore.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/MotionBrain.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/MoveRules.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/PairRules.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/SeatGate.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/PoseTypes.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/RowingJudge.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/MiniJson.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/CameraLogFormat.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/CameraLogReplay.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/CameraShadow.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/DetectionPicker.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/SeatOwner.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/CameraRaceStats.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/RowingCueTracker.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/CameraItemWatch.cs" />
+    <Compile Include="CameraCrocodileChecks.cs" />
+    <Compile Include="CameraDodgeChecks.cs" />
+    <Compile Include="CameraEagleChecks.cs" />
+    <Compile Include="CameraReplayChecks.cs" />
+    <Compile Include="CameraShadowChecks.cs" />
+    <Compile Include="DetectionPickerChecks.cs" />
+    <Compile Include="SeatOwnerChecks.cs" />
+    <Compile Include="MoveRulesChecks.cs" />
+    <Compile Include="CameraTrackingChecks.cs" />
+    <Compile Include="RowingCueChecks.cs" />
+    <Compile Include="RowingWindowChecks.cs" />
+    <Compile Include="CameraLogLineChecks.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/CameraResolutionMemory.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Motion/Camera/PerfLevelCore.cs" />
+    <Compile Include="PerfLevelChecks.cs" />
+    <Compile Include="CameraResolutionChecks.cs" />
+    <Compile Include="Program.cs" />
+    <None Include="../../Assets/_Project/Models/Motion/rowing-model.json" Link="rowing-model.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

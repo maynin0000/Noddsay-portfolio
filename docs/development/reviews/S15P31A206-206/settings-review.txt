@@ -1,0 +1,25 @@
+RUNNING
+PASS Bootstrap loads shared settings
+PASS old sound button hidden
+PASS settings opens above title
+PASS sound OFF works
+PASS sound ON works
+PASS settings survives character navigation
+PASS settings survives map navigation
+PASS settings hidden during tutorial 1
+PASS settings hidden during tutorial 2
+PASS settings hidden during tutorial 3
+PASS settings hidden during tutorial 4
+PASS settings hidden during camera preparation
+PASS camera preparation automatically starts race
+PASS race reuses the menu's settings component, launcher and modal
+PASS shared gear is visible during race
+PASS race gear keeps the circular button layout
+PASS visible right rank leaves space for the settings gear
+PASS race gear opens the existing settings modal
+PASS settings modal renders above the race HUD
+PASS opening settings preserves the live race and its running clock
+PASS opening settings does not create a separate camera capture
+PASS closing settings returns to the same running race
+PASS gear remains available after closing settings
+SUCCESS

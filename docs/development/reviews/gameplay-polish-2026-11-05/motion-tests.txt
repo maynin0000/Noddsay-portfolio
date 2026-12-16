@@ -1,0 +1,157 @@
+PATH 환경 변수에 'C:\Users\SSAFY\Desktop\S15P31A206\Artifacts\GameplayPolishCheckpoint\dotnet-home\.dotnet\tools'을(를) 추가하지 못했습니다. 'dotnet tool install'로 설치한 도구를 사용하려면 이 디렉터리를 PATH에 추가하세요.
+
+.NET 10.0을(를) 시작합니다.
+---------------------
+SDK 버전: 10.0.400-preview.0.26322.102
+
+----------------
+ASP.NET Core HTTPS 개발 인증서를 설치했습니다.
+인증서를 신뢰하려면 'dotnet dev-certs https --trust'를 실행하세요.
+HTTPS에 관한 자세한 정보: https://aka.ms/dotnet-https
+
+----------------
+첫 번째 앱 작성: https://aka.ms/dotnet-hello-world
+새로운 기능 확인: https://aka.ms/dotnet-whats-new
+설명서 살펴보기: https://aka.ms/dotnet-docs
+GitHub에서 문제 보고 및 소스 찾기: https://github.com/dotnet/core
+사용 가능한 명령을 보려면 'dotnet --help'를 사용하거나 https://aka.ms/dotnet-cli를 방문하세요.
+--------------------------------------------------------------------------------------
+워크로드를 확인하는 동안 문제가 발생했습니다. 자세한 내용을 확인하려면 "dotnet workload update"를 실행하세요.
+PASS status fields pass through the source
+PASS Ready ignores rowing
+PASS round forwarded to source
+PASS slot mapping 1
+PASS slot mapping 2
+PASS slot mapping 3
+PASS slot mapping 4
+PASS all slots and backward input preserve camera capture time
+PASS invalid slots and directions ignored
+PASS v0.1 sequence is diagnostic, not a transport gate
+PASS held row reaches the boat callback and display
+PASS change-only events do not expire an idle tracked source
+PASS GetTracking polling releases a lost seat without an event
+PASS another tracked seat continues rowing
+PASS tracking recovery does not resume an old held row
+PASS fresh backward row resumes
+PASS OutOfArea releases input
+PASS source removal clears held input and display
+PASS old source is unsubscribed and stopped
+PASS replacement accepts its first input
+PASS End stops one-shot and held input
+PASS a rejected boat stroke is not displayed as applied
+PASS request allocator skips active IDs and gives distinct IDs to motion consumers
+PASS request forwarded
+PASS request immediately suppresses target's held row
+PASS only requested player stops rowing
+PASS wrong code/target and caller/provider mutation cannot change the pending contract
+PASS matching gesture accepted once
+PASS successful request ends provider detection
+PASS team request forwarded
+PASS wrong team rejected
+PASS allowed alternative motion for the correct team accepted
+PASS game deadline expires, cancels and ignores late gesture
+PASS cancelled request ignored
+PASS malformed requests rejected
+PASS round change cancels all pending requests
+PASS source replacement cancels old source requests
+PASS fake source starts untracked
+PASS fake source reports tracked people without claiming inference fps
+PASS fake and real sources share the same typed stroke path
+PASS fake source suppresses rowing while a gesture is requested
+PASS manual gesture helper resolves exactly one pending request
+PASS fake tracking loss emits input release
+PASS fake recovery waits for new input
+PASS End clears both source and receiver
+PASS passage release clears one seat without stopping another team
+PASS 1P bow leaves partner and other team pending
+PASS repeated and unrequested motions do not complete another request
+PASS 4P motion targets only team 2 right seat
+PASS all four seats independently complete their motion
+PASS simulated motion uses the shared contract: EscapeX
+PASS simulated motion uses the shared contract: CrocClap
+PASS simulated motion uses the shared contract: DodgeLeft
+PASS simulated motion uses the shared contract: DodgeRight
+PASS simulated motion uses the shared contract: Bow
+PASS simulated motion uses the shared contract: CircleO
+PASS simulated motion uses the shared contract: Eagle
+PASS simulated motion uses the shared contract: Peek
+PASS simulated motion uses the shared contract: Hula
+PASS simulated motion uses the shared contract: Surprise
+PASS simulated motion uses the shared contract: Patmat
+PASS simulated motion uses the shared contract: Fusion
+PASS simulated motion uses the shared contract: Tada
+PASS team request requires both of its participants
+PASS different team motion codes cannot be combined into one success
+PASS tracking loss clears partial team gesture progress
+PASS lost seat cannot fake a detected motion
+PASS expired request cannot be completed by a key
+PASS cancelled requests and invalid slots are ignored
+PASS round end stops simulated gestures
+PASS no finisher: no winner and no end without a time limit
+PASS time limit ends a race nobody finished
+PASS first across the line wins; the second team gets the grace period
+PASS grace countdown for the slower team
+PASS team 2 finishing first wins the same way
+PASS both finished: faster time wins, race over at once
+PASS exact tie resolves to team 1 deterministically
+PASS malformed finish arrays never produce a winner
+PASS fresh challenge: both teams idle with no claps
+PASS required claps never drop below one
+PASS holding a team once leaves the other team idle
+PASS a held team needs one request per seat
+PASS pending requests are remembered per seat
+PASS another motion code does not count and keeps the request
+PASS a result from the wrong seat is refused
+PASS unknown or empty request ids never count
+PASS an accepted clap counts once and frees the seat for the next request
+PASS a duplicate result for a consumed request is ignored
+PASS an expired request frees its seat exactly once
+PASS claps of both seats add up to the team total and stop the requests
+PASS an escaped team is neither released twice nor caught again
+PASS team B progresses on its own slots without touching team A
+PASS team A's seat cannot answer team B's request
+PASS seat slots follow the contract (1P-2P team A, 3P-4P team B)
+PASS resetting one team clears its state, claps and requests only
+PASS reset all returns both teams to idle
+PASS invalid teams, seats and slots are ignored
+PASS the required count is a tunable, not a constant
+PASS nothing requested: the dev gesture key has nothing to answer
+PASS a seat request is answered with its own code while the other seat stays silent
+PASS a team request prefers the simulated code when it accepts it, else its first code
+PASS answering the request consumes it
+PASS fresh stun sources: nothing runs, at least one source
+PASS a siren stun runs until its end time
+PASS a shorter hit of the same source never cuts the longer one short
+PASS a longer hit extends the source
+PASS a second source runs beside the first; the boat is stunned until the last one ends
+PASS clearing the arrow leaves the siren stun exactly as it was
+PASS invalid sources and NaN are ignored
+PASS an open-ended hit (until released) is accepted
+PASS clear all ends every source
+PASS fresh defence: nobody struck, nothing requested
+PASS one arrow at a time strikes exactly one team
+PASS a team that is not struck never carries a request
+PASS the pending team request is remembered
+PASS the other team cannot answer the request
+PASS a single-seat result is not the team result
+PASS a motion outside the allowed defences does not count
+PASS unknown or empty request ids never count
+PASS no allowed list means nothing is accepted
+PASS any allowed team motion answers the request once; the caller releases the team
+PASS a duplicate result for a consumed request is ignored
+PASS release frees the team exactly once
+PASS an expired request frees the slot for a new request exactly once
+PASS the new request is answered once
+PASS reset clears every hit and request
+PASS invalid teams are ignored
+FAIL real camera: one open-close cycle counts once across immediate re-requests
+FAIL real camera: held Croc detection and closed arms cannot complete the next request
+FAIL real camera: a second physical cycle adds exactly one clap
+FAIL real camera: three distinct cycles release the team
+PASS real camera: team A's cycles never count for team B
+FAIL real camera: seat 2 contributes once to its own team
+FAIL real camera: seat 3 contributes once to its own team
+FAIL real camera: seat 4 contributes once to its own team
+PASS real camera: a cycle predating the request is not reused
+FAIL real camera: tracking recovery cannot reuse a previous detected cycle
+COMPLETE: 137 checks, 8 failures

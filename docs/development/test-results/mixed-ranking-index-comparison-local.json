@@ -1,0 +1,536 @@
+{
+  "revision": "c7a0db528eb9e554792a78fb96d92c3613b67a74",
+  "stage_duration_seconds": 25,
+  "pairs": [
+    {
+      "players": 50,
+      "order": [
+        "V30",
+        "V31"
+      ],
+      "comparable": true,
+      "upload_p95_change_ms": 0.257,
+      "schemas": {
+        "V30": {
+          "players": 50,
+          "started_at_utc": "2026-12-08T11:25:01.158732+00:00",
+          "initial_gameplay_logs": 20,
+          "elapsed_seconds": 24.883,
+          "requested_rps": 4.2,
+          "observed_rps": 4.22,
+          "endpoints": {
+            "login": {
+              "requests": 5,
+              "outcomes": {
+                "HTTP_200": 5
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 257.231,
+              "dispatch_delay_p95_ms": 0.52
+            },
+            "upload": {
+              "requests": 50,
+              "outcomes": {
+                "HTTP_200": 50
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 35.596,
+              "dispatch_delay_p95_ms": 1.756
+            },
+            "ranking": {
+              "requests": 50,
+              "outcomes": {
+                "HTTP_200": 50
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 29.551,
+              "dispatch_delay_p95_ms": 1.905
+            }
+          },
+          "password_verification": {
+            "queue": {
+              "samples": 5,
+              "mean_ms": 0.003
+            },
+            "hash": {
+              "samples": 5,
+              "mean_ms": 213.514
+            },
+            "rejections": {
+              "queue_full": 0,
+              "queue_timeout": 0,
+              "interrupted": 0
+            }
+          }
+        },
+        "V31": {
+          "players": 50,
+          "started_at_utc": "2026-12-08T11:25:26.303695+00:00",
+          "initial_gameplay_logs": 20,
+          "elapsed_seconds": 24.899,
+          "requested_rps": 4.2,
+          "observed_rps": 4.217,
+          "endpoints": {
+            "login": {
+              "requests": 5,
+              "outcomes": {
+                "HTTP_200": 5
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 287.5,
+              "dispatch_delay_p95_ms": 0.549
+            },
+            "upload": {
+              "requests": 50,
+              "outcomes": {
+                "HTTP_200": 50
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 35.853,
+              "dispatch_delay_p95_ms": 1.914
+            },
+            "ranking": {
+              "requests": 50,
+              "outcomes": {
+                "HTTP_200": 50
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 30.345,
+              "dispatch_delay_p95_ms": 2.069
+            }
+          },
+          "password_verification": {
+            "queue": {
+              "samples": 5,
+              "mean_ms": 0.003
+            },
+            "hash": {
+              "samples": 5,
+              "mean_ms": 235.124
+            },
+            "rejections": {
+              "queue_full": 0,
+              "queue_timeout": 0,
+              "interrupted": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "players": 500,
+      "order": [
+        "V31",
+        "V30"
+      ],
+      "comparable": true,
+      "upload_p95_change_ms": 0.388,
+      "schemas": {
+        "V31": {
+          "players": 500,
+          "started_at_utc": "2026-12-08T11:26:01.178565+00:00",
+          "initial_gameplay_logs": 70,
+          "elapsed_seconds": 25.024,
+          "requested_rps": 42.0,
+          "observed_rps": 41.959,
+          "endpoints": {
+            "login": {
+              "requests": 50,
+              "outcomes": {
+                "HTTP_200": 50
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 290.287,
+              "dispatch_delay_p95_ms": 2.764
+            },
+            "upload": {
+              "requests": 500,
+              "outcomes": {
+                "HTTP_200": 500
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 29.087,
+              "dispatch_delay_p95_ms": 5.035
+            },
+            "ranking": {
+              "requests": 500,
+              "outcomes": {
+                "HTTP_200": 500
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 31.071,
+              "dispatch_delay_p95_ms": 4.001
+            }
+          },
+          "password_verification": {
+            "queue": {
+              "samples": 50,
+              "mean_ms": 0.003
+            },
+            "hash": {
+              "samples": 50,
+              "mean_ms": 227.123
+            },
+            "rejections": {
+              "queue_full": 0,
+              "queue_timeout": 0,
+              "interrupted": 0
+            }
+          }
+        },
+        "V30": {
+          "players": 500,
+          "started_at_utc": "2026-12-08T11:26:26.419478+00:00",
+          "initial_gameplay_logs": 70,
+          "elapsed_seconds": 25.017,
+          "requested_rps": 42.0,
+          "observed_rps": 41.971,
+          "endpoints": {
+            "login": {
+              "requests": 50,
+              "outcomes": {
+                "HTTP_200": 50
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 418.029,
+              "dispatch_delay_p95_ms": 4.941
+            },
+            "upload": {
+              "requests": 500,
+              "outcomes": {
+                "HTTP_200": 500
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 28.699,
+              "dispatch_delay_p95_ms": 9.652
+            },
+            "ranking": {
+              "requests": 500,
+              "outcomes": {
+                "HTTP_200": 500
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 33.445,
+              "dispatch_delay_p95_ms": 10.067
+            }
+          },
+          "password_verification": {
+            "queue": {
+              "samples": 50,
+              "mean_ms": 0.005
+            },
+            "hash": {
+              "samples": 50,
+              "mean_ms": 252.567
+            },
+            "rejections": {
+              "queue_full": 0,
+              "queue_timeout": 0,
+              "interrupted": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "players": 1000,
+      "order": [
+        "V30",
+        "V31"
+      ],
+      "comparable": true,
+      "upload_p95_change_ms": -1.03,
+      "schemas": {
+        "V30": {
+          "players": 1000,
+          "started_at_utc": "2026-12-08T11:27:01.165708+00:00",
+          "initial_gameplay_logs": 570,
+          "elapsed_seconds": 25.012,
+          "requested_rps": 84.0,
+          "observed_rps": 83.959,
+          "endpoints": {
+            "login": {
+              "requests": 100,
+              "outcomes": {
+                "HTTP_200": 100
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 301.474,
+              "dispatch_delay_p95_ms": 11.54
+            },
+            "upload": {
+              "requests": 1000,
+              "outcomes": {
+                "HTTP_200": 1000
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 25.914,
+              "dispatch_delay_p95_ms": 6.196
+            },
+            "ranking": {
+              "requests": 1000,
+              "outcomes": {
+                "HTTP_200": 600,
+                "HTTP_429": 400
+              },
+              "error_rate": 0.4,
+              "successful_p95_ms": 37.414,
+              "dispatch_delay_p95_ms": 6.256
+            }
+          },
+          "password_verification": {
+            "queue": {
+              "samples": 100,
+              "mean_ms": 0.004
+            },
+            "hash": {
+              "samples": 100,
+              "mean_ms": 240.618
+            },
+            "rejections": {
+              "queue_full": 0,
+              "queue_timeout": 0,
+              "interrupted": 0
+            }
+          }
+        },
+        "V31": {
+          "players": 1000,
+          "started_at_utc": "2026-12-08T11:27:26.413320+00:00",
+          "initial_gameplay_logs": 570,
+          "elapsed_seconds": 24.999,
+          "requested_rps": 84.0,
+          "observed_rps": 84.003,
+          "endpoints": {
+            "login": {
+              "requests": 100,
+              "outcomes": {
+                "HTTP_200": 100
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 312.141,
+              "dispatch_delay_p95_ms": 1.547
+            },
+            "upload": {
+              "requests": 1000,
+              "outcomes": {
+                "HTTP_200": 1000
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 24.884,
+              "dispatch_delay_p95_ms": 2.364
+            },
+            "ranking": {
+              "requests": 1000,
+              "outcomes": {
+                "HTTP_200": 600,
+                "HTTP_429": 400
+              },
+              "error_rate": 0.4,
+              "successful_p95_ms": 34.425,
+              "dispatch_delay_p95_ms": 1.895
+            }
+          },
+          "password_verification": {
+            "queue": {
+              "samples": 100,
+              "mean_ms": 0.005
+            },
+            "hash": {
+              "samples": 100,
+              "mean_ms": 242.581
+            },
+            "rejections": {
+              "queue_full": 0,
+              "queue_timeout": 0,
+              "interrupted": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "players": 1000,
+      "order": [
+        "V31",
+        "V30"
+      ],
+      "comparable": true,
+      "upload_p95_change_ms": 3.891,
+      "schemas": {
+        "V31": {
+          "players": 1000,
+          "started_at_utc": "2026-12-08T11:28:01.161010+00:00",
+          "initial_gameplay_logs": 1570,
+          "elapsed_seconds": 25.045,
+          "requested_rps": 84.0,
+          "observed_rps": 83.849,
+          "endpoints": {
+            "login": {
+              "requests": 100,
+              "outcomes": {
+                "HTTP_200": 100
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 429.691,
+              "dispatch_delay_p95_ms": 11.429
+            },
+            "upload": {
+              "requests": 1000,
+              "outcomes": {
+                "HTTP_200": 1000
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 27.459,
+              "dispatch_delay_p95_ms": 12.016
+            },
+            "ranking": {
+              "requests": 1000,
+              "outcomes": {
+                "HTTP_200": 600,
+                "HTTP_429": 400
+              },
+              "error_rate": 0.4,
+              "successful_p95_ms": 46.668,
+              "dispatch_delay_p95_ms": 11.581
+            }
+          },
+          "password_verification": {
+            "queue": {
+              "samples": 100,
+              "mean_ms": 0.009
+            },
+            "hash": {
+              "samples": 100,
+              "mean_ms": 268.338
+            },
+            "rejections": {
+              "queue_full": 0,
+              "queue_timeout": 0,
+              "interrupted": 0
+            }
+          }
+        },
+        "V30": {
+          "players": 1000,
+          "started_at_utc": "2026-12-08T11:28:26.466501+00:00",
+          "initial_gameplay_logs": 1570,
+          "elapsed_seconds": 24.998,
+          "requested_rps": 84.0,
+          "observed_rps": 84.008,
+          "endpoints": {
+            "login": {
+              "requests": 100,
+              "outcomes": {
+                "HTTP_200": 100
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 342.491,
+              "dispatch_delay_p95_ms": 6.884
+            },
+            "upload": {
+              "requests": 1000,
+              "outcomes": {
+                "HTTP_200": 1000
+              },
+              "error_rate": 0.0,
+              "successful_p95_ms": 23.568,
+              "dispatch_delay_p95_ms": 7.356
+            },
+            "ranking": {
+              "requests": 1000,
+              "outcomes": {
+                "HTTP_200": 600,
+                "HTTP_429": 400
+              },
+              "error_rate": 0.4,
+              "successful_p95_ms": 51.031,
+              "dispatch_delay_p95_ms": 5.24
+            }
+          },
+          "password_verification": {
+            "queue": {
+              "samples": 100,
+              "mean_ms": 0.006
+            },
+            "hash": {
+              "samples": 100,
+              "mean_ms": 257.809
+            },
+            "rejections": {
+              "queue_full": 0,
+              "queue_timeout": 0,
+              "interrupted": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "postgres_1000_row_insert_rollback": {
+    "V30": {
+      "samples": [
+        {
+          "execution_ms": 29.717,
+          "wal_records": 4074,
+          "wal_bytes": 1223862
+        },
+        {
+          "execution_ms": 28.382,
+          "wal_records": 4075,
+          "wal_bytes": 1223822
+        },
+        {
+          "execution_ms": 28.365,
+          "wal_records": 4083,
+          "wal_bytes": 1226239
+        },
+        {
+          "execution_ms": 29.278,
+          "wal_records": 4079,
+          "wal_bytes": 1224353
+        },
+        {
+          "execution_ms": 27.283,
+          "wal_records": 4109,
+          "wal_bytes": 1231775
+        }
+      ],
+      "execution_median_ms": 28.382,
+      "wal_records_median": 4079,
+      "wal_bytes_median": 1224353
+    },
+    "V31": {
+      "samples": [
+        {
+          "execution_ms": 31.985,
+          "wal_records": 5095,
+          "wal_bytes": 1313372
+        },
+        {
+          "execution_ms": 35.375,
+          "wal_records": 5097,
+          "wal_bytes": 1313380
+        },
+        {
+          "execution_ms": 34.312,
+          "wal_records": 5106,
+          "wal_bytes": 1315843
+        },
+        {
+          "execution_ms": 34.526,
+          "wal_records": 5102,
+          "wal_bytes": 1313681
+        },
+        {
+          "execution_ms": 35.858,
+          "wal_records": 5122,
+          "wal_bytes": 1320763
+        }
+      ],
+      "execution_median_ms": 34.526,
+      "wal_records_median": 5102,
+      "wal_bytes_median": 1313681
+    }
+  }
+}

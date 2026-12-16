@@ -1,0 +1,42 @@
+RUNNING: authored river scenery and keyboard Play.
+PASS existing stage and its two teams retained
+PASS exactly one start and one finish marker
+PASS readable label on both approaches: START
+PASS marker scenery cannot block boats or camera collision probes
+PASS checkerboard and gold edge ribbon present
+PASS ribbon aligned to course water at its route distance
+PASS line crosses the direction of travel
+PASS line material dependencies available
+PASS dedicated static sign font does not modify UI font atlases
+PASS START sign and checkered ribbon share the same course plane
+PASS only one shared START plaque is present
+PASS START ribbon is within 3 metres of launch team 0
+PASS START sign and checkered ribbon share the same course plane
+PASS only one shared START plaque is present
+PASS START ribbon is within 3 metres of launch team 1
+PASS readable label on both approaches: FINISH
+PASS marker scenery cannot block boats or camera collision probes
+PASS checkerboard and gold edge ribbon present
+PASS ribbon aligned to course water at its route distance
+PASS line crosses the direction of travel
+PASS line material dependencies available
+PASS dedicated static sign font does not modify UI font atlases
+PASS visual FINISH precedes the unchanged authoritative finish plane
+PASS old finish scenery replaced without removing checkpoint logic
+PASS all original checkpoint components retained
+PASS authored checks=25
+PASS runtime finish approach positioned for team 0
+PASS runtime finish approach positioned for team 1
+PASS crossing the visual ribbon alone does not end team 0
+PASS team finishes beyond the ribbon at the authoritative plane 0
+PASS crossing the visual ribbon alone does not end team 1
+PASS team finishes beyond the ribbon at the authoritative plane 1
+PASS happy finish remains visible before the result transition
+PASS both explicit rower seats available for team 0
+PASS finished rower releases the paddle and raises both arms: 0/0
+PASS finished rower releases the paddle and raises both arms: 0/1
+PASS both explicit rower seats available for team 1
+PASS finished rower releases the paddle and raises both arms: 1/0
+PASS finished rower releases the paddle and raises both arms: 1/1
+PASS results open after the configured finish celebration
+SUCCESS authored alignment/collision checks and split-screen START/FINISH Play captures.

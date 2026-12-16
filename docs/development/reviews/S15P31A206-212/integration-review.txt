@@ -1,0 +1,166 @@
+RUNNING
+Synthetic motion/preview and controlled boat velocity; no physical-webcam or Windows-build claim.
+PASS shared prefab references assigned
+PASS both wrong-way signs have rendering components
+PASS all 15 approved animation views assigned to the 13 motion codes
+PASS atlas frames, bounds and timing 01-escape-x
+PASS atlas frames, bounds and timing 02-croc-open
+PASS atlas frames, bounds and timing 03-croc-close
+PASS atlas frames, bounds and timing 04-dodge-left
+PASS atlas frames, bounds and timing 05-dodge-right
+PASS atlas frames, bounds and timing 06-bow-front
+PASS atlas frames, bounds and timing 07-bow-side
+PASS atlas frames, bounds and timing 08-circle-o
+PASS atlas frames, bounds and timing 09-eagle
+PASS atlas frames, bounds and timing 10-peek
+PASS atlas frames, bounds and timing 11-hula
+PASS atlas frames, bounds and timing 12-surprise
+PASS atlas frames, bounds and timing 13-patmat
+PASS atlas frames, bounds and timing 14-fusion
+PASS atlas frames, bounds and timing 15-tada
+PASS atlases keep no CPU-readable copy or mipmap overhead
+ATLAS_MEMORY_MIB 94.94614
+PASS guide passes pointer input SoftBackdrop
+PASS guide passes pointer input MotionName
+PASS guide passes pointer input Instruction
+PASS guide passes pointer input PlayerFigure0
+PASS guide passes pointer input BalloonAnimation
+PASS guide passes pointer input PlayerState0
+PASS guide passes pointer input PlayerFigure1
+PASS guide passes pointer input BalloonAnimation
+PASS guide passes pointer input PlayerState1
+PASS guide passes pointer input PairFigure
+PASS guide passes pointer input BalloonAnimation
+PASS guide passes pointer input SoftBackdrop
+PASS guide passes pointer input MotionName
+PASS guide passes pointer input Instruction
+PASS guide passes pointer input PlayerFigure0
+PASS guide passes pointer input BalloonAnimation
+PASS guide passes pointer input PlayerState0
+PASS guide passes pointer input PlayerFigure1
+PASS guide passes pointer input BalloonAnimation
+PASS guide passes pointer input PlayerState1
+PASS guide passes pointer input PairFigure
+PASS guide passes pointer input BalloonAnimation
+PASS photo preserves team crop aspect and never upscales
+PASS mirror-view team A contains its own two players only
+PASS raw webcam is mirrored into the same order as the HUD
+PASS top/bottom orientation retained
+PASS photo readback restores render target
+PASS no preview produces no substitute character photo
+PASS brief reverse movement does not warn
+PASS sustained reverse rowing warns for that team only
+PASS correct direction clears warning
+PASS passive collision recoil does not warn
+PASS stationary boat does not warn
+PASS preparation and finished races do not warn
+PASS paused time does not accumulate a warning
+PASS request EscapeX
+PASS request EscapeX
+PASS request stays on its own team EscapeX
+PASS transparent sprite is playing EscapeX
+PASS presenter updates advance rather than restart EscapeX
+PASS one player cannot prematurely hide the partner prompt EscapeX
+PASS completion releases animation EscapeX
+PASS request CrocClap
+PASS request CrocClap
+PASS request stays on its own team CrocClap
+PASS transparent sprite is playing CrocClap
+PASS presenter updates advance rather than restart CrocClap
+PASS one player cannot prematurely hide the partner prompt CrocClap
+PASS completion releases animation CrocClap
+PASS request DodgeLeft
+PASS request DodgeLeft
+PASS request stays on its own team DodgeLeft
+PASS transparent sprite is playing DodgeLeft
+PASS presenter updates advance rather than restart DodgeLeft
+PASS one player cannot prematurely hide the partner prompt DodgeLeft
+PASS completion releases animation DodgeLeft
+PASS request DodgeRight
+PASS request DodgeRight
+PASS request stays on its own team DodgeRight
+PASS transparent sprite is playing DodgeRight
+PASS presenter updates advance rather than restart DodgeRight
+PASS one player cannot prematurely hide the partner prompt DodgeRight
+PASS completion releases animation DodgeRight
+PASS request Bow
+PASS request Bow
+PASS request stays on its own team Bow
+PASS transparent sprite is playing Bow
+PASS presenter updates advance rather than restart Bow
+PASS one player cannot prematurely hide the partner prompt Bow
+PASS completion releases animation Bow
+PASS request CircleO
+PASS request CircleO
+PASS request stays on its own team CircleO
+PASS transparent sprite is playing CircleO
+PASS presenter updates advance rather than restart CircleO
+PASS one player cannot prematurely hide the partner prompt CircleO
+PASS completion releases animation CircleO
+PASS request Eagle
+PASS request Eagle
+PASS request stays on its own team Eagle
+PASS transparent sprite is playing Eagle
+PASS presenter updates advance rather than restart Eagle
+PASS one player cannot prematurely hide the partner prompt Eagle
+PASS completion releases animation Eagle
+PASS request Peek
+PASS request Peek
+PASS request stays on its own team Peek
+PASS transparent sprite is playing Peek
+PASS presenter updates advance rather than restart Peek
+PASS one player cannot prematurely hide the partner prompt Peek
+PASS completion releases animation Peek
+PASS request Hula
+PASS request stays on its own team Hula
+PASS transparent sprite is playing Hula
+PASS presenter updates advance rather than restart Hula
+PASS one player cannot prematurely hide the partner prompt Hula
+PASS completion releases animation Hula
+PASS request Surprise
+PASS request stays on its own team Surprise
+PASS transparent sprite is playing Surprise
+PASS presenter updates advance rather than restart Surprise
+PASS one player cannot prematurely hide the partner prompt Surprise
+PASS completion releases animation Surprise
+PASS request Patmat
+PASS request stays on its own team Patmat
+PASS transparent sprite is playing Patmat
+PASS presenter updates advance rather than restart Patmat
+PASS one player cannot prematurely hide the partner prompt Patmat
+PASS completion releases animation Patmat
+PASS request Fusion
+PASS request stays on its own team Fusion
+PASS transparent sprite is playing Fusion
+PASS presenter updates advance rather than restart Fusion
+PASS one player cannot prematurely hide the partner prompt Fusion
+PASS completion releases animation Fusion
+PASS request Tada
+PASS request stays on its own team Tada
+PASS transparent sprite is playing Tada
+PASS presenter updates advance rather than restart Tada
+PASS one player cannot prematurely hide the partner prompt Tada
+PASS completion releases animation Tada
+PASS request Patmat
+PASS request Fusion
+PASS request Patmat
+PASS fresh same-motion request restarts its demonstration
+PASS request CrocClap
+PASS request Bow
+PASS all extra views play: crocodile close and bow side
+DIRECTION active=True racing=True afloat=True stunned=False backward=5 velocity=(0.15, 0.00, -1.99) last=31.17182 reverse=True now=31.23405
+PASS actual accepted reverse strokes and controlled velocity trigger only team A
+PASS floating sign becomes visible
+SIGN rect=(x:-43.00, y:-43.00, width:86.00, height:86.00) anchored=(-321.01, 97.35) world=(178.13, 266.83, 0.00);(178.13, 320.10, 0.00);(231.41, 320.10, 0.00);(231.41, 266.83, 0.00) culled=False
+PASS forward strokes clear the monitored wrong-way state
+PASS missing webcam produces no game-camera fallback photo
+PASS only first team crossing first checkpoint is photographed
+PASS both teams have independent first-checkpoint photos
+PASS remaining within checkpoint does not duplicate photos
+PASS both teams capture two configured zones, four photos total
+PASS stored photos contain the corresponding player-preview pixels
+PASS photos are independent stills, not mutable live webcam references
+PASS result and download use captured player photo
+PASS result preview preserves webcam photo aspect
+PASS leaving result releases all temporary webcam photos
+SUCCESS 160 checks
